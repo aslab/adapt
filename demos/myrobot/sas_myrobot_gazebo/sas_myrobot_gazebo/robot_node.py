@@ -220,7 +220,7 @@ class RobotNode(Node):
             self.get_logger().info(f'scenario event {fault}')
         if self.sw.battery_empty():
             if self.goal_handle is not None or self.goal_pending:
-                self.get_logger().warn('battery empty: the robot stops')
+                self.get_logger().warning('battery empty: the robot stops')
             self._cancel_goal()
             return
         target = self.sw.target()
@@ -254,7 +254,7 @@ class RobotNode(Node):
         self.goal_pending = False
         handle = future.result()
         if handle is None or not handle.accepted:
-            self.get_logger().warn('Nav2 rejected the goal; retrying')
+            self.get_logger().warning('Nav2 rejected the goal; retrying')
             self.goal_key, self.retry_at = None, self.now() + 3.0
             return
         self.goal_handle = handle
@@ -271,7 +271,7 @@ class RobotNode(Node):
                 if self.sw.phase == 'ARRIVED':
                     self.get_logger().info(f'arrived ({self.sw.objective})')
         elif status != GoalStatus.STATUS_CANCELED:
-            self.get_logger().warn(f'Nav2 goal ended with status {status}; retrying')
+            self.get_logger().warning(f'Nav2 goal ended with status {status}; retrying')
             self.retry_at = self.now() + 3.0
 
     def _cancel_goal(self) -> None:
