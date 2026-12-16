@@ -40,6 +40,10 @@ STATIC_TF = {
     'base_link': ('base_footprint', [0.0, 0.0, 0.0]),
     'laser': ('base_link', [0.13, 0.0, 0.40]),
     'camera_link': ('base_link', [-0.105, 0.0, 0.60]),
+    # Gazebo names a sensor's frame after the sensor when it does not read <frame_id> (SDF
+    # before 1.12): keep these aliases so the scans and the point cloud transform either way
+    'lidar': ('laser', [0.0, 0.0, 0.0]),
+    'camera': ('camera_link', [0.0, 0.0, 0.0]),
 }
 
 
