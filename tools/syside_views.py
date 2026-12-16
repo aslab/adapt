@@ -21,7 +21,7 @@ Usage (from anywhere in the repository):
     python3 tools/syside_views.py tank --only TK01 TK09
     python3 tools/syside_views.py --formats svg,drawio
 
-Each application model (airship, myrobot, tank) is drawn together with the generic model
+Each application model (myrobot, tank) is drawn together with the generic model
 (model/a3sys/*.sysml), which it builds on. Needs Syside 1.x with the viz command (syside on
 the PATH, or the command named by the environment variable SYSIDE) and a licence.
 """
@@ -43,7 +43,6 @@ import syside2drawio  # noqa: E402
 
 MODELS = {                      # model -> (views package, views file)
     "a3sys": ("A3SysViews::Diagrams", "A3SysViews.sysml"),
-    "airship": ("A3SysAirShipViews::Diagrams", "A3SysAirShipViews.sysml"),
     "myrobot": ("A3SysMyRobotViews::Diagrams", "A3SysMyRobotViews.sysml"),
     "tank": ("A3SysTankViews::Diagrams", "A3SysTankViews.sysml"),
 }

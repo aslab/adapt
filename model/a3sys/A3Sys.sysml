@@ -55,8 +55,8 @@ package A3Sys {
      *   - A3SysViews          : viewpoints, views, diagrams and tables
      *
      * A3Sys contains no application-specific content. Each application imports A3Sys: A3Sys
-     * applied to AIRSHIP A-1 is the package A3SysAirShip (A3SysAirShip.sysml), which also
-     * holds the A-1 content, the source of the YAML self-model.
+     * applied to MyRobot is the package A3SysMyRobot (A3SysMyRobot.sysml), which also
+     * holds the MyRobot content, the source of the YAML self-model; Tank is A3SysTank.
      *
      * Sources: OpsCon v3.0 (governing), review A3Sys_12, AIRSHIP DoA as amended by amendment 7 (work.md),
      * D7.2 draft, doc/A3Sys_07_Ontology_Analysis.md, ros_pkg/config/airship.rdf.

@@ -6,7 +6,7 @@
 - **File:** `model/a3sys/views/README.md` - renders of the generic A3Sys views
 - **Copyright:** © 2026 Universidad Politécnica de Madrid. BSD-3-Clause license.
 
-These are the renders of the views in [`../A3SysViews.sysml`](../A3SysViews.sysml): diagrams D01–D25 and tables T01–T04. They show the generic A3Sys model, which holds no application content. The application views are in [`../../airship/views/`](../../airship/views/) (AS01–AS15), [`../../myrobot/views/`](../../myrobot/views/) (MR01–MR11) and [`../../tank/views/`](../../tank/views/) (TK01–TK13).
+These are the renders of the views in [`../A3SysViews.sysml`](../A3SysViews.sysml): diagrams D01–D25 and tables T01–T04. They show the generic A3Sys model, which holds no application content. The application views are in [`../../myrobot/views/`](../../myrobot/views/) (MR01–MR11) and [`../../tank/views/`](../../tank/views/) (TK01–TK13).
 
 Syside draws the views from the model (see *Syside renders* below). The renders described here, made in two ways, are the PlantUML ones:
 

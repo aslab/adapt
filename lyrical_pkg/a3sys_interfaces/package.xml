@@ -4,7 +4,7 @@
   <name>a3sys_interfaces</name>
   <version>3.0.0</version>
   <description>A3Sys v3 generic ROS 2 interface definitions (messages and services), OpsCon v3.0 section 5.3.3.
-    Application-specific interfaces are in the application packages (A-1: a3sys_airship_interfaces).</description>
+    Application-specific interfaces are in the application packages (MyRobot and Tank need none: they use standard messages).</description>
   <maintainer email="aslab@upm.es">ASLab-UPM</maintainer>
   <license>BSD-3-Clause</license>
 

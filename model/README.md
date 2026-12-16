@@ -69,7 +69,7 @@ Additions of 14 December 2026 (hybrid A3Sys-S, D7.2 Appendix B):
 - **Open point from the runs**: on a WIG, `reduce_cruise_speed` lowers the craft in ground effect (0.18 m in
   S8 at L5). Its precondition should include a height margin. Not yet changed in the A-1 catalogue.
 
-The generic A3Sys model is in [`a3sys/`](a3sys/). It holds no application content. Each application of A3Sys has its own folder: AIRSHIP A-1 in [`airship/`](airship/), the MyRobot example in [`myrobot/`](myrobot/) and the tank example in [`tank/`](tank/).
+The generic A3Sys model is in [`a3sys/`](a3sys/). It holds no application content. Each application of A3Sys has its own folder: the MyRobot example in [`myrobot/`](myrobot/) and the tank example in [`tank/`](tank/). The AIRSHIP A-1 application model stays in [aslab/airship_a3sys](https://github.com/aslab/airship_a3sys).
 
 | File | Package | Contents |
 |------|---------|----------|
@@ -77,10 +77,6 @@ The generic A3Sys model is in [`a3sys/`](a3sys/). It holds no application conten
 | `a3sys/A3SysConcerns.sysml` | `A3SysConcerns` | Stakeholders (OpsCon user classes), concern definitions and usages (ISO 42010) |
 | `a3sys/A3SysRequirements.sysml` | `A3SysRequirements` | See the identifier table below |
 | `a3sys/A3SysMetamodel.sysml` | `A3SysMetamodel` | Status enums, `AuthorityLevel` L0–L5 with `LevelRank` / `Permits`, the SysSelf value layer, the AIRSHIP metamodel, adaptations and catalogue: the generic vocabulary of the self-model |
-| `airship/A3SysAirShip.sysml` | `A3SysAirShip` | A3Sys applied to AIRSHIP: imports `A3Sys` and holds the application-specific content of A-1 (OpsCon App. B): `FlightPhaseKind` and `A1ApplicationModel` with components, functions and designs, requirements, objectives, values, parameters and the catalogue of adaptations. Source of the YAML self-model |
-| `airship/A3SysAirShipApplication.sysml` | `A3SysAirShipApplication` | The A-1 application interface: `AirShipApplication :> A3SysArchitecture::Core::Application` (observers, evaluator, effector binding of `lyrical_pkg/applications/airship`). Apart from `A3SysAirShip.sysml`, which stays in the canonical layout of `yaml2sysml.py` |
-| `airship/A3SysAirShipSystem.sysml` | `A3SysAirShipSystem` | The A-1 application in full: observers, evaluator (anticipator, failsafe predictor, hard constraints, trajectory validator, power demand), ROS adapter and FCS bridge; A-1 supervised by A3Sys-C; the A3Sys-M operator console with its runtime and mockup world; state machines of the flight phases, objectives, GCS link, height estimation and FMS hosting; observation, anticipation, adaptation cycle and console loop. Hand-written; not read by the YAML tools |
-| `airship/A3SysAirShipViews.sysml`, `airship/views/` | `A3SysAirShipViews` | Views AS01–AS15 of the A-1 application, with PlantUML renders (`.puml`, `.svg`, `.png`) drawn after them. See [`airship/views/README.md`](airship/views/README.md) |
 | `myrobot/A3SysMyRobot.sysml`, `myrobot/A3SysMyRobotApplication.sysml` | `A3SysMyRobot`, `A3SysMyRobotApplication` | The MyRobot example (A3Sys 09), after the SysSelf article: self-model content (source of `lyrical_pkg/applications/myrobot/a3sys_myrobot/config/models/my_robot_*.yaml`) and application interface. Single-file export with the System and Views packages: `myrobot/export/A3SysMyRobot_v3.sysml` |
 | `myrobot/A3SysMyRobotSystem.sysml` | `A3SysMyRobotSystem` | MyRobot in full: items, ports and parts of the robot (LiDAR on PDU port 3, RGB-D camera, `pointcloud_to_laserscan`, AMCL, active and shadow Nav2, base, PDU, battery, mission manager, operator link); the application with its LiDAR scan and battery observers, range evaluator and ROS adapter; MyRobot supervised by A3Sys; the A3Sys-M laptop with the RobotWorld mockup; state machines of the robot phases, navigation design and goal; observation, range evaluation and adaptation cycle. Hand-written; not read by the YAML tools |
 | `myrobot/A3SysMyRobotViews.sysml`, `myrobot/views/` | `A3SysMyRobotViews` | Views MR01–MR11 of the MyRobot example, with PlantUML renders (`.puml`, `.svg`, `.png`) drawn after them. See [`myrobot/views/README.md`](myrobot/views/README.md) |
@@ -122,7 +118,7 @@ Views and their renders
 -----------------------
 
 Every image in the `views/` folders draws one view of the SysML model, declared in a views file:
-[`a3sys/A3SysViews.sysml`](a3sys/A3SysViews.sysml), [`airship/A3SysAirShipViews.sysml`](airship/A3SysAirShipViews.sysml),
+[`a3sys/A3SysViews.sysml`](a3sys/A3SysViews.sysml),
 [`myrobot/A3SysMyRobotViews.sysml`](myrobot/A3SysMyRobotViews.sysml) and [`tank/A3SysTankViews.sysml`](tank/A3SysTankViews.sysml).
 The view usage is typed by a view definition of `A3SysViews` (or a standard one) and exposes the model
 elements it shows. No SysML v2 renderer is installed, so each PNG and SVG is a PlantUML drawing
@@ -162,21 +158,6 @@ elements it shows. No SysML v2 renderer is installed, so each PNG and SVG is a P
 | [T03_grant_coverage.md](a3sys/views/T03_grant_coverage.md) (table) | `A3SysViews::Diagrams::'T03 Grant Agreement Coverage (OpsCon Appendix D)'` | `GrantCoverageView` | generated by [`generate.py`](a3sys/views/generate.py) |
 | [T04_deployments.md](a3sys/views/T04_deployments.md) (table) | `A3SysViews::Diagrams::'T04 Deployment Ceilings, Modes and Fault Injection (OpsCon Table 9)'` | `DeploymentTableView` | generated by [`generate.py`](a3sys/views/generate.py) |
 | (no render) | `A3SysViews::Diagrams::'T05 Complete Model (textual)'` | `(none)` | |
-| [AS01_context.png](airship/views/AS01_context.png) | `A3SysAirShipViews::Diagrams::'AS01 A-1 Supervision Context'` | `OperationalContextView` | [svg](airship/views/AS01_context.svg), [drawio](airship/views/AS01_context.drawio), [puml](airship/views/AS01_context.puml) |
-| [AS02_application.png](airship/views/AS02_application.png) | `A3SysAirShipViews::Diagrams::'AS02 A-1 Application Decomposition'` | `PartDecompositionView` | [svg](airship/views/AS02_application.svg), [drawio](airship/views/AS02_application.drawio), [puml](airship/views/AS02_application.puml) |
-| [AS03_paths.png](airship/views/AS03_paths.png) | `A3SysAirShipViews::Diagrams::'AS03 Observation and Effect Paths'` | `PartInterconnectionView` | [svg](airship/views/AS03_paths.svg), [drawio](airship/views/AS03_paths.drawio), [puml](airship/views/AS03_paths.puml) |
-| [AS04_operator_console.png](airship/views/AS04_operator_console.png) | `A3SysAirShipViews::Diagrams::'AS04 A3Sys-M Operator Console'` | `PartInterconnectionView` | [svg](airship/views/AS04_operator_console.svg), [drawio](airship/views/AS04_operator_console.drawio), [puml](airship/views/AS04_operator_console.puml) |
-| [AS05_selfmodel_structure.png](airship/views/AS05_selfmodel_structure.png) | `A3SysAirShipViews::Diagrams::'AS05 A-1 Self-Model: Components, Functions and Designs'` | `MetamodelView` | [svg](airship/views/AS05_selfmodel_structure.svg), [drawio](airship/views/AS05_selfmodel_structure.drawio), [puml](airship/views/AS05_selfmodel_structure.puml) |
-| [AS06_selfmodel_goals.png](airship/views/AS06_selfmodel_goals.png) | `A3SysAirShipViews::Diagrams::'AS06 A-1 Self-Model: Requirements, Failsafes, Objectives and Values'` | `MetamodelView` | [svg](airship/views/AS06_selfmodel_goals.svg), [drawio](airship/views/AS06_selfmodel_goals.drawio), [puml](airship/views/AS06_selfmodel_goals.puml) |
-| [AS07_catalogue.png](airship/views/AS07_catalogue.png) | `A3SysAirShipViews::Diagrams::'AS07 A-1 Catalogue of Adaptations'` | `MetamodelView` | [svg](airship/views/AS07_catalogue.svg), [drawio](airship/views/AS07_catalogue.drawio), [puml](airship/views/AS07_catalogue.puml) |
-| [AS08_flight_phases.png](airship/views/AS08_flight_phases.png) | `A3SysAirShipViews::Diagrams::'AS08 Flight Phases of the WIG Craft'` | `BehaviorStateView` | [svg](airship/views/AS08_flight_phases.svg), [drawio](airship/views/AS08_flight_phases.drawio), [puml](airship/views/AS08_flight_phases.puml) |
-| [AS09_objectives.png](airship/views/AS09_objectives.png) | `A3SysAirShipViews::Diagrams::'AS09 Mission Objectives and Fallbacks'` | `BehaviorStateView` | [svg](airship/views/AS09_objectives.svg), [drawio](airship/views/AS09_objectives.drawio), [puml](airship/views/AS09_objectives.puml) |
-| [AS10_link.png](airship/views/AS10_link.png) | `A3SysAirShipViews::Diagrams::'AS10 GCS Link Supervision (S8)'` | `BehaviorStateView` | [svg](airship/views/AS10_link.svg), [drawio](airship/views/AS10_link.drawio), [puml](airship/views/AS10_link.puml) |
-| [AS11_height.png](airship/views/AS11_height.png) | `A3SysAirShipViews::Diagrams::'AS11 Height Estimation (S3)'` | `BehaviorStateView` | [svg](airship/views/AS11_height.svg), [drawio](airship/views/AS11_height.drawio), [puml](airship/views/AS11_height.puml) |
-| [AS12_hosting.png](airship/views/AS12_hosting.png) | `A3SysAirShipViews::Diagrams::'AS12 FMS Hosting and Failover (S18)'` | `BehaviorStateView` | [svg](airship/views/AS12_hosting.svg), [drawio](airship/views/AS12_hosting.drawio), [puml](airship/views/AS12_hosting.puml) |
-| [AS13_observe_anticipate.png](airship/views/AS13_observe_anticipate.png) | `A3SysAirShipViews::Diagrams::'AS13 A-1 Observation and Anticipation'` | `BehaviorActionFlowView` | [svg](airship/views/AS13_observe_anticipate.svg), [drawio](airship/views/AS13_observe_anticipate.drawio), [puml](airship/views/AS13_observe_anticipate.puml) |
-| [AS14_adaptation_cycle.png](airship/views/AS14_adaptation_cycle.png) | `A3SysAirShipViews::Diagrams::'AS14 A-1 Adaptation Cycle'` | `BehaviorActionFlowView` | [svg](airship/views/AS14_adaptation_cycle.svg), [drawio](airship/views/AS14_adaptation_cycle.drawio), [puml](airship/views/AS14_adaptation_cycle.puml) |
-| [AS15_console_loop.png](airship/views/AS15_console_loop.png) | `A3SysAirShipViews::Diagrams::'AS15 Operator Console Loop'` | `BehaviorActionFlowView` | [svg](airship/views/AS15_console_loop.svg), [drawio](airship/views/AS15_console_loop.drawio), [puml](airship/views/AS15_console_loop.puml) |
 | [MR01_context.png](myrobot/views/MR01_context.png) | `A3SysMyRobotViews::Diagrams::'MR01 MyRobot Supervision Context'` | `OperationalContextView` | [svg](myrobot/views/MR01_context.svg), [drawio](myrobot/views/MR01_context.drawio), [puml](myrobot/views/MR01_context.puml) |
 | [MR02_navigation.png](myrobot/views/MR02_navigation.png) | `A3SysMyRobotViews::Diagrams::'MR02 Robot Navigation Pipelines'` | `PartInterconnectionView` | [svg](myrobot/views/MR02_navigation.svg), [drawio](myrobot/views/MR02_navigation.drawio), [puml](myrobot/views/MR02_navigation.puml) |
 | [MR03_application.png](myrobot/views/MR03_application.png) | `A3SysMyRobotViews::Diagrams::'MR03 MyRobot Application Decomposition'` | `PartDecompositionView` | [svg](myrobot/views/MR03_application.svg), [drawio](myrobot/views/MR03_application.drawio), [puml](myrobot/views/MR03_application.puml) |
@@ -203,29 +184,24 @@ elements it shows. No SysML v2 renderer is installed, so each PNG and SVG is a P
 | [TK12_phases_cutout.png](tank/views/TK12_phases_cutout.png) | `A3SysTankViews::Diagrams::'TK12 Process Phases and Heater Cutout'` | `BehaviorStateView` | [svg](tank/views/TK12_phases_cutout.svg), [drawio](tank/views/TK12_phases_cutout.drawio), [puml](tank/views/TK12_phases_cutout.puml) |
 | [TK13_adaptation_cycle.png](tank/views/TK13_adaptation_cycle.png) | `A3SysTankViews::Diagrams::'TK13 Tank Adaptation Cycle'` | `BehaviorActionFlowView` | [svg](tank/views/TK13_adaptation_cycle.svg), [drawio](tank/views/TK13_adaptation_cycle.drawio), [puml](tank/views/TK13_adaptation_cycle.puml) |
 
-Model v1 and the exports
-------------------------
+The exports
+-----------
 [`a3sys/export/`](a3sys/export/) holds the following files:
 
-- **`AirShip_A3Sys_v1.sysml`**: model v1, frozen. It describes the as-implemented `ros_pkg/`
-  (`autonomic_handler`, `mission_manager`, ArduPilot SITL bench) and is the reference for the current
-  status of the ROS package. The D04/D20 SVG/PDF/PNG renders of v1 are in [`../figures/`](../figures/).
-- **`AirShip_A3Sys_v2.sysml`**: model v2 (OpsCon v2.0), frozen.
-- **`AirShip_A3Sys_v3.sysml`**: the single-file export of this model, for tools that import a single
-  file (e.g. CATIA Magic): the generic A3Sys packages with the A-1 self-model and application
-  interface (`A3SysAirShip`, `A3SysAirShipApplication`).
+- **`A3Sys_v3.sysml`**: the single-file export of the generic A3Sys model, for tools that import a
+  single file (e.g. CATIA Magic). The frozen models v1 and v2 (`AirShip_A3Sys_v1/v2.sysml`) stay in
+  aslab/airship_a3sys.
 
 Each application also has a self-contained single-file export, with the generic A3Sys packages and
 all four packages of the application (self-model, application interface, System and Views):
 
 | Export | Root package | Application packages |
 |--------|--------------|----------------------|
-| [`airship/export/A3SysAirShip_v3.sysml`](airship/export/) | `A3SysAirShip_v3` | `A3SysAirShip`, `A3SysAirShipApplication`, `A3SysAirShipSystem`, `A3SysAirShipViews` |
 | [`myrobot/export/A3SysMyRobot_v3.sysml`](myrobot/export/) | `A3SysMyRobot_v3` | `A3SysMyRobot`, `A3SysMyRobotApplication`, `A3SysMyRobotSystem`, `A3SysMyRobotViews` |
 | [`tank/export/A3SysTank_v3.sysml`](tank/export/) | `A3SysTank_v3` | `A3SysTank`, `A3SysTankApplication`, `A3SysTankSystem`, `A3SysTankViews` |
 
-Regenerate the exports after every change (all four by default, or name the targets `a3sys`,
-`airship`, `myrobot`, `tank`):
+Regenerate the exports after every change (all three by default, or name the targets `a3sys`,
+`myrobot`, `tank`):
 
 ```sh
 python3 model/a3sys/export/build_single_file.py
@@ -244,12 +220,12 @@ syside check --warnings-as-errors model/
 
 Self-model generation (SA-02)
 -----------------------------
-`A3SysAirShip::A1ApplicationModel` (`model/airship/A3SysAirShip.sysml`) is the **source** of the A3Sys self-model. The configuration items `lyrical_pkg/applications/airship/a3sys_airship/config/models/a1_application_model.yaml` and `a1_catalogue.yaml` are generated from it, so edit the SysML, never the YAML:
+Each application model is the **source** of its A3Sys self-model. For MyRobot (the default of the tools), `A3SysMyRobot::MyRobotApplicationModel` (`model/myrobot/A3SysMyRobot.sysml`) generates the configuration items `lyrical_pkg/applications/myrobot/a3sys_myrobot/config/models/my_robot_application_model.yaml` and `my_robot_catalogue.yaml`; Tank is `A3SysTank::TankApplicationModel` (pass `--model`, `--definition` and `--output-dir`). Edit the SysML, never the YAML:
 
 ```sh
 python3 lyrical_pkg/tools/sysml2yaml.py            # regenerate both YAML files
 python3 lyrical_pkg/tools/sysml2yaml.py --check    # exit 1 if a committed file differs in content
-cd lyrical_pkg && ros2 run a3sys a3sys_release a3sys/config --write   # refresh the release manifest
+cd lyrical_pkg && ros2 run a3sys a3sys_release applications/myrobot/a3sys_myrobot/config --write   # refresh the release manifest
 python3 model/a3sys/export/build_single_file.py         # refresh the single-file exports
 ```
 
@@ -262,23 +238,17 @@ The generator uses a built-in, open-source parser of the restricted SysML subset
 
 Anything else is rejected with its line number. The generator also checks references, design–function consistency, and each adaptation's `requiredLevel` against its target.
 
-The Syside Automator Python library could replace the built-in parser if application models outgrow the subset. It is not used because it is proprietary, and the generator and its drift test (`lyrical_pkg/applications/airship/a3sys_airship/test/test_model_sync.py`) must run with open-source software only. See A3Sys 08 §5.6.
+The Syside Automator Python library could replace the built-in parser if application models outgrow the subset. It is not used because it is proprietary, and the generator and its drift test (`lyrical_pkg/applications/myrobot/a3sys_myrobot/test/test_model_sync.py`) must run with open-source software only. See A3Sys 08 §5.6.
 
-The reverse direction is covered by `lyrical_pkg/tools/yaml2sysml.py`. When the content was changed in YAML first, it compares the YAML with what the SysML generates and recommends the SysML changes, element by element, without writing anything. `--proposal FILE` writes the proposed file for review. `--apply` writes the SysML only if `A3SysAirShip.sysml` is in the tool's canonical layout (`--check-canonical`), so that no hand-written text can be lost. `--new` renders the first SysML file of a new system. Both tools are documented in `doc/A3Sys_09_Applying_A3Sys.md`.
+The reverse direction is covered by `lyrical_pkg/tools/yaml2sysml.py`. When the content was changed in YAML first, it compares the YAML with what the SysML generates and recommends the SysML changes, element by element, without writing anything. `--proposal FILE` writes the proposed file for review. `--apply` writes the SysML only if the application model (e.g. `A3SysMyRobot.sysml`) is in the tool's canonical layout (`--check-canonical`), so that no hand-written text can be lost. `--new` renders the first SysML file of a new system. Both tools are documented in `doc/A3Sys_09_Applying_A3Sys.md`.
 
 Notes
 -----
-- The A-1 application model in `A3SysAirShip` is illustrative. Its content is to be agreed with
-  the partners (OpsCon TBD items). It mirrors, element for element, the generated YAML self-model
-  (see above).
 - Mission phases are generic in `A3SysMetamodel` (`MissionPhaseKind`, without values). Each
-  application package specialises it; A-1 declares `FlightPhaseKind :> MissionPhaseKind` with the WIG
-  craft phases, and maps GROUND and LANDED to the generic roles IDLE and COMPLETED of
-  `PhaseRoleKind` (`phaseRoles`); unmapped phases are OPERATING. `DeploymentKind` is application-independent too: DEPLOY_M (mock-ups), DEPLOY_SIL,
-  DEPLOY_HIL and DEPLOY_SOI (the system of interest); for A-1, A3Sys-M, -S, -C (HIL) and -C (craft).
-- The default ceiling on A-1 is L2, with STATIC mode and no fault injection (`A1Operation.config`). The FMS command path is modelled as
-  physically disconnected (`fmsCommandPath.physicallyConnected = false`), so L3–L5 actions reach only
-  stacks without control authority.
+  application package specialises it; MyRobot declares `RobotPhaseKind :> MissionPhaseKind` and
+  maps PARKED and ARRIVED to the generic roles IDLE and COMPLETED of `PhaseRoleKind`
+  (`phaseRoles`); unmapped phases are OPERATING. `DeploymentKind` is application-independent too: DEPLOY_M (mock-ups), DEPLOY_SIL,
+  DEPLOY_HIL and DEPLOY_SOI (the system of interest).
 - Plan and Execute, anticipation, adaptation, the authority manager and the console are specified
   here. The v1 ROS package does not implement them yet.
 
@@ -292,15 +262,6 @@ Open points
   OpsCon text should say which.
 - **No `verify` of their own:** the stakeholder needs (SN) are covered only through their derived
   system requirements. The assumptions (AS) are not verified in the model.
-- **A-1 application content not yet updated to v3.** `A1ApplicationModel` (`airship/A3SysAirShip.sysml`)
-  is unchanged, because the runtime, the mockups, their tests and the YAML drift test depend on its
-  names and adaptation kinds. Still to do there, together with `lyrical_pkg`:
-  - the FCS internal sensors as components in all deployments (today `fcs_sensor_set` and
-    `height_from_fcs_sensors` model a second FCS, M/SIL only), and the FCS failsafes as `FcsFailsafe`
-    items (TBD-18, TBD-19);
-  - the companion computers as components, `hostedOn` for the FMS nodes, and `MIGRATE_NODE` /
-    `FMS_FAILOVER` adaptations (also in `a3sys/core/catalogue.py` `KINDS` and `sysml2yaml.py`);
-  - labels on the catalogue adaptations (all VERIFIED) once the generator reads them.
 - **Hard constraints 4 and 5** (human authority P-2, COLREG and crew awareness CO-06) are inputs
   of `HardConstraintsSatisfied`, not computed from the self-model: they come from the anticipator
   and, where present, the configuration verifier. Promotion of dynamic assemblies to VERIFIED in a

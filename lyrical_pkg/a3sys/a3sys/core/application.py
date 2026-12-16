@@ -19,7 +19,7 @@ guards are the same for every system. Three things are not, and an application s
   reconfiguration how an adaptation reaches the system: the transports behind the effect
                   points (stack reconfiguration, node power, mission command path).
 
-An application is a subclass of Application in its own package (A-1: a3sys_airship), named in
+An application is a subclass of Application in its own package (e.g. a3sys_myrobot), named in
 the deployment configuration (`application: package.module:Class`). The ROS part (input
 subscriptions, services, effector transports) is a separate adapter named by `ros_adapter`
 (see a3sys.ros.application), so that this module and the core stay free of ROS.

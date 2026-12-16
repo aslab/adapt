@@ -12,7 +12,7 @@ The core is the same class the ROS nodes run (DP-01); only the clock, the transp
 authority bus differ. Runs are deterministic for a given scenario, level and seed.
 
 Generic: the mockup world of a system is application-specific and lives in the application's
-mockup package (A-1: a3sys_airship_mockups). A world offers
+mockup package (e.g. a3sys_myrobot_mockups). A world offers
 
     step(dt)                     advance the simulated system
     feed(core, now)              write its signals into the core (generic observers and the

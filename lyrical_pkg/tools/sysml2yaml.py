@@ -3,13 +3,13 @@
 # ASLab - Autonomous Systems Laboratory, Universidad Politecnica de Madrid (UPM)
 # Project : AIRSHIP (Horizon Europe GA 101096487), tasks T7.2 and T7.3
 # System  : A3Sys v3 - AIRSHIP Awareness, Anticipation and Adaptation System
-# Baseline: A3Sys OpsCon v3.0 (5.3 b, 7.3; SA-11, C-22); SysML A3SysAirShip::A1ApplicationModel;
+# Baseline: A3Sys OpsCon v3.0 (5.3 b, 7.3; SA-11, C-22); SysML A3SysMyRobot::MyRobotApplicationModel;
 #           SA-02 (self-model derived from the engineering model); CO-08 (open source only)
 # Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
 # ===========================================================================================
 """Generate the A3Sys self-model configuration items from the SysML v2 engineering model.
 
-The SysML application model (an ``item def`` such as ``A3SysAirShip::A1ApplicationModel``)
+The SysML application model (an ``item def`` such as ``A3SysMyRobot::MyRobotApplicationModel``)
 is the source; the YAML application model and catalogue loaded by A3Sys at run time are
 generated from it, so that the run-time self-model is derived from the engineering model
 (SA-02) instead of being kept in step by hand.
@@ -42,8 +42,8 @@ A full parser such as the Syside Automator Python library (Sensmetry, proprietar
 required) could replace the parser below; it is not used so that generation and the drift
 test run everywhere, including the container, with open-source software only.
 
-Usage:  sysml2yaml.py [--model model/airship/A3SysAirShip.sysml] [--definition A1ApplicationModel]
-                      [--output-dir lyrical_pkg/applications/airship/a3sys_airship/config/models] [--check]
+Usage:  sysml2yaml.py [--model model/myrobot/A3SysMyRobot.sysml] [--definition MyRobotApplicationModel]
+                      [--output-dir lyrical_pkg/applications/myrobot/a3sys_myrobot/config/models] [--check]
 """
 from __future__ import annotations
 
@@ -59,8 +59,9 @@ import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
-DEFAULT_MODEL = os.path.join(REPO, 'model', 'airship', 'A3SysAirShip.sysml')
-DEFAULT_OUTPUT = os.path.join(REPO, 'lyrical_pkg', 'applications', 'airship', 'a3sys_airship', 'config', 'models')
+DEFAULT_MODEL = os.path.join(REPO, 'model', 'myrobot', 'A3SysMyRobot.sysml')
+DEFAULT_DEFINITION = 'MyRobotApplicationModel'
+DEFAULT_OUTPUT = os.path.join(REPO, 'lyrical_pkg', 'applications', 'myrobot', 'a3sys_myrobot', 'config', 'models')
 
 
 class SysmlSubsetError(Exception):
@@ -310,7 +311,7 @@ def find_phase_enum(text: str) -> Optional[PhaseEnum]:
     return phase_enum
 
 
-def parse_application_model(path: str, definition: str = 'A1ApplicationModel') -> Element:
+def parse_application_model(path: str, definition: str = DEFAULT_DEFINITION) -> Element:
     with open(path, encoding='utf-8') as f:
         text = f.read()
     tokens, line = find_definition(text, definition)
@@ -581,7 +582,7 @@ def dump(data: Dict[str, Any]) -> str:
     return yaml.safe_dump(data, sort_keys=False, default_flow_style=None, width=110, allow_unicode=True)
 
 
-def generate(model_path: str = DEFAULT_MODEL, definition: str = 'A1ApplicationModel'
+def generate(model_path: str = DEFAULT_MODEL, definition: str = DEFAULT_DEFINITION
              ) -> Dict[str, Tuple[Dict[str, Any], str]]:
     """{file name: (data, text)} for the application model and the catalogue."""
     gen = Generator(parse_application_model(model_path, definition))
@@ -595,7 +596,7 @@ def generate(model_path: str = DEFAULT_MODEL, definition: str = 'A1ApplicationMo
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.split('\n\n')[0])
     parser.add_argument('--model', default=DEFAULT_MODEL, help='SysML file with the application model')
-    parser.add_argument('--definition', default='A1ApplicationModel', help='item def to generate from')
+    parser.add_argument('--definition', default=DEFAULT_DEFINITION, help='item def to generate from')
     parser.add_argument('--output-dir', default=DEFAULT_OUTPUT, help='where the YAML files are written')
     parser.add_argument('--check', action='store_true',
                         help='do not write; exit 1 if a committed file differs in content from the model')

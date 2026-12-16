@@ -46,7 +46,7 @@ class ConsoleRos(Node):
     def __init__(self, model: ConsoleModel):
         super().__init__('a3sys_console')
         # Application hints for the input fields (the console itself is generic); the
-        # application's launch file sets them (A-1: a3sys_airship_mockups a3sys_m.launch.py).
+        # application's launch file sets them (e.g. a3sys_myrobot_mockups myrobot_m.launch.py).
         self.hints = {}
         for name in ('pre_approve_hint', 'scenario_hint', 'fault_hint', 'fault_help'):
             self.declare_parameter(name, '')

@@ -17,7 +17,7 @@ Every component is judged by one polymorphic function, `observe_state()`. It app
 
 The example comes with a simulation of the tank and the three controllers, scenarios with a headless regression, and an operation console in the terminal, built with [Textual](https://textual.textualize.io/). In the console you can watch the system and inject faults into the controllers.
 
-Tank uses the generic A3Sys core unchanged, like the other two applications: [A-1](../airship/README.md) (the AIRSHIP craft) and [MyRobot](../myrobot/README.md). It is plain Python and needs no ROS at run time.
+Tank uses the generic A3Sys core unchanged, like the other application here, [MyRobot](../myrobot/README.md). It is plain Python and needs no ROS at run time.
 
 ## Quick start
 
@@ -220,7 +220,7 @@ All the application's own state goes through the observations, so an A3Sys log r
 
 ### The self-model and the catalogue (`model/tank/A3SysTank.sysml`)
 
-The source is the SysML model [`A3SysTank.sysml`](../../../model/tank/A3SysTank.sysml), item def `TankApplicationModel`, as for the A-1 and MyRobot. The two files in `config/models/` that A3Sys loads are generated from it: do not edit them. The self-model has:
+The source is the SysML model [`A3SysTank.sysml`](../../../model/tank/A3SysTank.sysml), item def `TankApplicationModel`, as for MyRobot. The two files in `config/models/` that A3Sys loads are generated from it: do not edit them. The self-model has:
 
 - **Values:** safety (weight 1.0) and product quality (0.5).
 - **Components:** the sensor, the heater, the controller switch and the three controllers.
@@ -314,4 +314,4 @@ The tests (`python -m pytest -q test`, 77 tests in about 18 s) also cover:
 
 - [`lyrical_pkg/README.md`](../../README.md): the generic packages and the application interface.
 - [A3Sys 09 — Applying A3Sys](https://github.com/aslab/airship_a3sys/blob/main/doc/A3Sys_09_Applying_A3Sys.md): how to write an application.
-- [MyRobot](../myrobot/README.md) and [A-1](../airship/README.md): the other two applications.
+- [MyRobot](../myrobot/README.md): the other application.

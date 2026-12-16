@@ -26,7 +26,7 @@ integrity-checked against the release manifest, as at start-up, unless --no-veri
 Usage:
     selfmodel2owl.py --config-package a3sys_myrobot --deployment myrobot_m [-o myrobot_m.owl]
     selfmodel2owl.py --config-root <app_pkg>/config --deployment a3sys_m --check pellet
-    selfmodel2owl.py --config-package a3sys_airship --all --output-dir owl/
+    selfmodel2owl.py --config-package a3sys_myrobot --all --output-dir owl/
 
 Requirements: Owlready2 (0.51 in the A3Sys image); Java for --check.
 Exit status: 0 written, 1 configuration error or inconsistent ontology, 2 usage error.

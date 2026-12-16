@@ -4,7 +4,7 @@
 # ===========================================================================================
 """Run every scenario of an application's suite at every applicable level headless, check the
 outcome and write a report. Generic: the suite (scenarios, matrix, run, load) comes from the
-application's mockup package, e.g. a3sys_airship_mockups (executable a3sys_airship_ci)."""
+application's mockup package, e.g. a3sys_myrobot_mockups (executable a3sys_myrobot_ci)."""
 import argparse
 import json
 import time

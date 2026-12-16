@@ -20,7 +20,7 @@ One process, several nodes:
                               them: created on raise BEFORE the level is announced, destroyed on
                               lower BEFORE the level is announced (AU-06).
 
-Parameters: config_package (the application package that holds config/, e.g. a3sys_airship) or
+Parameters: config_package (the application package that holds config/, e.g. a3sys_myrobot) or
 config_root (a config directory), and deployment (a configuration in config/deployments/).
 """
 import json
@@ -59,7 +59,7 @@ TOPIC_AUTHORITY = '/a3sys/authority'
 
 
 def package_config_root(package: str) -> str:
-    """config/ of an installed application package (e.g. a3sys_airship)."""
+    """config/ of an installed application package (e.g. a3sys_myrobot)."""
     from ament_index_python.packages import PackageNotFoundError, get_package_share_directory
     try:
         return os.path.join(get_package_share_directory(package), 'config')
@@ -73,7 +73,7 @@ def resolve_config_root(config_root: str, config_package: str) -> str:
     if config_package:
         return package_config_root(config_package)
     raise ConfigurationError('no configuration: set the parameter config_package (application package, '
-                             'e.g. a3sys_airship) or config_root')
+                             'e.g. a3sys_myrobot) or config_root')
 
 
 def load_ros_adapter(spec: str, node: Node, core, lock) -> RosApplicationAdapter:
