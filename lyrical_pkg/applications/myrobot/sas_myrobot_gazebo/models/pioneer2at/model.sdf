@@ -17,7 +17,7 @@
      The model frame is on the ground under the centre of the body (= base_footprint =
      base_link); the static transforms of the sensors are in launch/myrobot_gazebo.launch.py.
      ========================================================================================== -->
-<sdf version="1.9">
+<sdf version="1.12">
   <model name="pioneer2at">
     <link name="base_link">
       <inertial>

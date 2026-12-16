@@ -144,6 +144,7 @@ class RobotNode(Node):
             return                                              # no power: the driver is silent
         msg.ranges = ranges
         msg.intensities = []
+        msg.header.frame_id = 'laser'                           # the driver's frame, whatever Gazebo calls it
         self.pub_lidar.publish(msg)
         if self.sw.scan_source() == 'lidar':
             self.pub_scan.publish(msg)
