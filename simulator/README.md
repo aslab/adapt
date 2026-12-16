@@ -134,7 +134,7 @@ sudo dpkg -i /tmp/ros2-apt-source.deb && sudo apt update
 sudo apt install -y ros-lyrical-desktop ros-dev-tools ros-lyrical-mavros ros-lyrical-ros-gz \
     rapidjson-dev libopencv-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
     gstreamer1.0-plugins-bad gstreamer1.0-libav gstreamer1.0-gl \
-    python3-tk python3-yaml python3-pytest default-jre-headless \
+    python3-pip python3-tk python3-yaml python3-pytest default-jre-headless \
     python3-wxgtk4.0 python3-shapely python3-numpy python3-pil cmake build-essential git
 sudo /opt/ros/lyrical/lib/mavros/install_geographiclib_datasets.sh
 ```
@@ -177,6 +177,8 @@ echo 'source <repository>/simulator/setup.bash' >> ~/.bashrc && source ~/.bashrc
 <repository>/simulator/scripts/run_gazebo.sh                          # wig_ship, land-water-air world
 <repository>/simulator/scripts/run_gazebo.sh --world valle_gran_rey   # A-1 at Valle Gran Rey
 ```
+
+To open a world with `gz sim` directly instead of through `run_gazebo.sh`, first source `setup.bash` (for `GZ_SIM_RESOURCE_PATH` and the plugin paths) and run `scripts/build_world_models.py` once: it generates the meshes of `vgr_port` and `ocean`, which `run_gazebo.sh` otherwise builds on its first start. On a machine without OpenGL 3.3 (many VMs), prefix the command with `LIBGL_ALWAYS_SOFTWARE=1 QT_QPA_PLATFORM=xcb`, which is what `--software-gl` does.
 
 Then fly the mission from the MAVProxy prompt as in [Run with Gazebo](#run-with-gazebo), with the mission files under `<repository>/simulator/missions/`. Without a GPU, OpenGL falls back to software rendering and Gazebo is slow: add `--no-cameras`. The A3Sys-S scenarios run as in [Run the A3Sys-S scenarios](#run-the-a3sys-s-scenarios), with `A3SYS_REPO=<repository>`; for the A3Sys ROS packages, see [`lyrical_pkg/README.md`](../lyrical_pkg/README.md).
 
@@ -333,7 +335,10 @@ The Gazebo GUI, the MAVProxy map and console, and the connection to a ground sta
 | Symptom | Cause and fix |
 |---|---|
 | `Authorization required` or Gazebo does not open a window | On the host: `xhost +local:$HOSTNAME` (as for the development container). With X11 rather than Wayland, also mount `-v /tmp/.X11-unix:/tmp/.X11-unix` |
-| `wxpython needs to be >=4.2.1 on Python >=3.10. Cannot show GUI` | The image predates the wxPython step of the Containerfile. MAVProxy still works at its prompt, without console and map. Rebuild the image, or in the running container: `sudo apt-get install -y libsecret-1-0` and `pip3 install --user --only-binary=wxPython -f https://extras.wxpython.org/wxPython4/extras/linux/gtk3/ubuntu-22.04/ "wxPython>=4.2.1"` |
+| `gz-sim-gui-client has stopped unexpectedly`; `gazebo.log` says `OpenGL 3.3 is not supported` and the GUI segfaults in Ogre | The GPU driver (often in a VM) does not offer OpenGL 3.3, which Ogre2 needs. The simulation keeps running; only the window is lost. Run `scripts/run_gazebo.sh --software-gl` (Mesa llvmpipe, slower; add `--no-cameras`), or `--gui-engine ogre` (Ogre 1), or both. `glxinfo -B` (package `mesa-utils`) shows the OpenGL version you have |
+| `wxpython needs to be >=4.2.1 on Python >=3.10. Cannot show GUI` | wxPython is missing for the Python that runs MAVProxy. MAVProxy still works at its prompt, without console and map. Install `python3-wxgtk4.0` (Ubuntu 26.04 ships 4.2.4); the ArduPilot venv sees it |
+| `mavproxy.py: No such file or directory` | The ArduPilot venv is not on `PATH`. `setup.bash` adds `~/venv-ardupilot/bin` when it exists; otherwise `pip install MAVProxy` in the venv |
+| A new run shows an old world, or SITL connects to the wrong Gazebo | A Gazebo server from an earlier run is still alive. Stop it with `pkill -f 'gz sim'` and start again |
 | SITL keeps printing `Waiting for connection` | Gazebo is not running, is paused, or did not load the ArduPilotPlugin. Look at `~/sim/run/gazebo/gazebo.log` |
 | `Unable to start JSBSim` | `JSBSim` is not in the PATH, or `jsbsim/aircraft/WIG` was not copied (`~/sim/run/jsbsim/aircraft`) |
 | `Arm: Accels inconsistent` or `AHRS: waiting for home` | Normal for the first 10–20 s after start. `fly_mission.py` keeps trying to arm |
