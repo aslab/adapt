@@ -20,7 +20,8 @@ lyrical_pkg/
 └── applications/
     ├── myrobot/              MyRobot example (SysSelf mobile robot)
     │   ├── a3sys_myrobot/             application plugin, ROS adapter, configs, launch
-    │   └── a3sys_myrobot_mockups/     robot mockup, scenarios R1–R4, launch
+    │   ├── a3sys_myrobot_mockups/     robot mockup, scenarios R1–R4, launch
+    │   └── a3sys_myrobot_gazebo/      Pioneer 2-AT in Gazebo Jetty with Nav2, launch
     └── tank/                 Tank example (redundant controllers)
         └── a3sys_tank/                application, simulation, scenarios, console, configs
 ```
@@ -35,6 +36,7 @@ MyRobot shows the minimum an application needs: it reads standard ROS messages (
 | `a3sys_console` | ament_python | A3Sys Control Console, an independent Tk GUI. It shows a permanent banner with the level, adaptation mode, ceiling, highest mode, deployment and a "fault injection enabled" indicator; every level or mode change must be acknowledged. Tabs: Situation, Subsystems (companion computers and their nodes, FCS failsafes; CN-06), Configurations (design in use per function with its label, alternatives with value, hard constraints and verdict; CN-07), Decisions (L4 confirm/reject), Controls (raise, lower, adaptation mode, pre-approve, replay, readiness), Advisories and, where fault injection is enabled, Scenarios (CN-08). Application hints (scenario and fault names) come as launch parameters | `A3SysArchitecture::Console` |
 | `a3sys_myrobot` | ament_python | MyRobot example: `MyRobotApplication` (a LiDAR scan of zeros makes the LiDAR unavailable; battery range against the goal and the safe waypoint), `MyRobotRosAdapter`, configuration items (`myrobot_m`, `myrobot_soi`), launch `myrobot` | `A3SysMyRobot`, `A3SysMyRobotApplication` |
 | `a3sys_myrobot_mockups` | ament_python | Robot mockup, scenarios R1–R4 after the SysSelf article (LiDAR lost → camera + `pointcloud_to_laserscan`; operator link lost → safe waypoint; battery shortfall), headless regression `a3sys_myrobot_ci`, launch `myrobot_m`; the operation console (`a3sys_myrobot_console`), a Textual terminal console that runs the mockup and the A3Sys core in one process without ROS | `A3SysMyRobot` |
+| `a3sys_myrobot_gazebo` | ament_python | MyRobot on a simulated Pioneer 2-AT: Gazebo Jetty world (mine gallery) and robot model (2D LiDAR, RGB-D camera, skid steer), Nav2 with AMCL, `pointcloud_to_laserscan`, and the robot software that gives A3Sys the mockup's interfaces (PDU, LiDAR faults, `/scan` switch, battery, diagnostics, mission manager); launch `myrobot_gazebo`. Needs `ros_gz`, Nav2 and `pointcloud_to_laserscan` at run time, not in the A3Sys image | `A3SysMyRobot` |
 | `a3sys_tank` | ament_python | Tank example: `TankApplication` (one polymorphic `observe_state()` for every component; MPC, then LQR, then PID, then a safe hold), the tank simulation, scenarios with the headless regression `a3sys_tank_ci`, the operation console `a3sys_tank_console`, configuration items (`tank_m`, `tank_soi`) | `A3SysTank` |
 
 ### Application interface

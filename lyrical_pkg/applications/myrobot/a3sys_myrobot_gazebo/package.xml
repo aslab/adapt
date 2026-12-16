@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- ASLab-UPM - A3Sys v3 - MyRobot example application in Gazebo -->
+<package format="3">
+  <name>a3sys_myrobot_gazebo</name>
+  <version>1.0.0</version>
+  <description>The MyRobot example of A3Sys on a simulated Pioneer 2-AT: a Gazebo Jetty world (mine
+    gallery) with a skid-steer Pioneer 2-AT carrying a 2D LiDAR and an RGB-D camera, Nav2 with AMCL,
+    pointcloud_to_laserscan, and the robot software that gives A3Sys the interfaces of the
+    MyRobot mock-up (PDU, LiDAR faults, scan switch, battery, diagnostics, mission manager).</description>
+  <maintainer email="aslab@upm.es">ASLab-UPM</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <depend>a3sys_interfaces</depend>
+  <exec_depend>a3sys</exec_depend>
+  <exec_depend>a3sys_myrobot</exec_depend>
+  <exec_depend>a3sys_myrobot_mockups</exec_depend>
+  <exec_depend>a3sys_console</exec_depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>action_msgs</exec_depend>
+  <exec_depend>diagnostic_msgs</exec_depend>
+  <exec_depend>geometry_msgs</exec_depend>
+  <exec_depend>nav_msgs</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>tf2_ros</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>nav2_msgs</exec_depend>
+  <exec_depend>nav2_bringup</exec_depend>
+  <exec_depend>pointcloud_to_laserscan</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+  <test_depend>python3-yaml</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>
