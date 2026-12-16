@@ -1,0 +1,206 @@
+<?xml version="1.0"?>
+<!--
+  AIRSHIP A1 Wing-In-Ground UAV - Gazebo Classic 11 / gazebo_ros_pkgs (ROS 2)
+  Generated from A1_V10_Cosmetic (CAD) + 1762250678559_super.sdf (sensors) + field photographs.
+  Frame: X forward (nose), Y left, Z up, metres. Origin = CAD origin (keeps all sensor poses of the old world).
+  Mass/inertia: estimate (20 kg as in the old file; 60 % shell structure, 40 % payload box at x=0.35). Replace with measured values.
+  Nacelles, propellers and nose sensor pod are cosmetic primitives placed from the photos (not in the CAD).
+-->
+<sdf version="1.7">
+  <model name="A1">
+    <static>false</static>
+    <self_collide>false</self_collide>
+
+    <link name="link">
+      <inertial>
+        <pose>-0.209 0 0.115 0 0 0</pose>
+        <mass>20</mass>
+        <inertia><ixx>14.831</ixx><ixy>-0.006</ixy><ixz>5.427</ixz><iyy>25.724</iyy><iyz>0.001</iyz><izz>37.144</izz></inertia>
+      </inertial>
+      <visual name="body_visual">
+        <geometry><mesh><uri>model://A1/meshes/A1_body.dae</uri></mesh></geometry>
+      </visual>
+      <visual name="nacelle_left_visual"><pose>0.8 0.62 0.18 0 1.570796 0</pose><geometry><cylinder><radius>0.075</radius><length>0.55</length></cylinder></geometry><material><ambient>0.736 0.744 0.752 1</ambient><diffuse>0.92 0.93 0.94 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="nacelle_left_nose_visual"><pose>1.075 0.62 0.18 0 0 0</pose><geometry><sphere><radius>0.075</radius></sphere></geometry><material><ambient>0.736 0.744 0.752 1</ambient><diffuse>0.92 0.93 0.94 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="nacelle_left_lens_visual"><pose>1.145 0.62 0.18 0 1.570796 0</pose><geometry><cylinder><radius>0.025</radius><length>0.012</length></cylinder></geometry><material><ambient>0.024 0.024 0.024 1</ambient><diffuse>0.03 0.03 0.03 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="pylon_left_visual"><pose>0.78 0.44 0.17 0 0 0</pose><geometry><box><size>0.3 0.3 0.025</size></box></geometry><material><ambient>0.736 0.744 0.752 1</ambient><diffuse>0.92 0.93 0.94 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="spinner_left_visual"><pose>0.99 0.62 0.18 0 1.570796 0</pose><geometry><cylinder><radius>0.035</radius><length>0.05</length></cylinder></geometry><material><ambient>0.44 0.448 0.464 1</ambient><diffuse>0.55 0.56 0.58 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="propeller_left_visual"><pose>0.985 0.62 0.18 0.6 0 0</pose><geometry><box><size>0.012 0.56 0.045</size></box></geometry><material><ambient>0.024 0.024 0.024 1</ambient><diffuse>0.03 0.03 0.03 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="nacelle_right_visual"><pose>0.8 -0.62 0.18 0 1.570796 0</pose><geometry><cylinder><radius>0.075</radius><length>0.55</length></cylinder></geometry><material><ambient>0.736 0.744 0.752 1</ambient><diffuse>0.92 0.93 0.94 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="nacelle_right_nose_visual"><pose>1.075 -0.62 0.18 0 0 0</pose><geometry><sphere><radius>0.075</radius></sphere></geometry><material><ambient>0.736 0.744 0.752 1</ambient><diffuse>0.92 0.93 0.94 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="nacelle_right_lens_visual"><pose>1.145 -0.62 0.18 0 1.570796 0</pose><geometry><cylinder><radius>0.025</radius><length>0.012</length></cylinder></geometry><material><ambient>0.024 0.024 0.024 1</ambient><diffuse>0.03 0.03 0.03 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="pylon_right_visual"><pose>0.78 -0.44 0.17 0 0 0</pose><geometry><box><size>0.3 0.3 0.025</size></box></geometry><material><ambient>0.736 0.744 0.752 1</ambient><diffuse>0.92 0.93 0.94 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="spinner_right_visual"><pose>0.99 -0.62 0.18 0 1.570796 0</pose><geometry><cylinder><radius>0.035</radius><length>0.05</length></cylinder></geometry><material><ambient>0.44 0.448 0.464 1</ambient><diffuse>0.55 0.56 0.58 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="propeller_right_visual"><pose>0.985 -0.62 0.18 -0.6 0 0</pose><geometry><box><size>0.012 0.56 0.045</size></box></geometry><material><ambient>0.024 0.024 0.024 1</ambient><diffuse>0.03 0.03 0.03 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <visual name="nose_sensor_pod_visual"><pose>1.45 0 0.3 0 0 0</pose><geometry><box><size>0.22 0.17 0.07</size></box></geometry><material><ambient>0.024 0.024 0.024 1</ambient><diffuse>0.03 0.03 0.03 1</diffuse><specular>0.2 0.2 0.2 1</specular></material></visual>
+      <collision name="fuselage_fwd_collision"><pose>0.75 0 0.01 0 0 0</pose><geometry><box><size>2.3 0.52 0.62</size></box></geometry></collision>
+      <collision name="tail_boom_collision"><pose>-1.4 0 0.12 0 0.17 0</pose><geometry><box><size>2 0.42 0.36</size></box></geometry></collision>
+      <collision name="wing_left_collision"><pose>0.166 1.51 0.01 0.185 0 0</pose><geometry><box><size>0.72 2.5 0.1</size></box></geometry></collision>
+      <collision name="wing_right_collision"><pose>0.166 -1.51 0.01 -0.185 0 0</pose><geometry><box><size>0.72 2.5 0.1</size></box></geometry></collision>
+      <collision name="fin_left_collision"><pose>-2.4 0.33 0.64 -0.41 0 0</pose><geometry><box><size>0.5 0.04 0.45</size></box></geometry></collision>
+      <collision name="fin_right_collision"><pose>-2.4 -0.33 0.64 0.41 0 0</pose><geometry><box><size>0.5 0.04 0.45</size></box></geometry></collision>
+      <collision name="h_stabilizer_collision"><pose>-2.62 0 0.873 0 0 0</pose><geometry><box><size>0.6 2.44 0.05</size></box></geometry></collision>
+    </link>
+    <link name="camera_link_FPV">
+      <pose>1.7 0 0.23 0 0 0</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>1e-6</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-6</iyy><iyz>0</iyz><izz>1e-6</izz></inertia></inertial>
+      <visual name="camera_link_FPV_visual"><geometry><box><size>0.02 0.02 0.02</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Black</name></script></material></visual>
+      <sensor type="camera" name="cameraFPV">
+        <update_rate>30.0</update_rate>
+        <camera name="FPV">
+          <horizontal_fov>1.3962634</horizontal_fov>
+          <image><width>800</width><height>800</height><format>R8G8B8</format></image>
+          <clip><near>0.1</near><far>700</far></clip>
+          <noise><type>gaussian</type><mean>0.0</mean><stddev>0.007</stddev></noise>
+        </camera>
+        <plugin name="camera_controller_FPV" filename="libgazebo_ros_camera.so">
+          <ros><namespace>/</namespace><remapping>~/out:=image_raw_FPV</remapping></ros>
+          <camera_name>FPV</camera_name>
+          <frame_name>camera_link_FPV</frame_name>
+          <hack_baseline>0.07</hack_baseline>
+        </plugin>
+      </sensor>
+    </link>
+    <joint name="camera_link_FPV_joint" type="fixed"><parent>link</parent><child>camera_link_FPV</child></joint>
+    <link name="lidar_link">
+      <pose>1.8 0 -0.1 1.570796 1.570796 0</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>1e-6</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-6</iyy><iyz>0</iyz><izz>1e-6</izz></inertia></inertial>
+      <visual name="lidar_link_visual"><geometry><cylinder><radius>0.006</radius><length>0.05</length></cylinder></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Orange</name></script></material></visual>
+      <sensor name="laser" type="ray">
+        <pose>0 0 0 1.57079633 0 1.65806</pose>
+        <always_on>1</always_on>
+        <update_rate>20</update_rate>
+        <visualize>false</visualize>
+        <ray>
+          <scan>
+            <horizontal><samples>300</samples><resolution>1</resolution><min_angle>-1.5708</min_angle><max_angle>1.5708</max_angle></horizontal>
+            <vertical><samples>60</samples><resolution>1</resolution><min_angle>-0.0872665</min_angle><max_angle>0.0872665</max_angle></vertical>
+          </scan>
+          <range><min>0.06</min><max>250</max><resolution>0.01</resolution></range>
+          <noise><type>gaussian</type><mean>0.0</mean><stddev>0.02</stddev></noise>
+        </ray>
+        <plugin name="LaserPlugin" filename="libgazebo_ros_ray_sensor.so">
+          <ros><namespace>/</namespace><remapping>~/out:=scan</remapping></ros>
+          <min_distance>0.2</min_distance>
+          <max_distance>250.0</max_distance>
+          <output_type>sensor_msgs/PointCloud2</output_type>
+          <frame_name>lidar_link</frame_name>
+        </plugin>
+      </sensor>
+    </link>
+    <joint name="lidar_link_joint" type="fixed"><parent>link</parent><child>lidar_link</child></joint>
+    <link name="altitude_lidar_link">
+      <pose>0 0 -0.3 3.141593 0 0</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>1e-6</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-6</iyy><iyz>0</iyz><izz>1e-6</izz></inertia></inertial>
+      <visual name="altitude_lidar_link_visual"><geometry><cylinder><radius>0.1</radius><length>0.05</length></cylinder></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Red</name></script></material></visual>
+      <sensor name="alt_laser" type="ray">
+        <pose>0 0 0.03 0 -1.570796 0</pose>
+        <always_on>1</always_on>
+        <update_rate>20</update_rate>
+        <visualize>true</visualize>
+        <ray>
+          <scan>
+            <horizontal><samples>640</samples><resolution>1</resolution><min_angle>-0.0523599</min_angle><max_angle>0.0523599</max_angle></horizontal>
+            <vertical><samples>1</samples><resolution>1</resolution><min_angle>0</min_angle><max_angle>0</max_angle></vertical>
+          </scan>
+          <range><min>0.08</min><max>30.0</max><resolution>0.01</resolution></range>
+          <noise><type>gaussian</type><mean>0.0</mean><stddev>0.02</stddev></noise>
+        </ray>
+        <plugin name="AltitudeLaserPlugin" filename="libgazebo_ros_ray_sensor.so">
+          <ros><namespace>/</namespace><remapping>~/out:=altitude_scan</remapping></ros>
+          <min_distance>0.1</min_distance>
+          <max_distance>100.0</max_distance>
+          <output_type>sensor_msgs/LaserScan</output_type>
+          <frame_name>altitude_lidar_link</frame_name>
+        </plugin>
+      </sensor>
+    </link>
+    <joint name="altitude_lidar_link_joint" type="fixed"><parent>link</parent><child>altitude_lidar_link</child></joint>
+    <link name="camera_left_link">
+      <pose>0.5 0.86 -0.1 0 0 0</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>1e-6</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-6</iyy><iyz>0</iyz><izz>1e-6</izz></inertia></inertial>
+      <visual name="camera_left_link_visual"><geometry><box><size>0.025 0.025 0.025</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Red</name></script></material></visual>
+      <sensor name="left_camera_sensor" type="camera">
+        <always_on>true</always_on>
+        <update_rate>30</update_rate>
+        <camera>
+          <horizontal_fov>1.3962634</horizontal_fov>
+          <image><width>2464</width><height>2056</height><format>R8G8B8</format></image>
+          <clip><near>0.1</near><far>100</far></clip>
+        </camera>
+        <plugin name="left_camera_plugin" filename="libgazebo_ros_camera.so">
+          <ros><namespace>wig_airship</namespace></ros>
+          <camera_name>left</camera_name>
+          <frame_name>camera_left_link</frame_name>
+        </plugin>
+      </sensor>
+    </link>
+    <joint name="camera_left_link_joint" type="fixed"><parent>link</parent><child>camera_left_link</child></joint>
+    <link name="camera_right_link">
+      <pose>0.5 -0.86 -0.1 0 0 0</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>1e-6</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-6</iyy><iyz>0</iyz><izz>1e-6</izz></inertia></inertial>
+      <visual name="camera_right_link_visual"><geometry><box><size>0.025 0.025 0.025</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Green</name></script></material></visual>
+      <sensor name="right_camera_sensor" type="camera">
+        <always_on>true</always_on>
+        <update_rate>30</update_rate>
+        <camera>
+          <horizontal_fov>1.3962634</horizontal_fov>
+          <image><width>2464</width><height>2056</height><format>R8G8B8</format></image>
+          <clip><near>0.1</near><far>100</far></clip>
+        </camera>
+        <plugin name="right_camera_plugin" filename="libgazebo_ros_camera.so">
+          <ros><namespace>wig_airship</namespace></ros>
+          <camera_name>right</camera_name>
+          <frame_name>camera_right_link</frame_name>
+          <hack_baseline>1.52</hack_baseline>
+        </plugin>
+      </sensor>
+    </link>
+    <joint name="camera_right_link_joint" type="fixed"><parent>link</parent><child>camera_right_link</child></joint>
+    <link name="gps_link">
+      <pose>0 0 0.2 0 0 0</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>1e-6</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-6</iyy><iyz>0</iyz><izz>1e-6</izz></inertia></inertial>
+      <visual name="gps_link_visual"><geometry><box><size>0.02 0.02 0.01</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/Grey</name></script></material></visual>
+      <sensor name="gps_sensor" type="gps">
+        <always_on>true</always_on>
+        <update_rate>10.0</update_rate>
+        <plugin name="gps_controller" filename="libgazebo_ros_gps_sensor.so">
+          <ros><namespace>/wig_airship</namespace><remapping>~/out:=gps/data</remapping></ros>
+          <frame_name>gps_link</frame_name>
+        </plugin>
+      </sensor>
+    </link>
+    <joint name="gps_link_joint" type="fixed"><parent>link</parent><child>gps_link</child></joint>
+    <link name="radar_frame">
+      <pose>2 0 0 3.141593 0 0</pose>
+      <inertial><mass>0.001</mass><inertia><ixx>1e-6</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-6</iyy><iyz>0</iyz><izz>1e-6</izz></inertia></inertial>
+      <visual name="radar_frame_visual"><geometry><box><size>0.0098 0.0472 0.025</size></box></geometry><material><script><uri>file://media/materials/scripts/gazebo.material</uri><name>Gazebo/SkyBlue</name></script></material></visual>
+      <sensor name="velodyne2-HDL32E" type="ray">
+        <visualize>false</visualize>
+        <update_rate>10</update_rate>
+        <always_on>1</always_on>
+        <ray>
+          <scan>
+            <horizontal><samples>220</samples><resolution>1</resolution><min_angle>-0.872665</min_angle><max_angle>0.872665</max_angle></horizontal>
+            <vertical><samples>32</samples><resolution>1</resolution><min_angle>-0.0349066</min_angle><max_angle>0.0349066</max_angle></vertical>
+          </scan>
+          <range><min>0.2</min><max>1500.0</max><resolution>0.001</resolution></range>
+          <noise><type>gaussian</type><mean>0.008</mean><stddev>0.0</stddev></noise>
+        </ray>
+        <plugin name="gazebo_ros_laser_controller" filename="libgazebo_ros_velodyne_laser.so">
+          <ros><namespace>/radar</namespace><remapping>~/out:=radar_points2</remapping></ros>
+          <frame_name>radar_frame</frame_name>
+          <organize_cloud>false</organize_cloud>
+          <min_range>0.2</min_range>
+          <max_range>1500.0</max_range>
+          <gaussian_noise>0.008</gaussian_noise>
+        </plugin>
+      </sensor>
+    </link>
+    <joint name="radar_frame_joint" type="fixed"><parent>link</parent><child>radar_frame</child></joint>
+
+    <!-- libgazebo_ros_state.so is a WORLD plugin: load it in the world (see worlds/a1_test.world),
+         then move this model with /set_entity_state using entity name of the include (e.g. A1_plane::link). -->
+
+  </model>
+</sdf>

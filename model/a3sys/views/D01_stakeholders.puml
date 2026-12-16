@@ -1,0 +1,138 @@
+@startuml D01_stakeholders
+!include _style.iuml
+hide empty members
+title D01 Stakeholders and Concerns  (A3SysConcerns)
+
+package "Flight crew, D3.3" as crew {
+  class "MissionDirector, MD" as md {
+    approves plans and risk; go/no-go
+    sets the A3Sys ceiling per campaign
+  }
+  class "MissionCommander, MC" as mc {
+    runs the mission; findings via the C2O
+    may order A3Sys lowered or disabled
+  }
+  class "RemotePilotInCommand, RPIC" as rpic {
+    flies all phases, manual reversion
+    gets no A3Sys information, P-2
+  }
+  class "C2Operator, C2O" as c2o {
+    the A3Sys operator at the console
+    sets, confirms, lowers the level
+  }
+  class "SafetyObserver, SO" as so {
+    traffic and hazards; stop, hold, Abort
+  }
+}
+package "Engineering" as eng {
+  class "AutonomyDeveloper" as adev
+  class "A3SysDeveloper" as dev
+  class "Evaluator" as ev
+  class "ReleaseManager" as rm
+  class "PowerSystemDesigner" as psd
+  class "IntegrationPartner" as ip
+}
+package "Other involved personnel" as other {
+  class "MaritimeAuthority, Traficom" as auth
+  class "Reviewer, European Commission" as rev
+  class "FutureWigOperator" as fwo
+}
+package "Concerns, framed by the requirements" as conc {
+  class "safety : OperationalSafety" as c1 {
+    MD, MC, MaritimeAuthority
+  }
+  class "humanAuthority : HumanAuthority" as c2 {
+    RPIC, MC, SO
+  }
+  class "authorityControl : AuthorityControl" as c3 {
+    MD, C2O, MaritimeAuthority
+  }
+  class "missionAchievement : MissionAchievement" as c4 {
+    MC, FutureWigOperator
+  }
+  class "selfAwareness : SelfAwareness" as c5 {
+    A3SysDeveloper, C2O
+  }
+  class "anticipation : Anticipation" as c6 {
+    A3SysDeveloper, MC
+  }
+  class "adaptation : Adaptation" as c7 {
+    A3SysDeveloper, C2O
+  }
+  class "explainability : Explainability" as c8 {
+    C2O, Evaluator, FutureWigOperator
+  }
+  class "operatorWorkload : OperatorWorkload" as c9 {
+    RPIC, MC
+  }
+  class "interoperability : Interoperability" as c10 {
+    IntegrationPartner, A3SysDeveloper
+  }
+  class "independentDevelopment" as c11 {
+    A3SysDeveloper, IntegrationPartner,
+    ReleaseManager
+  }
+  class "openness : Openness" as c12 {
+    A3SysDeveloper, Reviewer
+  }
+  class "computationalFeasibility" as c13 {
+    A3SysDeveloper, IntegrationPartner
+  }
+  class "modelTraceability" as c14 {
+    A3SysDeveloper, Reviewer
+  }
+  class "grantCoverage : GrantCoverage" as c15 {
+    Reviewer, A3SysDeveloper
+  }
+  class "testability : Testability" as c16 {
+    A3SysDeveloper, Evaluator, Reviewer
+  }
+  class "deployability : Deployability" as c17 {
+    A3SysDeveloper, IntegrationPartner,
+    ReleaseManager
+  }
+  class "systemBreakdown" as c18 {
+    A3SysDeveloper, IntegrationPartner
+  }
+  class "powerDemand : PowerDemand" as c19 {
+    PowerSystemDesigner
+  }
+}
+md -[hidden]right- mc
+mc -[hidden]right- rpic
+rpic -[hidden]right- c2o
+c2o -[hidden]right- so
+adev -[hidden]right- dev
+dev -[hidden]right- ev
+ev -[hidden]right- rm
+rm -[hidden]right- psd
+psd -[hidden]right- ip
+auth -[hidden]right- rev
+rev -[hidden]right- fwo
+md -[hidden]down- adev
+adev -[hidden]down- auth
+auth -[hidden]down- c1
+c1 -[hidden]right- c2
+c2 -[hidden]right- c3
+c3 -[hidden]right- c4
+c4 -[hidden]right- c5
+c1 -[hidden]down- c6
+c6 -[hidden]right- c7
+c7 -[hidden]right- c8
+c8 -[hidden]right- c9
+c9 -[hidden]right- c10
+c6 -[hidden]down- c11
+c11 -[hidden]right- c12
+c12 -[hidden]right- c13
+c13 -[hidden]right- c14
+c14 -[hidden]right- c15
+c11 -[hidden]down- c16
+c16 -[hidden]right- c17
+c17 -[hidden]right- c18
+c18 -[hidden]right- c19
+legend bottom left
+  Each concern lists the stakeholders of its concern def. The stakeholders are those of the
+  A-1 operation (OpsCon 5.5); A3Sys targets a wider community: other WIG craft and operators,
+  and other autonomous systems built on SysSelf.
+endlegend
+@enduml

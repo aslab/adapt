@@ -1,0 +1,51 @@
+# ===========================================================================================
+# ASLab - Autonomous Systems Laboratory, Universidad Politecnica de Madrid (UPM)
+# Project : AIRSHIP (Horizon Europe GA 101096487), tasks T7.2 and T7.3
+# System  : A3Sys v3 - container image (Podman) with ROS 2 Humble, the generic A3Sys packages,
+#           the console, the A-1 application and the MyRobot example (humble_pkg/applications)
+# Baseline: A3Sys OpsCon v3.0 / SysML model v2 (tag a3sys-v2-baseline); CO-08, CO-09, CO-10
+# Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
+# ===========================================================================================
+# Build: podman build -t a3sys:3.0.0 -f Containerfile .
+# Test : podman run --rm a3sys:3.0.0 a3sys-test
+# Run  : podman run --rm -it a3sys:3.0.0 ros2 launch a3sys_airship_mockups a3sys_m.launch.py
+FROM docker.io/library/ros:humble-ros-base
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    A3SYS_WS=/opt/a3sys_ws
+
+# Open-source dependencies only (CO-08): Tk for the console, a Java runtime for the
+# Pellet / HermiT OWL reasoners driven through Owlready2 (LGPL-3.0); rqt tools to monitor
+# the ROS graph, topics and /diagnostics (BSD).
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        python3-pip python3-tk python3-yaml python3-pytest default-jre-headless \
+        ros-humble-diagnostic-msgs ros-humble-launch-testing ros-humble-launch-ros \
+        ros-humble-rqt ros-humble-rqt-graph ros-humble-rqt-topic ros-humble-rqt-plot \
+        ros-humble-rqt-robot-monitor \
+    && rm -rf /var/lib/apt/lists/* \
+    && pip3 install --no-cache-dir owlready2==0.47
+
+WORKDIR ${A3SYS_WS}
+COPY a3sys_interfaces src/a3sys_interfaces
+COPY a3sys src/a3sys
+COPY a3sys_mockups src/a3sys_mockups
+COPY a3sys_console src/a3sys_console
+# Application packages: observation, evaluation and reconfiguration of the supervised system
+COPY applications/airship src/applications/airship
+COPY applications/myrobot src/applications/myrobot
+COPY tools tools
+
+# Every dependency is installed above; ardupilot_msgs / mavros_msgs are optional (a3sys_airship fcs_bridge).
+RUN . /opt/ros/humble/setup.sh \
+    && colcon build --event-handlers console_direct-
+
+# Owlready2 ships the Pellet and HermiT jars: no network is needed at run time (CO-10).
+RUN python3 -c "import owlready2" && java -version
+
+COPY container/a3sys-entrypoint.sh /usr/local/bin/a3sys-entrypoint
+COPY container/a3sys-test.sh /usr/local/bin/a3sys-test
+RUN chmod +x /usr/local/bin/a3sys-entrypoint /usr/local/bin/a3sys-test
+
+ENTRYPOINT ["/usr/local/bin/a3sys-entrypoint"]
+CMD ["bash"]

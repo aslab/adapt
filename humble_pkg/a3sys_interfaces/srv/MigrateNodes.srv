@@ -1,0 +1,8 @@
+# Start the nodes of a stack on a companion computer, or move them there (C-22, AD-14, S18).
+string[] nodes
+string host
+uint8 level_stamp
+string decision_id
+---
+bool success
+string message

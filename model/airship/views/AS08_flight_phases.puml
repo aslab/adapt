@@ -1,0 +1,24 @@
+@startuml AS08_flight_phases
+!include _style.iuml
+title AS08 Flight Phases of the WIG Craft  (A3SysAirShipSystem::Behavior::FlightPhaseMachine)
+left to right direction
+[*] --> ground
+state "GROUND\nat rest or taxiing on the water\nrole IDLE: level may be raised (HIL, A-1)" as ground
+state "HUMP\ntake-off run up to planing\ntakeoff_thrust: thrust margin >= 0" as hump
+state "TAKEOFF\nclimb into ground effect\ntakeoff_thrust; hold_ige_altitude" as takeoff
+state "CRUISE\nIGE flight <= 2.5 m over the water\ndetection_vs_stopping; hold_ige_altitude" as cruise
+state "LANDING\nhold_ige_altitude" as landing
+state "LANDED\non the water\nrole COMPLETED" as landed
+ground --> hump : ThrottleUp
+hump --> ground : TakeoffAborted\n(recommend_abort_takeoff, advice only)
+hump --> takeoff : OverHump
+takeoff --> cruise : InGroundEffect
+cruise --> landing : LandingCommanded\n(arrival, land_in_place,\nland_at_safe_location)
+landing --> landed : TouchedDown
+landed --> hump : Relaunch\n(new objective)
+note bottom of cruise
+  Objective take_off applies in HUMP and TAKEOFF;
+  hold_ige_altitude in TAKEOFF, CRUISE and LANDING.
+  An FCS failsafe (RTL) acts in CRUISE whatever A3Sys does.
+end note
+@enduml

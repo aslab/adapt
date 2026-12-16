@@ -1,0 +1,59 @@
+# ===========================================================================================
+# ASLab-UPM - A3Sys v3 - Catalogue of verified adaptations (P-3)
+# GENERATED - DO NOT EDIT. Edit the SysML source and regenerate:
+#   source   : model/myrobot/A3SysMyRobot.sysml, item def MyRobotApplicationModel
+#   generator: humble_pkg/tools/sysml2yaml.py (SA-02)
+# Illustrative content, to be agreed with the partners (TBD-05, TBD-06, TBD-07).
+# Configuration item: covered by config/release_manifest.json (AU-02, P-6); regenerate the
+# manifest after regenerating this file (a3sys_release <config_root> --write).
+# ===========================================================================================
+catalogue: my_robot_catalogue
+release: 1.0.0
+adaptations:
+  power_cycle_lidar:
+    kind: POWER_CYCLE_NODE
+    target: HARDWARE
+    component: lidar
+    node: pdu_port_3
+    trigger:
+      component_unavailable: [lidar]
+    priority: 10
+    max_attempts: 1
+    settle_s: 4.0
+    pre_approvable: true
+    value_changes: {robot_integrity: PRESERVED}
+    reason: power-cycle the LiDAR through the power distribution unit before giving it up
+  use_camera_scan:
+    kind: SUBSTITUTE_FUNCTION_DESIGN
+    target: STACK
+    function: navigation
+    design: nav_camera
+    trigger:
+      function_status: [navigation]
+      requirement_violated: [pose_covariance]
+    priority: 5
+    max_attempts: 1
+    settle_s: 3.0
+    pre_approvable: true
+    value_changes: {robot_integrity: DECREASED, exploration: PRESERVED, efficiency: PRESERVED}
+    reason: camera point cloud through pointcloud_to_laserscan replaces the LiDAR scan (SysSelf Sc1, Sc4)
+  go_to_safe_waypoint:
+    kind: CHANGE_OBJECTIVE
+    target: MISSION
+    objective: safe_waypoint
+    trigger:
+      function_status: [operator_communication]
+      requirement_violated: [goal_reachable]
+    requires: [safe_waypoint_reachable]
+    priority: 7
+    value_changes: {exploration: DECREASED, robot_integrity: PRESERVED}
+    reason: wait at the safe waypoint for maintenance (SysSelf Sc5)
+  recommend_operator_check:
+    kind: RECOMMEND
+    target: PEOPLE
+    argument: check the operator link and the robot from the operator station
+    trigger:
+      function_status: [operator_communication]
+    priority: 1
+    value_changes: {robot_integrity: PRESERVED}
+    reason: recommendation to people when the operator link is lost

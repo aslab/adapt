@@ -1,0 +1,17 @@
+@startuml MR09_goal
+!include _style.iuml
+title MR09 Goal and Safe Waypoint, R3 and R4  (A3SysMyRobotSystem::Behavior::GoalMachine)
+[*] --> waypointsGoal
+state "waypointsGoal\nwaypoints_goal: exploration, efficiency\nrequires goal_reachable" as waypointsGoal
+state "safeWaypoint\nsafe_waypoint, fallback: robot_integrity\nwait for maintenance" as safeWaypoint
+waypointsGoal --> safeWaypoint : GoalCommanded [safe_waypoint]\ngo_to_safe_waypoint (L5)
+safeWaypoint --> waypointsGoal : GoalCommanded [waypoints_goal]
+note right of waypointsGoal
+  R3: operator link lost.
+  R4: battery drain; usable range is
+  soc x 3000 m minus a 10 % reserve, and the
+  margin to the goal becomes negative.
+  Precondition: safe_waypoint_reachable.
+  Below L5 the change is advised only.
+end note
+@enduml

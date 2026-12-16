@@ -1,0 +1,80 @@
+@startuml MR05_selfmodel
+!include _style.iuml
+hide empty members
+title MR05 MyRobot Self-Model  (A3SysMyRobot::MyRobotApplicationModel, my_robot_application_model 1.0.0)
+
+package "Values and stakeholders" as pv {
+  class "robot_integrity\nweight 1.0" as v1
+  class "exploration\nweight 0.6" as v2
+  class "efficiency\nweight 0.3" as v3
+  class "robotic_worker\ninterested in robot_integrity" as s1
+  class "mine_worker\ninterested in exploration, efficiency" as s2
+}
+package "Components" as pcomp {
+  class "lidar\npdu_port_3" as c1
+  class "camera" as c2
+  class "pointcloud_to_laserscan" as c3
+  class "amcl" as c4
+  class "nav2" as c5
+  class "base\ncritical" as c6
+  class "operator_link" as c7
+}
+package "navigation\nrequires pose_covariance" as fnav {
+  class "nav_lidar, default\nquality 0.9" as d1 {
+    lidar, amcl, nav2, base
+  }
+  class "nav_camera\nquality 0.5" as d2 {
+    camera, pointcloud_to_laserscan,
+    amcl, nav2, base
+  }
+}
+package "operator_communication" as fop {
+  class "operator_radio, default\nquality 1.0" as d3 {
+    operator_link
+  }
+}
+package "Requirements" as preq {
+  class "pose_covariance" as r1 {
+    pose_cov_m LE 0.5
+    phase NAVIGATING
+  }
+  class "goal_reachable, predicted" as r2 {
+    goal_range_margin_m GE 0.0
+    phase NAVIGATING
+  }
+}
+package "Objectives" as pobj {
+  class "waypoints_goal" as o1 {
+    functions navigation, operator_communication
+    requires goal_reachable
+    values exploration, efficiency
+  }
+  class "safe_waypoint, fallback" as o2 {
+    functions navigation
+    values robot_integrity
+  }
+}
+o1 ..> o2 : fallback
+v1 -[hidden]right- v2
+v2 -[hidden]right- v3
+s1 -[hidden]right- s2
+v1 -[hidden]down- s1
+c1 -[hidden]right- c2
+c2 -[hidden]right- c3
+c3 -[hidden]right- c4
+c4 -[hidden]right- c5
+c5 -[hidden]right- c6
+c6 -[hidden]right- c7
+s1 -[hidden]down- c1
+c1 -[hidden]down- d1
+d1 -[hidden]right- d2
+d2 -[hidden]right- d3
+d1 -[hidden]down- r1
+r1 -[hidden]right- r2
+r2 -[hidden]right- o1
+note right of v3
+  Parameters: component_timeout_s 2.0, full_battery_range_m 3000,
+  battery_reserve_fraction 0.1.
+  Phases: PARKED is IDLE, NAVIGATING, ARRIVED is COMPLETED.
+end note
+@enduml

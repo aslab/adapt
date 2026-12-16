@@ -1,0 +1,11 @@
+#!/bin/sh
+
+trap "echo Terminate signal received. Exitting; exit" TERM
+
+[ ! -d /tmp/.X11-unix ] && ln -s /run/host/tmp/.X* /tmp
+
+echo "Container initialized"
+while true
+do
+  sleep 1
+done

@@ -1,0 +1,9 @@
+# AiG load switching of a non-flight-critical node (C-18).
+string node
+bool power_on
+bool power_cycle
+uint8 level_stamp
+string decision_id
+---
+bool success
+string message

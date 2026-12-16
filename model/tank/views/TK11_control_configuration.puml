@@ -1,0 +1,19 @@
+@startuml TK11_control_configuration
+!include _style.iuml
+title TK11 Temperature Control Configuration  (A3SysTankSystem::Behavior::TemperatureControlMachine)
+[*] --> mpc
+state "mpcInCharge\ncontrol_mpc  q 1.0" as mpc
+state "lqrInCharge\ncontrol_lqr  q 0.8" as lqr
+state "pidInCharge\ncontrol_pid  q 0.6" as pid
+mpc --> lqr : DesignSelected [control_lqr]
+mpc --> pid : DesignSelected [control_pid]
+lqr --> pid : DesignSelected [control_pid]
+lqr --> mpc : DesignSelected [control_mpc]
+pid --> lqr : DesignSelected [control_lqr]
+pid --> mpc : DesignSelected [control_mpc]
+note bottom of lqr
+  DesignSelected comes from switch_controller (best available design
+  other than the current one), restore_preferred_controller, or the operator.
+  The order MPC, LQR, PID follows from the qualities; it is not written here.
+end note
+@enduml

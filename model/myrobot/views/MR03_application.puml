@@ -1,0 +1,46 @@
+@startuml MR03_application
+!include _style.iuml
+title MR03 MyRobot Application Decomposition  (A3SysMyRobotSystem::Structure::MyRobotFullApplication)
+
+class "MyRobotApplication\n(A3SysMyRobotApplication)" as app {
+  name = myrobot
+  pluginSpec = a3sys_myrobot.application:MyRobotApplication
+}
+class "MyRobotFullApplication" as full
+class "scanObserver : LidarScanObserver" as so {
+  port scanIn : ~ScanPort
+  calc validFraction : ScanValidFraction
+  LiDAR available only if some readings are valid
+}
+class "batteryObserver : BatteryObserver" as bo {
+  port batteryIn : ~BatteryPort
+  state of charge to battery_soc
+}
+class "evaluator : RangeEvaluator" as ev {
+  perform action evaluate : EvaluateRange
+  usable range, goal_range_margin_m
+  predicate safe_waypoint_reachable
+  validate_trajectory, readiness
+}
+class "effectors" as eff {
+  reconfigureActive = /nav2/a3sys_reconfigure
+  reconfigureShadow = /nav2_shadow/a3sys_reconfigure
+  switchLoad = /pdu/switch_load
+  commandPath = /mission/a3sys_command
+}
+class "rosAdapter : MyRobotRosAdapter" as ra {
+  adapterSpec = a3sys_myrobot.ros_adapter:MyRobotRosAdapter
+  subscribes /lidar/scan and /battery_state
+}
+class "A3SysCore\n(generic)" as core {
+  diagnostics, mission, stack configuration
+  self-model, catalogue, effect points
+}
+app <|-- full
+full *-- so
+full *-- bo
+full *-- ev
+full *-- eff
+full *-- ra
+core o-- full : application
+@enduml

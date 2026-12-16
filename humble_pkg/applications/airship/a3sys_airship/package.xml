@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- ASLab-UPM - A3Sys v3 - Baseline: A3Sys OpsCon v3.0 / SysML model v2, package A3SysAirShip -->
+<package format="3">
+  <name>a3sys_airship</name>
+  <version>3.0.0</version>
+  <description>A3Sys v3 - the AIRSHIP A-1 application of A3Sys: A-1 observation (FCS telemetry, AiG power
+    monitor, environment, craft state), A-1 evaluation (anticipator, catalogue predicates, trajectory
+    validation, power-demand estimator), the ROS adapter and FCS bridge, the A-1 configuration items
+    (application model, catalogue, deployments A3Sys-M/S/C, release manifest) and launch files.</description>
+  <maintainer email="aslab@upm.es">ASLab-UPM</maintainer>
+  <license>BSD-3-Clause</license>
+  <url type="repository">https://github.com/aslab/airship_a3sys</url>
+
+  <depend>a3sys</depend>
+  <depend>a3sys_interfaces</depend>
+  <depend>a3sys_airship_interfaces</depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <!-- ardupilot_msgs and mavros_msgs are optional (FCS bridge in A3Sys-S and A3Sys-C only, CO-10) -->
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

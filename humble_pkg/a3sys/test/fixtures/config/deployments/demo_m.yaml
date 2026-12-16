@@ -1,0 +1,20 @@
+# ASLab-UPM - A3Sys v3 - generic test fixture: deployment over mock-ups (generic application)
+deployment: DEPLOY_M
+ceiling: L5
+console_loss_level: unchanged
+initial_level: L1
+raise_only_when_at_rest: false
+max_mode: DYNAMIC                # highest adaptation mode (P-11, Table 9)
+allow_fault_injection: true
+fms_command_path_connected: true
+shadow_stack_available: true
+switchable_nodes: [node_sensor_a]
+reasoning_period_s: 1.0
+heartbeat_period_s: 0.2
+stale_after_s: 1.0
+console_timeout_s: 3.0
+confirmation_timeout_s: 60.0
+reasoner: python
+application_model: models/demo_application_model.yaml
+catalogue: models/demo_catalogue.yaml
+log_dir: /tmp/a3sys_test

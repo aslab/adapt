@@ -1,0 +1,22 @@
+@startuml D17_guard
+!include _style.iuml
+title D17 Enforcement Guard  (A3SysBehavior::Enforcement::GuardedEffect)
+start
+:heartbeat : CheckHeartbeat
+is the last authority state fresh?;
+if (fresh, Permits current and required, label admissible) then (yes)
+  :act : Act
+  effect stamped with the level;
+elseif (stale, Permits L1 and required, label admissible) then (yes)
+  :act : Act
+  as at L1, AU-08;
+else (no)
+  :refuse : Refuse
+  drop the message;
+  :logViolation : LogViolation
+  offending action, level in force;
+  :lowerToL1 : RequestLowerToL1
+  S13 variation;
+endif
+stop
+@enduml

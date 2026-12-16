@@ -1,0 +1,13 @@
+# FMS command path request (L5).
+uint8 SET_OBJECTIVE = 0
+uint8 SET_PARAMETERS = 1
+uint8 SET_MISSION = 2
+uint8 SET_MODE = 3
+uint8 REPLAN = 4
+uint8 kind
+string argument
+uint8 level_stamp
+string decision_id
+---
+bool success
+string message

@@ -1,0 +1,31 @@
+' Shared style of the tank views (drawn after model/tank/A3SysTankViews.sysml)
+skinparam shadowing false
+skinparam defaultFontName Helvetica
+skinparam defaultFontSize 12
+skinparam roundCorner 8
+skinparam ArrowColor #333333
+skinparam componentStyle rectangle
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+}
+skinparam package {
+  BackgroundColor #F7F7F7
+  BorderColor #999999
+}
+skinparam state {
+  BackgroundColor #EEF4FB
+  BorderColor #335577
+}
+skinparam activity {
+  BackgroundColor #EEF4FB
+  BorderColor #335577
+  DiamondBackgroundColor #FFF6E5
+}
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #333333
+  HeaderBackgroundColor #EEF4FB
+}
+skinparam stereotypeCBackgroundColor #EEF4FB
+hide circle

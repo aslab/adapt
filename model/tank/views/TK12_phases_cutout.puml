@@ -1,0 +1,22 @@
+@startuml TK12_phases_cutout
+!include _style.iuml
+title TK12 Process Phases and Heater Cutout  (A3SysTankSystem::Behavior)
+state "ProcessPhaseMachine" as PPM {
+  [*] --> settling
+  state "SETTLING" as settling
+  state "REGULATING\n(temperature_tracking applies)" as regulating
+  state "SAFE_HOLD\n(heater off; completes\nmaintain_temperature)" as safeHold #FFF6E5
+  settling --> regulating : InBand (1 K for 15 s)
+  regulating --> settling : SetpointChanged
+  settling --> safeHold : SafeHoldCommanded
+  regulating --> safeHold : SafeHoldCommanded
+  safeHold --> settling : ResumeRequested
+}
+state "HeaterCutoutMachine" as HCM {
+  [*] --> armed
+  state "armed" as armed
+  state "tripped\n(heater OFF, latched)" as tripped #FDECEA
+  armed --> tripped : OverTemperature [T >= 95 C]
+  tripped --> armed : CutoutReset (operator, T < 85 C)
+}
+@enduml

@@ -1,0 +1,25 @@
+@startuml TK09_component_states
+!include _style.iuml
+title TK09 Component State Machine  (A3SysTankSystem::Behavior::ComponentStateMachine)
+[*] --> working
+state "WORKING" as working
+state "DEGRADED\n(usable)" as degraded
+state "ERROR" as error #FDECEA
+state "STALE" as stale #FDECEA
+working --> degraded : DeadlineMissed
+degraded --> working : DeadlinesMet
+working --> error : ComputationFailed
+degraded --> error : ComputationFailed
+error --> working : ValidOutput
+working --> stale : HeartbeatLost
+degraded --> stale : HeartbeatLost
+error --> stale : HeartbeatLost
+stale --> working : HeartbeatResumed
+error --> working : Repaired
+stale --> working : Repaired
+note bottom of working
+  usable: WORKING, DEGRADED
+  (OFF and UNKNOWN apply to the heater
+  and to components without a heartbeat)
+end note
+@enduml

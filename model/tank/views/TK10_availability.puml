@@ -1,0 +1,17 @@
+@startuml TK10_availability
+!include _style.iuml
+title TK10 Controller Availability and Demotion  (A3SysTankSystem::Behavior::ControllerAvailabilityMachine)
+[*] --> available
+state "available" as available
+state "unavailable" as unavailable #FDECEA
+state "demoted\n(suspect output)" as demoted #FFF6E5
+available --> unavailable : StateUnusable\n(ERROR, STALE, OFF, UNKNOWN)
+unavailable --> available : StateUsable
+available --> demoted : ReplacedWhileTrackingViolated\n(looked usable while temperature_tracking failed)
+demoted --> available : Repaired (new generation)
+unavailable --> available : Repaired
+note right of available
+  available for restore_delay_s (10 s):
+  candidate for restore_preferred_controller
+end note
+@enduml

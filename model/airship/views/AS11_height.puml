@@ -1,0 +1,21 @@
+@startuml AS11_height
+!include _style.iuml
+title AS11 Height Estimation, S3  (A3SysAirShipSystem::Behavior::HeightEstimationMachine)
+[*] --> laser
+state "laserAltimeter\nheight_from_laser_altimeter  q 1.0" as laser
+state "powerCycling\npower_cycle_altimeter (L4)\naig_node_altimeter; settle 4 s" as cycle #FFF6E5
+state "lidar\nheight_from_lidar  q 0.8\nsafety DECREASED" as lidar
+state "gnssBaro\nheight_from_gnss_baro  q 0.6" as gnss
+state "fcsSensors\nheight_from_fcs_sensors  q 0.5\nA3Sys-M and A3Sys-S only" as fcs
+laser --> cycle : ComponentUnavailable\n[laser_altimeter]
+cycle --> laser : ComponentRecovered\n(transient fault, S3t)
+cycle --> lidar : DesignSelected [height_from_lidar]\nswitch_height_estimator
+cycle --> gnss : DesignSelected [height_from_gnss_baro]
+lidar --> gnss : DesignSelected [height_from_gnss_baro]
+gnss --> fcs : DesignSelected [height_from_fcs_sensors]
+note right of lidar
+  switch_height_estimator selects the usable design with the
+  highest quality: L3 on the shadow stack only, L4 on the active
+  stack after confirmation or pre-approval, L5 on its own.
+end note
+@enduml

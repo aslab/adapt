@@ -1,0 +1,9 @@
+# Trajectory and mission validation for guidance (T7.1 c, AN-09). Informative only.
+float64[] waypoints_x
+float64[] waypoints_y
+float64 speed_mps
+---
+bool valid
+string binding_constraint
+string[] reasons
+uint8 level_stamp

@@ -1,0 +1,110 @@
+@startuml D13_metamodel
+!include _style.iuml
+hide empty members
+title D13 Metamodel and Authority Levels  (A3SysMetamodel)
+
+package "SysSelf value layer" as vl {
+  class "Stakeholder" as st
+  class "Value\nweight" as val
+  class "Goal" as goal
+  class "Capability" as cap
+  class "Component" as comp {
+    flightCritical, insideFcs
+    aigNode, deployments
+    hostedOn [0..1]
+  }
+}
+package "AIRSHIP metamodel" as am {
+  class "Mission" as mis
+  class "Objective" as obj {
+    isFallback, phases
+    fallbacks [0..*] ordered
+  }
+  class "Function" as fn {
+    designs [1..*], defaultDesign
+    activeDesign [0..1]
+  }
+  class "FunctionDesign" as fd {
+    requiresComponents, requiresFunctions
+    softDependencies, expectedPerformance
+  }
+  class "FunctionRequirement" as fr {
+    metricName, threshold, comparison
+    phases, predicted, requirementStatus
+  }
+  class "FcsFailsafe" as fs {
+    failsafeName, trigger
+    timeoutS, failsafeAction
+  }
+  class "Metric\nMeasureOfEffectiveness, MeasureOfPerformance,\nTechnicalPerformanceMeasure" as met
+  class "Status\nComponentStatus, FunctionStatus,\nGoalStatus, SystemStatus" as sts
+}
+package "Adaptation" as ad {
+  class "Adaptation" as a {
+    adaptationId, kind, target
+    requiredLevel, preApprovable, label
+    triggers, requiresPredicates
+    priority, maxAttempts, settleTime
+    assert preApprovalOnlyIfVerified
+  }
+  class "Catalogue\nVERIFIED, releaseTag" as cat
+  class "DynamicAssembly\nNOT_VERIFIED, never pre-approvable" as da {
+    assembledDesign, inferredFrom
+    generatedBy, hardConstraintsChecked
+  }
+  class "RuntimeOntology\nrunId, releaseTag" as ro
+  class "VerificationEvidence" as ve {
+    method, verdict, confidence
+    horizonS, durationS, summary
+  }
+  class "Decision" as dec {
+    executed, levelInForce
+    modeInForce, label, reasons
+  }
+  class "ValueChange\nINCREASED, PRESERVED, DECREASED" as vc
+}
+package "Authority" as au {
+  class "AuthorityLevel" as al <<enum>> {
+    L0 offline, replay: no live effect
+    L1 monitoring: would-have decisions logged
+    L2 advisory: acts on people, the crew decides
+    L3 shadow adaptation: shadow stack only
+    L4 supervised: active stack, hardware; confirmed
+    L5 autonomous: L4 unconfirmed, plus the mission
+  }
+  class "calcs" as calcs {
+    LevelRank: 0..5
+    Permits: rank current >= rank required
+    LabelAdmissible: OpsCon Table 10
+    PreApprovalAllowed: VERIFIED only
+    HardConstraintsSatisfied: P-3, 6 checks
+  }
+}
+st --> val : isInterestedIn
+val --> goal : aligns
+cap --> goal : enables
+comp --> cap : realizes
+comp --> val : contributes
+goal <|-- obj
+cap <|-- fn
+mis --> obj : objectives
+obj --> fr : requirements
+fn --> fd : designs
+fd --> comp : requiresComponents
+fn --> fr : requirements
+fs --> fr : watches
+met ..> comp : measures
+sts ..> comp : reports
+a <|-- da
+cat *-- a : adaptations [1..*]
+ro *-- da : assemblies
+da *-- ve : evidence
+a --> fd : appliesTo
+a --> obj : setsObjective
+a --> comp : switchesComponent
+a *-- vc
+dec --> a : adaptation
+dec *-- vc
+vc --> val : affectedValue
+al -[hidden]down- calcs
+@enduml

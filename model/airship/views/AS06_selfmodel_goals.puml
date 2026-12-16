@@ -1,0 +1,174 @@
+@startuml AS06_selfmodel_goals
+!include _style.iuml
+title AS06 A-1 Self-Model: Requirements, Failsafes, Objectives and Values  (A3SysAirShip::A1ApplicationModel)
+left to right direction
+package "requirements" {
+  class "link_latency" as r_link_latency <<FunctionRequirement>> {
+  rtt_ms <= 200
+  R1
+  }
+
+  class "link_rssi" as r_link_rssi <<FunctionRequirement>> {
+  rssi_percent >= 20
+  R2
+  }
+
+  class "link_timeout" as r_link_timeout <<FunctionRequirement>> {
+  time_without_link_s <= 10
+  R3
+  }
+
+  class "gnss_quality" as r_gnss_quality <<FunctionRequirement>> {
+  gnss_hdop <= 2.5
+  }
+
+  class "detection_vs_stopping" as r_detection_vs_stopping <<FunctionRequirement>> {
+  detection_margin_m >= 0
+  phases = CRUISE
+  }
+
+  class "takeoff_thrust" as r_takeoff_thrust <<FunctionRequirement>> {
+  thrust_margin_n >= 0
+  phases = HUMP, TAKEOFF
+  }
+
+  class "energy_reserve" as r_energy_reserve <<FunctionRequirement>> #FCEDEB {
+  energy_margin_wh >= 0
+  predicted
+  }
+
+  class "sea_state_destination" as r_sea_state_destination <<FunctionRequirement>> #FCEDEB {
+  predicted_wave_height_destination_m <= 0.5
+  predicted
+  }
+
+  class "gnss_drift" as r_gnss_drift <<FunctionRequirement>> #FCEDEB {
+  predicted_drift_m <= 25
+  predicted
+  }
+
+}
+package "FCS failsafes (known behaviour, never overridden)" {
+  class "gcs_link_loss" as fs_gcs_link_loss <<FcsFailsafe>> #FFF6E5 {
+  FS_GCS, timeout 30 s
+  action RTL
+  }
+
+  class "battery_low" as fs_battery_low <<FcsFailsafe>> #FFF6E5 {
+  BATT_FS_LOW_ACT, timeout 10 s
+  action RTL
+  }
+
+}
+package "objectives" {
+  class "reach_destination" as o_reach_destination <<Objective>> {
+  enabled by global_localisation, waypoint_guidance,
+    energy_supply
+  }
+
+  class "hold_ige_altitude" as o_hold_ige_altitude <<Objective>> {
+  enabled by height_above_surface_estimation
+  phases = TAKEOFF, CRUISE, LANDING
+  }
+
+  class "avoid_collision" as o_avoid_collision <<Objective>> {
+  enabled by obstacle_detection, target_tracking
+  }
+
+  class "supervised_operation" as o_supervised_operation <<Objective>> {
+  enabled by communication_with_gcs
+  }
+
+  class "take_off" as o_take_off <<Objective>> {
+  enabled by take_off_thrust
+  phases = HUMP, TAKEOFF
+  }
+
+  class "land_in_place" as o_land_in_place <<Objective>> {
+  enabled by height_above_surface_estimation
+  isFallback
+  }
+
+  class "return_to_last_connected_waypoint" as o_return_to_last_connected_waypoint <<Objective>> {
+  enabled by global_localisation, waypoint_guidance
+  isFallback
+  }
+
+  class "return_to_launch" as o_return_to_launch <<Objective>> {
+  enabled by global_localisation, waypoint_guidance,
+    energy_supply
+  isFallback
+  }
+
+  class "land_at_safe_location" as o_land_at_safe_location <<Objective>> {
+  enabled by global_localisation, waypoint_guidance
+  isFallback
+  }
+
+}
+package "values" {
+  class "safety" as v_safety <<Value>> {
+  weight = 1.0
+  }
+
+  class "mission_completion" as v_mission_completion <<Value>> {
+  weight = 0.6
+  }
+
+  class "timeliness" as v_timeliness <<Value>> {
+  weight = 0.3
+  }
+
+  class "energy_efficiency" as v_energy_efficiency <<Value>> {
+  weight = 0.2
+  }
+
+}
+package "stakeholders" {
+  class "mission_director" as s_mission_director <<Stakeholder>> {
+    interested in safety, mission_completion
+  }
+
+  class "mission_commander" as s_mission_commander <<Stakeholder>> {
+    interested in safety, mission_completion, timeliness
+  }
+
+  class "remote_pilot_in_command" as s_remote_pilot_in_command <<Stakeholder>> {
+    interested in safety
+  }
+
+  class "future_cargo_owner" as s_future_cargo_owner <<Stakeholder>> {
+    interested in timeliness, mission_completion
+  }
+
+  class "maritime_authority" as s_maritime_authority <<Stakeholder>> {
+    interested in safety
+  }
+
+}
+fs_gcs_link_loss ..> r_link_timeout : watches
+fs_battery_low ..> r_energy_reserve : watches
+r_energy_reserve --> o_reach_destination
+r_sea_state_destination --> o_reach_destination
+r_gnss_drift --> o_reach_destination
+o_reach_destination ..> o_return_to_last_connected_waypoint : fallback
+o_reach_destination ..> o_land_in_place : fallback
+o_reach_destination ..> o_return_to_launch : fallback
+o_reach_destination ..> o_land_at_safe_location : fallback
+o_reach_destination --> v_mission_completion
+o_reach_destination --> v_timeliness
+o_hold_ige_altitude --> v_safety
+o_avoid_collision --> v_safety
+o_supervised_operation --> v_safety
+o_take_off --> v_mission_completion
+o_take_off --> v_safety
+o_land_in_place --> v_safety
+o_return_to_last_connected_waypoint --> v_safety
+o_return_to_launch --> v_safety
+o_land_at_safe_location --> v_safety
+legend bottom
+  arrow from requirement to objective: a requirement of the objective
+  arrow from objective to value: isAlignedWith;  dashed between objectives: fallback
+  pink: predicted requirement (anticipator);  yellow: FCS failsafe
+endlegend
+@enduml

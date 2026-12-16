@@ -1,0 +1,4 @@
+# AIRSHIP simulator - ArduPlane parameters for the JSBSim WIG model.
+# The jsbsim frame of sim_vehicle.py already reverses SERVO2/SERVO4 (and RC2/RC4), as
+# JSBSim's positive elevator and rudder are trailing edge down and left. Nothing to add
+# beyond wig-common.parm for now; this file is the place for JSBSim-only tuning.

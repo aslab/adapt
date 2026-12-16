@@ -1,0 +1,46 @@
+@startuml MR01_context
+!include _style.iuml
+title MR01 MyRobot Supervision Context  (A3SysMyRobotSystem::Structure::MyRobotSupervisionContext)
+
+rectangle "robot : MyRobot  (ground robot in a mine)" as robot #EEF4FB {
+  rectangle "lidar : Lidar\n2D LiDAR on pdu_port_3" as lidar
+  rectangle "camera : RgbdCamera" as camera
+  rectangle "adaptor : PointcloudToLaserscan" as adaptor
+  rectangle "amcl : Amcl" as amcl
+  rectangle "nav2 : Nav2\ncontrol authority" as nav2
+  rectangle "nav2Shadow : Nav2 [0..1]\nno control authority" as shadow
+  rectangle "base : Base\ncritical" as base
+  rectangle "pdu : PowerDistributionUnit\nbattery : Battery" as pdu
+  rectangle "missionManager : MissionManager" as mm
+  rectangle "operatorLink : OperatorLink" as olink
+}
+
+rectangle "a3sys : A3SysCore\napplication : MyRobotFullApplication" as core #FBF3E8
+
+rectangle "station : OperatorStation" as station {
+  rectangle "radio" as radio
+  rectangle "console : A3SysControlConsole" as console
+}
+actor "operator\nrobotic worker,\nmine worker" as op
+
+lidar --> core : /lidar/scan\n(scanObserver)
+pdu --> core : /battery_state\n(batteryObserver)
+camera ..> core : /diagnostics
+amcl ..> core : /diagnostics\npose_cov_m
+nav2 ..> core : /diagnostics\ndistances, speed
+mm --> core : /a3sys/in/mission
+core --> nav2 : lifecycle, reconfigure (L4)
+core --> shadow : lifecycle, reconfigure (L3)
+core --> pdu : /pdu/switch_load (L4)
+core --> mm : /mission/a3sys_command (L5)
+nav2 --> core : validation
+core -- console : console link
+olink -- radio : operator radio
+op -- console
+note bottom of core
+  myrobot_m: ceiling L5, DYNAMIC mode, fault injection, shadow Nav2,
+  pdu_port_3 switchable.
+  myrobot_soi: ceiling L2, STATIC mode, no shadow, no switch,
+  no command path; the level is raised only at rest.
+end note
+@enduml

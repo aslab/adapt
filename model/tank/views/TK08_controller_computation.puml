@@ -1,0 +1,31 @@
+@startuml TK08_controller_computation
+!include _style.iuml
+title TK08 Controller Computation and Faults  (A3SysTankSystem::Behavior::ControllerComputation)
+start
+if (fault == hang?) then (yes)
+  :no heartbeat, no output;
+  note right: observe_state(): STALE after 3 periods
+  stop
+else (no)
+endif
+:beat (heartbeat);
+if (fault == exception?) then (yes)
+  :fail: count a failed period;
+  note right: observe_state(): ERROR
+else (no)
+  :law : ComputeControlLaw;
+  note right: MPC / LQR / PID
+  if (fault?) then (nan)
+    :corruptNan: output = NaN;
+    note right: ERROR (invalid output)
+  elseif () then (stuck)
+    :corruptStuck: output = full power;
+    note right: WORKING: valid but wrong.\nCaught by temperature_tracking
+  else (none)
+    :publish: output = control law;
+  endif
+endif
+:record execution time and deadline;
+note right: overrun: 1.5 periods -> DEGRADED
+stop
+@enduml

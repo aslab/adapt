@@ -1,0 +1,9 @@
+# Level change request. Raise: console only, confirmed, <= ceiling (P-9, AU-09). Lower: anyone.
+uint8 target_level
+uint8 source
+bool confirmed
+string reason
+---
+bool accepted
+uint8 level
+string message

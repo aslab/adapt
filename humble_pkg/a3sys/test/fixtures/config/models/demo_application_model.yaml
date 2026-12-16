@@ -1,0 +1,62 @@
+# ===========================================================================================
+# ASLab-UPM - A3Sys v3 - generic test fixture: application model of a neutral demo system
+# Not an application: used only by the tests of the generic a3sys package, which must not
+# depend on any application (A-1 is in applications/airship/a3sys_airship).
+# ===========================================================================================
+model: demo_application_model
+version: 1.0.0
+values:
+  safety: {weight: 1.0}
+  mission_completion: {weight: 0.5}
+stakeholders:
+  operator: [safety, mission_completion]
+components:
+  sensor_a: {aig_node: node_sensor_a}
+  sensor_b: {}
+  computer: {}
+  actuator: {flight_critical: true}
+  mock_sensor:
+    deployments: [DEPLOY_M]
+functions:
+  sensing:
+    default: from_sensor_a
+    designs:
+      from_sensor_a:
+        requires: [sensor_a, computer]
+        quality: 1.0
+      from_sensor_b:
+        requires: [sensor_b, computer]
+        quality: 0.7
+      from_mock_sensor:
+        requires: [mock_sensor]
+        quality: 0.5
+        deployments: [DEPLOY_M]
+    requirements: [sensing_quality]
+  motion:
+    default: drive
+    designs:
+      drive:
+        requires: [actuator]
+        quality: 1.0
+requirements:
+  sensing_quality: {metric: sensing_error_m, op: LE, threshold: 1.0}
+  goal_reachable: {metric: goal_margin, op: GE, threshold: 0.0, predicted: true}
+objectives:
+  reach_goal:
+    functions: [sensing, motion]
+    requirements: [goal_reachable]
+    values: [mission_completion]
+    fallbacks: [return_home]
+  stay_safe:
+    functions: [sensing]
+    values: [safety]
+    phases: [MOVING]
+  return_home:
+    functions: [motion]
+    values: [safety]
+    fallback: true
+parameters:
+  component_timeout_s: 2.0
+phase_roles:
+  PARKED: IDLE
+  ARRIVED: COMPLETED

@@ -1,0 +1,9 @@
+# Autonomy-stack reconfiguration from the catalogue (lifecycle / remapping / parameters).
+string function
+string design
+string params_json
+uint8 level_stamp
+string decision_id
+---
+bool success
+string message

@@ -1,0 +1,66 @@
+@startuml TK03_control_loop
+!include _style.iuml
+title TK03 Control Loop Interconnection  (A3SysTankSystem::Structure::TankSystem)
+left to right direction
+
+rectangle "coordinator : ProcessCoordinator" as coord {
+  portout "setpointOut" as spOut
+  portin "measurementIn" as cmIn
+  port "commandPath / missionOut / operatorIn" as cBoundary
+}
+rectangle "sensor : TemperatureSensor" as sensor {
+  portin "temperatureIn" as sIn
+  portout "measurementOut" as sOut
+}
+rectangle "mpc : MpcController  (q 1.0)" as mpc #EEF4FB {
+  portin "in: measurement, setpoint, applied" as mpcIn
+  portout "outputOut" as mpcOut
+}
+rectangle "lqr : LqrController  (q 0.8)" as lqr #EEF4FB {
+  portin "in: measurement, setpoint, applied" as lqrIn
+  portout "outputOut" as lqrOut
+}
+rectangle "pid : PidController  (q 0.6)" as pid #EEF4FB {
+  portin "in: measurement, setpoint, applied" as pidIn
+  portout "outputOut" as pidOut
+}
+rectangle "controllerSwitch : ControllerSwitch" as sw {
+  portin "mpcIn / lqrIn / pidIn" as swIn
+  portin "selection : LifecyclePort" as swSel
+  portout "commandOut" as swOut
+}
+rectangle "heater : Heater" as heater {
+  portin "commandIn" as hIn
+  portin "tankTemperatureIn" as hT
+  portout "heatOut" as hHeat
+  portout "appliedOut" as hApplied
+  rectangle "cutout : SafetyCutout\n95 C, latched" as cut #FDECEA
+}
+rectangle "tank : Tank\nC dT/dt = P - UA (T - Ta) - Pd" as tank #ECF6EC {
+  portin "heatIn" as tHeat
+  portin "disturbanceIn" as tDist
+  portout "temperatureOut" as tOut
+}
+rectangle "inflow : ColdInflow  (800 W)" as inflow {
+  portout "heatOut" as iOut
+}
+
+tOut --> sIn
+tOut --> hT
+sOut --> mpcIn
+sOut --> lqrIn
+sOut --> pidIn
+sOut --> cmIn
+spOut --> mpcIn : set point
+spOut --> lqrIn
+spOut --> pidIn
+mpcOut --> swIn
+lqrOut --> swIn
+pidOut --> swIn
+swOut --> hIn : P (0 W if invalid/stale)
+hHeat --> tHeat
+iOut --> tDist
+hApplied --> mpcIn : applied power
+hApplied --> lqrIn
+hApplied --> pidIn
+@enduml

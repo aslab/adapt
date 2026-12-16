@@ -1,0 +1,28 @@
+<mxfile host="puml2drawio" type="device">
+  <diagram name="MR06_catalogue" id="MR06_catalogue">
+    <mxGraphModel dx="0" dy="0" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="839" pageHeight="524" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="&lt;div style=&quot;text-align:center&quot;&gt;power_cycle_lidar&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;border:none;border-top:1px solid #333333;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;POWER_CYCLE_NODE on HARDWARE, needs L4&lt;br&gt;component lidar, node pdu_port_3&lt;br&gt;trigger: lidar unavailable&lt;br&gt;priority 10, 1 attempt, settle 4 s, pre-approvable&lt;br&gt;robot_integrity PRESERVED&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="55.22" y="47.07" width="280.78" height="116.06" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="&lt;div style=&quot;text-align:center&quot;&gt;use_camera_scan&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;border:none;border-top:1px solid #333333;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;SUBSTITUTE_FUNCTION_DESIGN on STACK, needs L3 shadow, L4 active&lt;br&gt;navigation: nav_lidar to nav_camera&lt;br&gt;trigger: navigation status, pose_covariance violated&lt;br&gt;priority 5, 1 attempt, settle 3 s, pre-approvable&lt;br&gt;robot_integrity DECREASED, exploration and efficiency PRESERVED&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="371.19" y="47.07" width="412.84" height="116.06" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="&lt;div style=&quot;text-align:center&quot;&gt;go_to_safe_waypoint&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;border:none;border-top:1px solid #333333;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;CHANGE_OBJECTIVE on MISSION, needs L5&lt;br&gt;objective safe_waypoint, requires safe_waypoint_reachable&lt;br&gt;trigger: operator_communication status, goal_reachable violated&lt;br&gt;priority 7&lt;br&gt;exploration DECREASED, robot_integrity PRESERVED&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="7.00" y="223.14" width="377.21" height="116.06" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="&lt;div style=&quot;text-align:center&quot;&gt;recommend_operator_check&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;border:none;border-top:1px solid #333333;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;RECOMMEND to PEOPLE, needs L2&lt;br&gt;check the operator link and the robot&lt;br&gt;trigger: operator_communication status&lt;br&gt;priority 1&lt;br&gt;robot_integrity PRESERVED&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="418.81" y="223.14" width="237.59" height="116.06" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="&lt;div style=&quot;text-align:left&quot;&gt;&lt;font style=&quot;font-size:14px&quot;&gt;R2: the LiDAR publishes zeros at 10 s. power_cycle_lidar comes first; if the scan stays&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;invalid after the settle time, use_camera_scan follows. R2c: the same at L4, confirmed.&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;R2t: the fault is transient and the power cycle recovers the LiDAR.&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;R3: link loss. At L5 the robot goes to the safe waypoint; at L2 A3Sys only advises.&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:14px&quot;&gt;R4: battery drain makes goal_reachable violated before the goal: go_to_safe_waypoint at L5.&lt;/font&gt;&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#DDD;strokeColor=#000;strokeWidth=1;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="12.00" y="360.20" width="613.58" height="105.34" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="&lt;font style=&quot;font-size:14px&quot;&gt;MR06 MyRobot Catalogue of Adaptations&amp;nbsp; (my_robot_catalogue 1.0.0)&lt;/font&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;" vertex="1" parent="1">
+          <mxGeometry x="153.91" y="12.49" width="486.21" height="17.00" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

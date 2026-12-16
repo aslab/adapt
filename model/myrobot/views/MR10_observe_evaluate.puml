@@ -1,0 +1,38 @@
+@startuml MR10_observe_evaluate
+!include _style.iuml
+title MR10 Observation and Range Evaluation  (ObserveMyRobot, ScanValidFraction, EvaluateRange)
+start
+partition "ObserveMyRobot" {
+fork
+  :diagnostics
+  /diagnostics: camera, adaptor, amcl pose_cov_m,
+  nav2 distances and speed, base, operator_link;
+fork again
+  :lidarScan
+  /lidar/scan: ScanValidFraction,
+  all zeros make the lidar UNAVAILABLE;
+fork again
+  :battery
+  /battery_state to battery_soc;
+fork again
+  :mission
+  objective and phase;
+fork again
+  :stackConfiguration
+  design of the active and shadow Nav2;
+end fork
+:observed;
+}
+partition "EvaluateRange" {
+:usableRange
+battery_soc x 3000 m, less 10 % reserve;
+:margin
+goal_range_margin_m = usable range - distance_to_goal_m
+requirement goal_reachable;
+:predicate
+safe_waypoint_reachable;
+:anticipation
+goal_range: threat when the margin is negative;
+}
+stop
+@enduml

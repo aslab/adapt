@@ -1,0 +1,83 @@
+@startuml TK02_decomposition
+!include _style.iuml
+title TK02 Tank System Decomposition  (A3SysTankSystem::Structure)
+
+class "TankSupervisionContext" as Ctx <<part def>>
+class "A3SysCore" as Core <<part def>> {
+  application : TankApplication
+}
+class "TankOperationConsole" as Con <<part def>> {
+  banner, tankPanel, componentsTable,
+  selfModelPanel, decisionLog, keyBindings
+}
+class "TankSystem" as Sys <<part def>>
+class "Tank" as Tank <<part def>> {
+  capacity_j_per_k = 8400
+  ua_w_per_k = 33
+  ambient_c = 20
+}
+class "ColdInflow" as Inflow <<part def>> {
+  power_w = 800
+}
+abstract class "TankComponent" as Comp <<part def>> {
+  heartbeat_s
+  stateOut : StateReportPort
+}
+class "TemperatureSensor" as Sensor <<part def>> {
+  lag_s = 2
+  noise_k = 0.03
+}
+class "Heater" as Heater <<part def>> {
+  max_w = 3000
+}
+class "SafetyCutout" as Cutout <<part def>> {
+  trip_c = 95
+  reset_c = 85
+}
+abstract class "Controller" as Ctl <<part def>> {
+  period_s = 1
+  quality
+  fault : ControllerFaultKind[0..1]
+  generation
+}
+class "MpcController" as Mpc <<part def>> {
+  quality = 1.0
+  horizon = 30, iterations = 120
+}
+class "LqrController" as Lqr <<part def>> {
+  quality = 0.8
+  kError = 793.6 W/K
+}
+class "PidController" as Pid <<part def>> {
+  quality = 0.6
+  kp = 500, ki = 5, kd = 200
+}
+class "ControllerSwitch" as Sw <<part def>> {
+  activeDesign = "control_mpc"
+}
+class "ProcessCoordinator" as Coord <<part def>> {
+  setpoint_c = 60
+  activeObjective
+}
+
+Ctx *-- "a3sys" Core
+Ctx *-- "system" Sys
+Ctx *-- "console" Con
+Sys *-- "tank" Tank
+Sys *-- "inflow" Inflow
+Sys *-- "sensor" Sensor
+Sys *-- "heater" Heater
+Sys *-- "mpc" Mpc
+Sys *-- "lqr" Lqr
+Sys *-- "pid" Pid
+Sys *-- "controllerSwitch" Sw
+Sys *-- "coordinator" Coord
+Heater *-- "cutout" Cutout
+Comp <|-- Sensor
+Comp <|-- Heater
+Comp <|-- Ctl
+Comp <|-- Sw
+Ctl <|-- Mpc
+Ctl <|-- Lqr
+Ctl <|-- Pid
+@enduml

@@ -1,0 +1,69 @@
+@startuml D16_autonomic_cycle
+!include _style.iuml
+title D16 Guarded Autonomic Cycle, OpsCon Figure 3  (A3SysBehavior::AutonomicLoop::AutonomicCycle)
+start
+:monitor : Monitor
+observer data into the self-model;
+:analyse : Analyse
+reason; propagate impacts;
+if (analyse.consistent?) then (no)
+  :fault : EnterFaultOnInconsistency
+  InternalFault, S9;
+  stop
+endif
+:anticipate : Anticipate
+project craft and environment states;
+:search : SearchAlternatives
+VERIFIED catalogue, dependencies available;
+if (search.found?) then (yes)
+elseif (DYNAMIC mode?) then (yes)
+  :assemble : AssembleDynamic
+  configuration generator, NOT-VERIFIED;
+  if (assemble.found?) then (no)
+    :noAlternative : ReportNoAlternative, P-7;
+    :report : ReportAndLog;
+    stop
+  endif
+  :checkHard : CheckHardConstraints
+  HardConstraintsSatisfied, P-3;
+  if (checkHard.anyPassed?) then (no)
+    :noAlternative : ReportNoAlternative, P-7;
+    :report : ReportAndLog;
+    stop
+  endif
+  :verifyConfig : VerifyConfiguration
+  optional verifier, AD-15;
+  if (verifyConfig.anyKept?) then (no)
+    :noAlternative : ReportNoAlternative, P-7;
+    :report : ReportAndLog;
+    stop
+  endif
+else (STATIC)
+  :noAlternative : ReportNoAlternative, P-7;
+  :report : ReportAndLog;
+  stop
+endif
+:select : SelectByValue
+most stakeholder value, VERIFIED first;
+:classify : ClassifyByLevel
+level in force; label vs mode, Table 10;
+if (classify.admissible?) then (yes)
+  if (level L4?) then (yes)
+    :confirm : AwaitConfirmation
+    unless pre-approved, AU-11;
+    if (confirm.approved?) then (no)
+      :wouldHave : RecordWouldHave;
+      :report : ReportAndLog;
+      stop
+    endif
+  endif
+  :execute : GuardedEffect
+  through the effect points;
+else (no)
+  :wouldHave : RecordWouldHave
+  logged at L1, advised at L2;
+endif
+:report : ReportAndLog
+every output stamped with the level;
+stop
+@enduml

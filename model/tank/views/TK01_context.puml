@@ -1,0 +1,39 @@
+@startuml TK01_context
+!include _style.iuml
+title TK01 Tank Supervision Context  (A3SysTankSystem::Structure::TankSupervisionContext)
+left to right direction
+
+rectangle "a3sys : A3SysCore\n«part»\napplication : TankApplication\n(componentStates, processObserver)" as a3sys #FBF3E8 {
+  portin "diagnosticsIn : ~DiagnosticsPort" as dIn
+  portin "missionIn : ~MissionPort" as mIn
+  portin "measurementIn : ~TemperaturePort" as tIn
+  portin "appliedPowerIn : ~AppliedPowerPort" as pIn
+  portout "activeLifecycleOut : ~LifecyclePort" as lOut
+  portout "commandPathOut : ~CommandPathPort" as cOut
+  port "consoleLink : ConsoleLinkPort" as clink
+}
+rectangle "system : TankSystem\n«part»" as sys #EEF4FB {
+  portout "sensorStateOut, heaterStateOut,\nmpcStateOut, lqrStateOut, pidStateOut,\ncontrollerSwitchStateOut : StateReportPort" as sOut
+  portout "mission : MissionPort" as mOut
+  portout "measurementOut : TemperaturePort" as tOut
+  portout "appliedPowerOut : AppliedPowerPort" as pOut
+  portin "selection : LifecyclePort" as selIn
+  portin "commandPath : CommandPathPort" as cpIn
+  portin "operator : OperatorPort" as opIn
+}
+rectangle "console : TankOperationConsole\n«part»  (Textual)" as con {
+  port "link : ~ConsoleLinkPort" as conlink
+  portout "operatorOut : ~OperatorPort" as conOp
+}
+actor "operator" as op
+
+sOut --> dIn : observe_state() reports\n(sensor, heater, switch, MPC, LQR, PID)
+mOut --> mIn : objective, phase
+tOut --> tIn : measured temperature\n(tank_temperature_c, tracking_error_c)
+pOut --> pIn : applied heater power\n(heater_power_w)
+lOut --> selIn : select design\n(refused below L4)
+cOut --> cpIn : objective safe_hold /\nmaintain_temperature\n(refused below L5)
+clink -- conlink : level, decisions,\nconfirmations
+conOp --> opIn : set point, cold inflow,\nmanual selection, faults, repair
+op -- con
+@enduml

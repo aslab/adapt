@@ -1,0 +1,55 @@
+<mxfile host="puml2drawio" type="device">
+  <diagram name="AS12_hosting" id="AS12_hosting">
+    <mxGraphModel dx="0" dy="0" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1693" pageHeight="170" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="&lt;div style=&quot;text-align:left&quot;&gt;onPrimary&lt;br&gt;ekf_localisation_node, local_planner_node,&lt;br&gt;fusion_tracker_node on primary_computer&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#EEF4FB;strokeColor=#357;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="87.00" y="47.07" width="260.25" height="69.03" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="&lt;div style=&quot;text-align:left&quot;&gt;primaryLost&lt;br&gt;the nodes stop publishing:&lt;br&gt;components UNAVAILABLE&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FCEDEB;strokeColor=#357;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="574.25" y="47.07" width="172.89" height="69.03" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="&lt;div style=&quot;text-align:left&quot;&gt;onSecondary&lt;br&gt;fms_failover (L4, priority 9, settle 4 s)&lt;br&gt;energy_efficiency DECREASED&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#EEF4FB;strokeColor=#357;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="1026.15" y="47.07" width="225.78" height="69.03" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="&lt;div style=&quot;text-align:left&quot;&gt;onSecondaryPrimaryRestarted&lt;br&gt;power_cycle_primary (L4, priority 4,&lt;br&gt;settle 20 s); nodes stay on secondary&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#EEF4FB;strokeColor=#357;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="1411.92" y="47.07" width="226.38" height="69.03" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="" style="ellipse;html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#222;strokeColor=#222;strokeWidth=1;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="6.00" y="71.58" width="20.00" height="20.00" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.5000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.4999;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c6" target="c2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="26.34" y="81.58" as="sourcePoint" />
+            <mxPoint x="81.83" y="81.58" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c8" value="HostLost [primary_computer]" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.4999;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.4999;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c2" target="c3">
+          <mxGeometry relative="1" as="geometry" x="0.0261">
+            <mxPoint x="0.00" y="-8.01" as="offset" />
+            <mxPoint x="347.63" y="81.58" as="sourcePoint" />
+            <mxPoint x="568.85" y="81.58" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c9" value="NodesMigrated [secondary_computer]" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.4999;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.4999;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c3" target="c4">
+          <mxGeometry relative="1" as="geometry" x="0.0206">
+            <mxPoint x="0.00" y="-8.01" as="offset" />
+            <mxPoint x="747.41" y="81.58" as="sourcePoint" />
+            <mxPoint x="1020.65" y="81.58" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c10" value="HostPowerCycled" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.4999;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.4999;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c4" target="c5">
+          <mxGeometry relative="1" as="geometry" x="0.0349">
+            <mxPoint x="0.00" y="-8.01" as="offset" />
+            <mxPoint x="1252.42" y="81.58" as="sourcePoint" />
+            <mxPoint x="1406.66" y="81.58" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c11" value="&lt;font style=&quot;font-size:14px&quot;&gt;AS12 FMS Hosting and Failover, S18&amp;nbsp; (A3SysAirShipSystem::Behavior::FmsHostingMachine)&lt;/font&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;" vertex="1" parent="1">
+          <mxGeometry x="508.78" y="12.49" width="630.73" height="17.00" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

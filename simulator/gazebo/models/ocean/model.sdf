@@ -1,0 +1,36 @@
+<?xml version="1.0" ?>
+<!--
+===========================================================================================
+ASLab - Autonomous Systems Laboratory, Universidad Politecnica de Madrid (UPM)
+Project : AIRSHIP (Horizon Europe GA 101096487)
+File    : simulator/gazebo/models/ocean/model.sdf - sea surface
+Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
+===========================================================================================
+A 40 x 40 km sea surface at z = 0, centred on the model origin. The waves are only in the
+normal map (a 25 m tile): the surface is flat, and calm water is what the craft's
+WigDynamics system simulates. No collision: lidars and cameras see the visual.
+-->
+<sdf version="1.9">
+  <model name="ocean">
+    <static>true</static>
+    <link name="link">
+      <visual name="water">
+        <geometry><mesh><uri>model://ocean/meshes/ocean.obj</uri></mesh></geometry>
+        <material>
+          <ambient>0.02 0.16 0.28 1</ambient>
+          <diffuse>0.03 0.22 0.38 1</diffuse>
+          <specular>0.7 0.7 0.7 1</specular>
+          <pbr>
+            <metal>
+              <normal_map>model://ocean/materials/textures/ocean_normal.png</normal_map>
+              <roughness>0.12</roughness>
+              <metalness>0.1</metalness>
+            </metal>
+          </pbr>
+        </material>
+        <transparency>0.15</transparency>
+        <cast_shadows>false</cast_shadows>
+      </visual>
+    </link>
+  </model>
+</sdf>

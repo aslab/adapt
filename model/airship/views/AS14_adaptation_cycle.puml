@@ -1,0 +1,30 @@
+@startuml AS14_adaptation_cycle
+!include _style.iuml
+title AS14 A-1 Adaptation Cycle  (A3SysAirShipSystem::Behavior::A1AdaptationCycle, every reasoning period)
+start
+:observe : ObserveA1;
+:evaluate : ProjectA1State;
+:infer;
+note right: components, designs, functions,\nrequirements, objectives, values
+:plan;
+note right: catalogue triggers and preconditions, priority,\nattempts, settle time; DYNAMIC: assemblies checked\nby HardConstraintChecker (and a verifier if any)
+:classify;
+note right: L1 would-have | L2 advised | L3 shadow stack only |\nL4 confirmed or pre-approved | L5 executed
+switch (adaptationTarget)
+case (STACK)
+  :reconfigure;
+  note right: /stack/{shadow,active}/a3sys_reconfigure, a3sys_migrate
+case (HARDWARE)
+  :switchLoad;
+  note right: /aig/switch_load: power cycle;\nnever a flight-critical node
+case (MISSION)
+  :commandPath;
+  note right: /fms/command_path: objective,\ncruise_speed_factor, sheltered re-plan
+case (PEOPLE)
+  :advise;
+  note right: console and GCS advisories
+endswitch
+:record;
+note right: decision record: trigger, level, value changes;\nGCS summary
+stop
+@enduml

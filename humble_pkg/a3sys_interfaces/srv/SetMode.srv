@@ -1,0 +1,10 @@
+# Adaptation mode request (P-11, AU-13). DYNAMIC: console only, confirmed, within the highest
+# mode of the deployment. STATIC: anyone, at any time.
+string target_mode
+uint8 source
+bool confirmed
+string reason
+---
+bool accepted
+string mode
+string message

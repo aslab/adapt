@@ -1,0 +1,33 @@
+<?xml version="1.0" ?>
+<!--
+===========================================================================================
+ASLab - Autonomous Systems Laboratory, Universidad Politecnica de Madrid (UPM)
+Project : AIRSHIP (Horizon Europe GA 101096487)
+File    : simulator/gazebo/models/vessel_E2/model.sdf - harbour workboat
+Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
+===========================================================================================
+vessel_E2 of the A-1 team's Classic world (a vessel at (100, 0)), whose model was not
+supplied. Rebuilt as a 22 m harbour workboat: beam 6.4 m, draft 1.4 m, wheelhouse amidships
+and a stern A-frame. Static. Origin at the waterline, midships; x forward. An original model
+built from primitives for the AIRSHIP simulator.
+-->
+<sdf version="1.9">
+  <model name="vessel_E2">
+    <static>true</static>
+    <link name="hull">
+      <collision name="hull"><pose>0.000 0.000 0.200 0 0 0</pose><geometry><box><size>22.000 6.400 3.200</size></box></geometry></collision>
+      <collision name="wheelhouse"><pose>0.250 0.000 3.175 0 0 0</pose><geometry><box><size>7.100 5.000 2.750</size></box></geometry></collision>
+      <visual name="bottom_1"><pose>0.000 0.000 -1.400 0.0000 0.0000 0.0000</pose><geometry><polyline><point>-11.000 -3.000</point><point>-10.500 -3.200</point><point>4.000 -3.200</point><point>8.000 -2.400</point><point>11.000 0.000</point><point>8.000 2.400</point><point>4.000 3.200</point><point>-10.500 3.200</point><point>-11.000 3.000</point><height>1.600</height></polyline></geometry><material><ambient>0.160 0.160 0.176 1</ambient><diffuse>0.200 0.200 0.220 1</diffuse><specular>0.15 0.15 0.15 1</specular></material></visual>
+      <visual name="topsides_2"><pose>0.000 0.000 0.200 0.0000 0.0000 0.0000</pose><geometry><polyline><point>-11.000 -3.020</point><point>-10.500 -3.220</point><point>4.000 -3.220</point><point>8.000 -2.420</point><point>11.000 0.000</point><point>8.000 2.420</point><point>4.000 3.220</point><point>-10.500 3.220</point><point>-11.000 3.020</point><height>1.600</height></polyline></geometry><material><ambient>0.720 0.336 0.080 1</ambient><diffuse>0.900 0.420 0.100 1</diffuse><specular>0.15 0.15 0.15 1</specular></material></visual>
+      <visual name="fender_3"><pose>0.000 0.000 1.450 0.0000 0.0000 0.0000</pose><geometry><polyline><point>-11.000 -3.150</point><point>-10.500 -3.350</point><point>4.000 -3.350</point><point>8.000 -2.550</point><point>11.000 0.000</point><point>8.000 2.550</point><point>4.000 3.350</point><point>-10.500 3.350</point><point>-11.000 3.150</point><height>0.350</height></polyline></geometry><material><ambient>0.096 0.096 0.104 1</ambient><diffuse>0.120 0.120 0.130 1</diffuse><specular>0.15 0.15 0.15 1</specular></material></visual>
+      <visual name="deck_4"><pose>-0.750 0.000 1.760 0.0000 0.0000 0.0000</pose><geometry><box><size>19.500 5.800 0.120</size></box></geometry><material><ambient>0.320 0.336 0.352 1</ambient><diffuse>0.400 0.420 0.440 1</diffuse><specular>0.15 0.15 0.15 1</specular></material></visual>
+      <visual name="wheelhouse_5"><pose>0.250 0.000 3.100 0.0000 0.0000 0.0000</pose><geometry><box><size>6.500 4.600 2.600</size></box></geometry><material><ambient>0.744 0.744 0.720 1</ambient><diffuse>0.930 0.930 0.900 1</diffuse><specular>0.15 0.15 0.15 1</specular></material></visual>
+      <visual name="windows_6"><pose>3.500 0.000 3.800 0.0000 0.0000 0.0000</pose><geometry><box><size>0.100 4.200 0.800</size></box></geometry><material><ambient>0.096 0.096 0.104 1</ambient><diffuse>0.120 0.120 0.130 1</diffuse><specular>0.15 0.15 0.15 1</specular></material></visual>
+      <visual name="roof_7"><pose>0.250 0.000 4.475 0.0000 0.0000 0.0000</pose><geometry><box><size>7.100 5.000 0.150</size></box></geometry><material><ambient>0.744 0.744 0.720 1</ambient><diffuse>0.930 0.930 0.900 1</diffuse><specular>0.15 0.15 0.15 1</specular></material></visual>
+      <visual name="mast_8"><pose>0.000 0.000 6.100 0.0000 0.0000 0.0000</pose><geometry><cylinder><radius>0.080</radius><length>3.200</length></cylinder></geometry><material><ambient>0.280 0.288 0.304 1</ambient><diffuse>0.350 0.360 0.380 1</diffuse><specular>0.15 0.15 0.15 1</specular></material></visual>
+      <visual name="radar_9"><pose>0.000 0.000 7.200 1.5708 0.0000 0.0000</pose><geometry><cylinder><radius>0.080</radius><length>1.800</length></cylinder></geometry><material><ambient>0.096 0.096 0.104 1</ambient><diffuse>0.120 0.120 0.130 1</diffuse><specular>0.15 0.15 0.15 1</specular></material></visual>
+      <visual name="a_frame_10"><pose>-10.500 0.000 3.300 0.0000 0.0000 0.0000</pose><geometry><box><size>0.600 5.200 3.000</size></box></geometry><material><ambient>0.720 0.336 0.080 1</ambient><diffuse>0.900 0.420 0.100 1</diffuse><specular>0.15 0.15 0.15 1</specular></material></visual>
+      <visual name="a_frame_gap_11"><pose>-10.500 0.000 3.100 0.0000 0.0000 0.0000</pose><geometry><box><size>0.700 4.400 2.600</size></box></geometry><material><ambient>0.320 0.336 0.352 1</ambient><diffuse>0.400 0.420 0.440 1</diffuse><specular>0.15 0.15 0.15 1</specular></material></visual>
+    </link>
+  </model>
+</sdf>

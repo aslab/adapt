@@ -1,0 +1,34 @@
+@startuml TK09_observe_state
+!include _style.iuml
+title TK09 observe_state  (A3SysTankSystem::Behavior)
+
+package "observe_state(component, now) -> StateReport  (singledispatch)" as obs {
+  class "ObserveState" as O <<abstract calc def>> {
+    in component : TankComponent
+    in now_s : Real
+    return report : StateReport
+  }
+  class "ObserveGeneric" as OG <<calc def>> {
+    heartbeat -> WORKING / STALE
+    no heartbeat -> UNKNOWN
+    (controller switch)
+  }
+  class "ObserveController" as OC <<calc def>> {
+    STALE: no heartbeat 3 periods
+    ERROR: failed periods, invalid output
+    DEGRADED: deadline misses
+  }
+  class "ObserveSensor" as OS <<calc def>> {
+    STALE: no sample 1 s
+    ERROR: out of range
+  }
+  class "ObserveHeater" as OH <<calc def>> {
+    OFF: cutout tripped
+    ERROR: commanded vs measured > 5 %
+  }
+  O <|-- OG
+  O <|-- OC
+  O <|-- OS
+  O <|-- OH
+}
+@enduml

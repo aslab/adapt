@@ -1,0 +1,18 @@
+# AIRSHIP simulator - ArduPlane parameters for the Gazebo A-1 model, loaded after
+# wig-common.parm and wig-gazebo.parm (scripts/run_gazebo.sh --aircraft A-1).
+# The A-1 has the physics and servo mapping of wig_ship; it adds a height-above-water sensor.
+
+# --- Rangefinder 1: the altitude lidar of gazebo/models/A-1 (gz topic /altitude_scan),
+#     sent to SITL as rng_1 by the ArduPilotPlugin. TYPE 100 = SITL rangefinder.
+#     It sits under the left wing, 1.0 m out and 0.15 m under the centre of gravity
+#     (body frame FRD: y right, z down), and reads about 0.11 m when floating.
+RNGFND1_TYPE     100
+RNGFND1_ORIENT   25
+RNGFND1_MIN      0.08
+RNGFND1_MAX      30
+RNGFND1_GNDCLR   0.11
+RNGFND1_POS_X    0
+RNGFND1_POS_Y    -1.0
+RNGFND1_POS_Z    0.15
+# Use it for the flare of the water landing
+RNGFND_LANDING   1

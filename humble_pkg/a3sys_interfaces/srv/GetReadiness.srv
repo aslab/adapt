@@ -1,0 +1,4 @@
+# Pre-mission readiness report (S1, SA-10).
+---
+bool all_available
+string report_json

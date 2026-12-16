@@ -1,0 +1,56 @@
+@startuml D03_context
+!include _style.iuml
+title D03 Operational Context: A3Sys-C on A-1, OpsCon Figure 1  (A3SysArchitecture::Deployments::a3sysC)
+
+rectangle "environment : MaritimeEnvironment\nwaves and swell, wind, spray, visibility,\ntraffic, shoreline, GNSS interference" as env #F7F7F7
+
+rectangle "craft : A1Craft\n5.49 m span, 111 kg, cruise 28 m/s, IGE up to 2.5 m" as craft #EEF4FB {
+  rectangle "sensors : SensorSuite\nRADAR, LiDAR, EO x2, IR, GNSS, IMU,\nlaser altimeters, air data, AIS" as sens
+  rectangle "aig : AigNetwork\ncondition monitoring, load switching" as aig
+  rectangle "battery : BatterySystem" as bat
+  rectangle "fms : FlightManagementSystem" as fms {
+    rectangle "primaryComputer, Jetson Orin\nsecondaryComputer [0..1]" as hosts
+    rectangle "activeStack : AutonomyStack\nmonitoring mode, no control authority" as act
+    rectangle "shadowStack : AutonomyStack [0..1]" as sh
+    rectangle "a3sys : A3SysCore" as core #FBF3E8
+  }
+  rectangle "fcs : FlightControlSystem\nArduPilot, failsafes" as fcs
+  rectangle "radios : RadioLinks\n433 / 866 MHz" as radio
+  rectangle "propulsion, controlSurfaces,\nemergencyCutOff" as prop
+}
+
+rectangle "ground : GroundSegment" as ground {
+  rectangle "gcs : GroundControlStation" as gcs
+  rectangle "supervisory : SupervisoryInterface\nT5.4, Trisolaris" as sup
+  rectangle "consoleComputer\nconsole : A3SysControlConsole" as console
+  actor "MD, MC, RPIC,\nC2O, SO" as crew
+}
+
+env --> craft
+sens --> act : SensorLink
+act --> core : diagnostics, environment, mission
+hosts --> core : host status
+aig --> core : power monitor
+fcs --> core : FCS telemetry, read only
+core --> aig : LoadSwitchLink
+core --> act : LifecycleLink, CommandPathLink
+core --> sh : LifecycleLink
+act ..> fcs : fmsCommandPath : SetpointLink\nphysicallyConnected = false
+fcs --> prop : ActuationLink
+bat --> prop : PowerLink
+radio -- fcs : MavlinkLink
+radio -- gcs : telemetry : MavlinkLink
+core --> gcs : gcsSummaries
+core --> sup : t54Summaries
+gcs ..> core : level change, lower only
+core -- console : consoleLink
+crew -- gcs
+crew -- console
+note right of core
+  config: DEPLOY_SOI, ceiling L2,
+  console loss to L1, STATIC mode,
+  no fault injection.
+  Available, not deployed within
+  the project, CO-04.
+end note
+@enduml

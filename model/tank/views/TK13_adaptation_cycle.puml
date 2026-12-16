@@ -1,0 +1,31 @@
+@startuml TK13_adaptation_cycle
+!include _style.iuml
+title TK13 Tank Adaptation Cycle  (A3SysTankSystem::Behavior::TankAdaptationCycle, every 1 s)
+start
+partition "Monitor (tank application)" {
+  :observeComponents;
+  note right: observe_state() on sensor, heater,\nswitch, MPC, LQR, PID
+  :demote;
+  note right: suspect controller unavailable until repaired
+  :publishMetrics;
+  note right: tracking_error_c, controller_quality_gap,\ntank_temperature_c, heater_power_w; phase
+}
+partition "Evaluate / Analyse" {
+  :evaluate;
+  note right: temperature in 60 s; time to 90 C;\novertemperature anticipation (warning only)
+  :infer;
+  note right: designs, functions, objectives, values
+}
+partition "Plan" {
+  :plan;
+  note right: catalogue triggers, priority, settle time;\nbest available design (MPC > LQR > PID)
+}
+partition "Execute" {
+  :classify;
+  note right: L1 would-have | L2-L3 advised |\nL4 confirm or pre-approved | L5 executed
+  :effect;
+  note right: switch: select design (>= L4)\ncoordinator: objective (>= L5)
+  :log;
+}
+stop
+@enduml

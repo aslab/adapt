@@ -1,0 +1,138 @@
+<mxfile host="puml2drawio" type="device">
+  <diagram name="MR02_navigation" id="MR02_navigation">
+    <mxGraphModel dx="0" dy="0" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1932" pageHeight="444" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="nav_lidar&amp;nbsp; (quality 0.9, default)" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#F7F7F7;strokeColor=#999;strokeWidth=1.5;rounded=1;arcSize=6;absoluteArcSize=1;container=0;shape=folder;tabPosition=left;align=left;verticalAlign=top;spacingLeft=4;tabWidth=194;tabHeight=22;" vertex="1" parent="1">
+          <mxGeometry x="655.00" y="249.59" width="197.00" height="103.00" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="nav_camera&amp;nbsp; (quality 0.5)" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#F7F7F7;strokeColor=#999;strokeWidth=1.5;rounded=1;arcSize=6;absoluteArcSize=1;container=0;shape=folder;tabPosition=left;align=left;verticalAlign=top;spacingLeft=4;tabWidth=162;tabHeight=22;" vertex="1" parent="1">
+          <mxGeometry x="286.09" y="121.59" width="585.20" height="104.00" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="&lt;div style=&quot;text-align:left&quot;&gt;lidar : Lidar&lt;br&gt;scanOut&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="711.41" y="284.25" width="83.17" height="52.69" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="&lt;div style=&quot;text-align:left&quot;&gt;camera : RgbdCamera&lt;br&gt;cloudOut&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="302.09" y="156.25" width="145.22" height="52.69" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="&lt;div style=&quot;text-align:left&quot;&gt;adaptor : PointcloudToLaserscan&lt;br&gt;cloudIn, scanOut&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="650.70" y="156.25" width="204.59" height="52.69" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="&lt;div style=&quot;text-align:center&quot;&gt;battery : Battery&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="40.08" y="342.42" width="111.12" height="36.34" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="&lt;div style=&quot;text-align:left&quot;&gt;pdu : PowerDistributionUnit&lt;br&gt;loadSwitch, port3, basePower&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="281.27" y="334.25" width="186.86" height="52.69" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="&lt;div style=&quot;text-align:left&quot;&gt;amcl : Amcl&lt;br&gt;scanIn, poseOut&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="1084.99" y="178.25" width="111.75" height="52.69" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="&lt;div style=&quot;text-align:left&quot;&gt;nav2 : Nav2&lt;br&gt;planner, controller&lt;br&gt;poseIn, cmdVelOut&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="1423.90" y="267.07" width="127.52" height="69.03" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="&lt;div style=&quot;text-align:left&quot;&gt;nav2Shadow : Nav2 [0..1]&lt;br&gt;same stack, no control authority&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="1386.88" y="164.25" width="201.56" height="52.69" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="&lt;div style=&quot;text-align:left&quot;&gt;base : Base&lt;br&gt;cmdVelIn, powerIn&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="1752.44" y="334.25" width="126.53" height="52.69" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="&lt;div style=&quot;text-align:left&quot;&gt;missionManager : MissionManager&lt;br&gt;waypoints_goal, safe_waypoint&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="1031.86" y="280.25" width="218.03" height="52.69" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="&lt;div style=&quot;text-align:center&quot;&gt;operatorLink : OperatorLink&lt;br&gt;operator_radio (quality 1.0)&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="7.00" y="254.25" width="177.27" height="52.69" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="&lt;div style=&quot;text-align:left&quot;&gt;The adaptor makes the camera pipeline equivalent to&lt;br&gt;the LiDAR for AMCL: both deliver a LaserScan&lt;br&gt;(Yoneda equivalence, SysSelf Sc1).&lt;/div&gt;" style="shape=note;size=10;html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FEFFDD;strokeColor=#181818;strokeWidth=0.5;rounded=0;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="592.13" y="46.07" width="321.72" height="66.68" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#333333;strokeWidth=0.5;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="c15">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="753.00" y="112.74" as="sourcePoint" />
+            <mxPoint x="753.00" y="155.84" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c17" value="power" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.4999;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.4999;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c7" target="c8">
+          <mxGeometry relative="1" as="geometry" x="0.3139">
+            <mxPoint x="0.00" y="-8.01" as="offset" />
+            <mxPoint x="151.38" y="360.59" as="sourcePoint" />
+            <mxPoint x="275.88" y="360.59" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c18" value="port3" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.2665;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.6157;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c8" target="c4">
+          <mxGeometry relative="1" as="geometry" x="-0.4643">
+            <mxPoint x="-1.43" y="-10.75" as="offset" />
+            <mxPoint x="468.24" y="348.29" as="sourcePoint" />
+            <mxPoint x="706.12" y="316.69" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c19" value="basePower" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.7112;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.6811;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c8" target="c12">
+          <mxGeometry relative="1" as="geometry" x="0.0519">
+            <mxPoint x="0.00" y="-8.01" as="offset" />
+            <mxPoint x="468.33" y="371.72" as="sourcePoint" />
+            <mxPoint x="1747.08" y="370.13" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="752.00" y="389.59" />
+              <mxPoint x="1488.66" y="389.59" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c20" value="LaserScan" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.2866;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.8136;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c4" target="c9">
+          <mxGeometry relative="1" as="geometry" x="0.2771">
+            <mxPoint x="-3.41" y="-12.43" as="offset" />
+            <mxPoint x="794.93" y="299.35" as="sourcePoint" />
+            <mxPoint x="1079.70" y="221.11" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c21" value="PointCloud" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.4999;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.4999;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c5" target="c6">
+          <mxGeometry relative="1" as="geometry" x="-0.1657">
+            <mxPoint x="0.00" y="-8.01" as="offset" />
+            <mxPoint x="447.81" y="182.59" as="sourcePoint" />
+            <mxPoint x="645.27" y="182.59" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c22" value="LaserScan" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.6098;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.4346;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c6" target="c9">
+          <mxGeometry relative="1" as="geometry" x="0.0468">
+            <mxPoint x="0.54" y="-9.48" as="offset" />
+            <mxPoint x="855.63" y="188.38" as="sourcePoint" />
+            <mxPoint x="1079.51" y="201.14" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c23" value="PoseEstimate" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.7937;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.2237;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c9" target="c10">
+          <mxGeometry relative="1" as="geometry" x="0.0567">
+            <mxPoint x="4.69" y="-16.68" as="offset" />
+            <mxPoint x="1196.88" y="220.07" as="sourcePoint" />
+            <mxPoint x="1418.85" y="282.51" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c24" value="VelocityCommand" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.6659;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.2684;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c10" target="c12">
+          <mxGeometry relative="1" as="geometry" x="0.1858">
+            <mxPoint x="2.93" y="-16.20" as="offset" />
+            <mxPoint x="1551.91" y="313.04" as="sourcePoint" />
+            <mxPoint x="1747.26" y="348.39" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c25" value="goal" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.5645;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5723;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c13" target="c10">
+          <mxGeometry relative="1" as="geometry" x="-0.1875">
+            <mxPoint x="-0.03" y="-8.16" as="offset" />
+            <mxPoint x="1250.16" y="309.99" as="sourcePoint" />
+            <mxPoint x="1418.67" y="306.58" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1356.88" y="309.59" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c26" value="PoseEstimate" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;dashed=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.4576;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.5808;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c9" target="c11">
+          <mxGeometry relative="1" as="geometry" x="0.3242">
+            <mxPoint x="-0.39" y="-9.48" as="offset" />
+            <mxPoint x="1196.88" y="202.36" as="sourcePoint" />
+            <mxPoint x="1381.67" y="194.85" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c27" value="&lt;font style=&quot;font-size:14px&quot;&gt;MR02 Robot Navigation Pipelines&amp;nbsp; (A3SysMyRobotSystem::Structure::MyRobot)&lt;/font&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;" vertex="1" parent="1">
+          <mxGeometry x="667.37" y="12.49" width="553.23" height="17.00" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

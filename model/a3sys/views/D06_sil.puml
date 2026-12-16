@@ -1,0 +1,38 @@
+@startuml D06_sil
+!include _style.iuml
+left to right direction
+title D06 A3Sys-S SIL Bench  (A3SysArchitecture::Deployments::A3SysSilBench)
+
+rectangle "a3sysS : A3SysSilBench\nROS 2 humble" as bench #F7F7F7 {
+  rectangle "vehicleSim : VehicleSimulator\nWIG model of the A3Sys SIL simulator:\nGazebo Harmonic or JSBSim, estimated A-1 data" as sim #EEF4FB
+  rectangle "fcs : ArduPilotSitl\nreal ArduPlane failsafe logic and parameters;\nsimulated IMUs, barometers, magnetometer" as fcs #EEF4FB
+  rectangle "fms : FlightManagementSystem" as fms {
+    rectangle "activeStack\ncontrol authority" as act
+    rectangle "shadowStack [0..1]" as sh
+    rectangle "primaryComputer\nsecondaryComputer [1]" as hosts
+    rectangle "a3sys : A3SysCore" as core #FBF3E8
+  }
+  rectangle "gcs : GroundControlStation" as gcs
+  rectangle "console : A3SysControlConsole" as con
+  rectangle "faultInjector : FaultInjector\nenabled" as fi
+}
+sim --> act : sensorsOut to sensorsIn
+sim --> core : power monitor
+fcs --> core : telemetry
+act --> fcs : SetpointLink\nphysicallyConnected = true
+core --> sim : LoadSwitchLink
+core -- con : ConsoleLink
+core --> gcs : SummaryLink
+gcs --> core : level change
+core --> act : lifecycle, command path
+core --> sh : lifecycle
+hosts --> core : host status
+fi ..> sim : nodes, topics,\nsimulator settings
+fi ..> fcs : SITL parameters
+note bottom of core
+  config: DEPLOY_SIL, ceiling L5, console loss L5, DYNAMIC, fault injection.
+  Closed loop: the FMS command path reaches the SITL. S8, S12 and S17 in detail.
+  Adapters where the real nodes differ from the assumed interfaces (AS-03).
+  Not the D5.3 X-Plane digital twin (DP-05).
+end note
+@enduml

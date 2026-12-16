@@ -1,0 +1,43 @@
+@startuml D11_fms
+!include _style.iuml
+title D11 FMS and A-1 Interconnection  (AirshipSystems::A1Craft, FlightManagementSystem)
+
+rectangle "A1Craft, as built: one companion computer" as craft #EEF4FB {
+  rectangle "sensors : SensorSuite" as sens
+  rectangle "fms : FlightManagementSystem" as fms #F7F7F7 {
+    rectangle "primaryComputer : CompanionComputer\nNVIDIA Jetson Orin" as p
+    rectangle "secondaryComputer [0..1]\nfallback host, TBD-21" as s2
+    rectangle "activeStack : AutonomyStack\nperception, localisation,\nguidance, controlRuntime" as act
+    rectangle "shadowStack : AutonomyStack [0..1]\nSHADOW, no control authority" as sh
+    rectangle "a3sys : A3SysCore" as core #FBF3E8
+  }
+  rectangle "fcs : FlightControlSystem\nArduPilot; internalSensors:\nIMUs, barometers, magnetometer;\nfailsafes" as fcs
+  rectangle "aig : AigNetwork" as aig
+  rectangle "battery : BatterySystem" as bat
+  rectangle "radios : RadioLinks" as rad
+  rectangle "propulsion" as prop
+  rectangle "controlSurfaces" as cs
+  rectangle "emergencyCutOff" as eco
+}
+sens --> act : SensorLink, via fms.sensorsIn
+act --> core : DiagnosticsLink
+act --> core : environment, mission
+act --> core : validationClient to validation
+p --> core : host status
+s2 --> core : host status
+core --> act : LifecycleLink, active
+core --> sh : LifecycleLink, shadow
+core --> act : CommandPathLink
+fcs --> core : telemetry, via fms.telemetryIn
+aig --> core : power monitor, via fms.powerIn
+core --> aig : LoadSwitchLink
+act ..> fcs : fmsCommandPath : SetpointLink\nphysicallyConnected = false
+rad -- fcs : MavlinkLink
+fcs --> prop : ActuationLink
+fcs --> cs : ActuationLink
+bat --> prop : PowerLink
+note bottom of fcs
+  A3Sys has no path to the actuators: it reads the FCS
+  and never changes its software or parameters (CO-01, CO-03).
+end note
+@enduml

@@ -1,0 +1,58 @@
+<mxfile host="puml2drawio" type="device">
+  <diagram name="MR09_goal" id="MR09_goal">
+    <mxGraphModel dx="0" dy="0" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="691" pageHeight="452" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="&lt;div style=&quot;text-align:left&quot;&gt;waypointsGoal&lt;br&gt;waypoints_goal: exploration, efficiency&lt;br&gt;requires goal_reachable&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#EEF4FB;strokeColor=#357;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="61.28" y="146.59" width="237.67" height="69.03" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="&lt;div style=&quot;text-align:left&quot;&gt;safeWaypoint&lt;br&gt;safe_waypoint, fallback: robot_integrity&lt;br&gt;wait for maintenance&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#EEF4FB;strokeColor=#357;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="59.87" y="329.14" width="240.49" height="69.03" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="" style="ellipse;html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#222;strokeColor=#222;strokeWidth=1;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="170.11" y="46.07" width="20.00" height="20.00" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="&lt;div style=&quot;text-align:left&quot;&gt;R3: operator link lost.&lt;br&gt;R4: battery drain; usable range is&lt;br&gt;soc x 3000 m minus a 10 % reserve, and the&lt;br&gt;margin to the goal becomes negative.&lt;br&gt;Precondition: safe_waypoint_reachable.&lt;br&gt;Below L5 the change is advised only.&lt;/div&gt;" style="shape=note;size=10;html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FEFFDD;strokeColor=#181818;strokeWidth=0.5;rounded=0;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="327.79" y="127.07" width="272.64" height="108.07" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#333333;strokeWidth=0.5;exitX=0.0000;exitY=0.5001;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="c5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="327.79" y="181.11" as="sourcePoint" />
+            <mxPoint x="299.23" y="181.11" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c7" value="" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c4" target="c2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="180.11" y="66.32" as="sourcePoint" />
+            <mxPoint x="180.11" y="141.36" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c8" value="GoalCommanded [safe_waypoint]&lt;br&gt;go_to_safe_waypoint (L5)" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.1946;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.1074;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c2" target="c3">
+          <mxGeometry relative="1" as="geometry" x="-0.4754">
+            <mxPoint x="66.55" y="37.16" as="offset" />
+            <mxPoint x="107.52" y="216.02" as="sourcePoint" />
+            <mxPoint x="85.70" y="325.88" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="61.11" y="299.14" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c9" value="GoalCommanded [waypoints_goal]" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.7241;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.6922;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c3" target="c2">
+          <mxGeometry relative="1" as="geometry" x="-0.1559">
+            <mxPoint x="104.05" y="0.00" as="offset" />
+            <mxPoint x="234.02" y="328.87" as="sourcePoint" />
+            <mxPoint x="225.79" y="219.34" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="257.11" y="299.14" />
+              <mxPoint x="257.11" y="265.14" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c10" value="&lt;font style=&quot;font-size:14px&quot;&gt;MR09 Goal and Safe Waypoint, R3 and R4&amp;nbsp; (A3SysMyRobotSystem::Behavior::GoalMachine)&lt;/font&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;" vertex="1" parent="1">
+          <mxGeometry x="8.00" y="12.49" width="630.24" height="17.00" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

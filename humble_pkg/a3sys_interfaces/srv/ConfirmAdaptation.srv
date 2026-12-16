@@ -1,0 +1,5 @@
+string decision_id
+bool approved
+---
+bool success
+string message

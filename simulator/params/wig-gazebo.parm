@@ -1,0 +1,27 @@
+# AIRSHIP simulator - ArduPlane parameters for the Gazebo WIG model (JSON backend).
+# The ArduPilotPlugin maps servo outputs to the model joints with the signs the model
+# needs, so no servo is reversed here (see gazebo/models/wig_ship/model.sdf).
+SERVO1_FUNCTION  4
+SERVO2_FUNCTION  19
+SERVO3_FUNCTION  70
+SERVO4_FUNCTION  21
+SERVO1_REVERSED  0
+SERVO2_REVERSED  0
+SERVO3_REVERSED  0
+SERVO4_REVERSED  0
+
+# Calibrated-looking IMU so that arming checks pass with the Gazebo IMU
+INS_ACCOFFS_X    0.001
+INS_ACCOFFS_Y    0.001
+INS_ACCOFFS_Z    0.001
+INS_ACCSCAL_X    1.001
+INS_ACCSCAL_Y    1.001
+INS_ACCSCAL_Z    1.001
+INS_ACC2OFFS_X   0.001
+INS_ACC2OFFS_Y   0.001
+INS_ACC2OFFS_Z   0.001
+INS_ACC2SCAL_X   1.001
+INS_ACC2SCAL_Y   1.001
+INS_ACC2SCAL_Z   1.001
+INS_GYR_CAL      0
+BATT_MONITOR     4

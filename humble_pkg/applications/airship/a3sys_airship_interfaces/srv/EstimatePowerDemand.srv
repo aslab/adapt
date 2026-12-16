@@ -1,0 +1,10 @@
+# Power demand of a WIG mission phase (T7.3.2, AN-08).
+string phase     # TAKEOFF | CRUISE | LANDING | AVOIDANCE | STRONG_WIND
+float64 mass_kg
+float64 speed_mps
+float64 wind_speed_mps
+---
+float64 power_w
+float64 duration_s
+float64 energy_wh
+string assumptions

@@ -1,0 +1,9 @@
+{
+  "files": {
+    "deployments/tank_m.yaml": "c29c4a1a2a4448a4598b8a105c2f8326f5e824d0284f7e690cda7ff623baf8a4",
+    "deployments/tank_soi.yaml": "ffe47408ea0c3ed7dd3c6b6e96a041f52c35e4a4b91ce36aaff27fba01e44997",
+    "models/tank_application_model.yaml": "7f3dec363fa7cbcd0397944e4e9acf87c5ae29b2e745129b404a5ca36b7def3c",
+    "models/tank_catalogue.yaml": "c328c69a77291eed423059be83b8a21e8e2993c2abaa890b6030eed29cefd146"
+  },
+  "release": "1.0.0"
+}

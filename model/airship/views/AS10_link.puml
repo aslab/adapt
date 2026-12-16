@@ -1,0 +1,19 @@
+@startuml AS10_link
+!include _style.iuml
+title AS10 GCS Link Supervision, S8  (A3SysAirShipSystem::Behavior::LinkSupervisionMachine)
+left to right direction
+[*] --> good
+state "linkGood\nR1 rtt <= 200 ms, R2 rssi >= 20 %,\nR3 without link <= 10 s" as good
+state "linkDegraded\nR1 / R2 VIOLATED\nreduce_cruise_speed (70 %, L5)\ntimeliness DECREASED" as deg
+state "linkLost\n< 10 s without link\nFS_GCS predicted in 30 s" as lost
+state "linkLostTooLong\nR3 VIOLATED\nreturn_to_last_connected_waypoint\nor land_in_place (L5)" as long
+state "failsafeActing\nFS_GCS fired at 30 s: FCS RTL\nA3Sys records, never interferes" as fs #FFF6E5
+good --> deg : LinkDegraded
+good --> lost : LinkLost
+deg --> lost : LinkLost
+deg --> good : LinkRestored
+lost --> long : LinkTimeout (10 s)
+lost --> good : LinkRestored
+long --> fs : FailsafeFired
+long --> good : LinkRestored
+@enduml

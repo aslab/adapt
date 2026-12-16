@@ -1,0 +1,37 @@
+@startuml MR11_adaptation_cycle
+!include _style.iuml
+title MR11 MyRobot Adaptation Cycle  (A3SysMyRobotSystem::Behavior::MyRobotAdaptationCycle)
+start
+:observe : ObserveMyRobot;
+:evaluate : EvaluateRange;
+:infer
+components, designs, functions,
+requirements, objectives, values;
+:plan
+catalogue triggers and preconditions,
+priority, attempts, settle time;
+:classify
+L1 would-have, L2 advised, L3 shadow Nav2 only,
+L4 confirmed or pre-approved, L5 executed;
+if (adaptationTarget?) then (STACK)
+  :reconfigure
+  /nav2 or /nav2_shadow a3sys_reconfigure
+  use_camera_scan;
+elseif () then (HARDWARE)
+  :switchLoad
+  /pdu/switch_load
+  power_cycle_lidar, never the base;
+elseif () then (MISSION)
+  :command
+  /mission/a3sys_command
+  go_to_safe_waypoint;
+else (other)
+  :advise
+  recommend_operator_check,
+  decisions below their level;
+endif
+:record
+decision record with trigger
+and declared value changes;
+stop
+@enduml

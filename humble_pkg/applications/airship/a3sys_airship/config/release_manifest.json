@@ -1,0 +1,11 @@
+{
+  "files": {
+    "deployments/a3sys_c_a1.yaml": "5a71c3efc1e027b31d1d143ba2bf5c0c50e2b98e2ab9e8a8505c9fb91eab0071",
+    "deployments/a3sys_c_hil.yaml": "dca9b42c7fb35f62e8ec6d13e2b7914383bb0d00bcb93b2a335138a2c2284864",
+    "deployments/a3sys_m.yaml": "d1bfd44b95ac086a1ccce37325f6278eac5f4f04251aed7c1797440727bebe29",
+    "deployments/a3sys_s.yaml": "d665db34002e9a05eced58bfea95433f92b578f8f233b30f7ef9b7b08385ee33",
+    "models/a1_application_model.yaml": "9ae97af8883333c2a7c8dd5f857d833686fe98ce171135fc493211ba72f05310",
+    "models/a1_catalogue.yaml": "2b4a0f95485ad25f472e1d7b4f27bcd07cbebfaed569da2f6cf497b73674d4ba"
+  },
+  "release": "3.0.0"
+}

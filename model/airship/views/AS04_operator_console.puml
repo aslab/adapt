@@ -1,0 +1,36 @@
+@startuml AS04_operator_console
+!include _style.iuml
+title AS04 A3Sys-M Operator Console  (A3SysAirShipSystem::Structure::A3SysMOperatorContext, one process, no ROS)
+left to right direction
+
+actor "operator" as op
+
+rectangle "console : AirShipOperatorConsole  (Textual, tick 0.1 s)" as con {
+  rectangle "banner\nlevel, ceiling, mode,\nscenario, t, speed" as ban
+  rectangle "craftPanel\nphase, objective, FCS,\nbattery, link, sea, threats" as craft
+  rectangle "componentsTable\nmockup truth | A3Sys view\nAiG node | host" as comp
+  rectangle "selfModelPanel\nfunctions + designs,\nrequirements, objectives, values" as sm
+  rectangle "faultList\n17 mockup + 2 A3Sys faults" as fl
+  rectangle "decisionLog\ndecisions + world effects" as log
+  portin "keysIn" as keys
+  port "link : ~ConsoleLinkPort" as clink
+  portout "faultOut : FaultInjectionPort" as fout
+}
+
+rectangle "runtime : AirShipRuntime  (dt 0.2 s simulated)" as rt #EEF4FB {
+  rectangle "core : A3SysCore\napplication : A1Application" as core #FBF3E8 {
+    port "consoleLink" as corelink
+  }
+  rectangle "world : AirShipWorld  (:> MockupSuite)\ncraft kinematic and energy model, sensors, AiG,\nFCS with failsafes, active and shadow stacks,\nGCS link, environment, two companion computers" as world {
+    portin "faultIn" as fin
+  }
+  rectangle "scenario (optional)\nS1-S18: world, mode,\npre-approvals, timed events" as sc
+}
+
+op --> keys : keys: plus, minus, 0 level; m mode;\na pre-approve; y x confirm;\nenter inject; space pause;\nf speed; q quit
+clink -- corelink : level and mode requests, confirmations,\npre-approvals / situation, decisions
+fout --> fin : fault id (ground truth logged)
+world --> core : diagnostics, FCS telemetry, power,\nhosts, environment, mission, craft state
+core --> world : reconfigure, migrate, switch_load,\ncommand_path (level-stamped)
+sc ..> world : events at their times
+@enduml

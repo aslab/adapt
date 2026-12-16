@@ -1,0 +1,26 @@
+# ===========================================================================================
+# AIRSHIP simulator - environment for ArduPilot SITL + Gazebo Harmonic + JSBSim.
+# Source it: `source simulator/setup.bash` (the airship-sim image does it in ~/.bashrc).
+# Override any of these variables before sourcing to use other locations.
+# ===========================================================================================
+export AIRSHIP_SIM_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export ARDUPILOT_DIR="${ARDUPILOT_DIR:-$HOME/fms/src/ardupilot}"
+export ARDUPILOT_GAZEBO_DIR="${ARDUPILOT_GAZEBO_DIR:-$HOME/sim/ardupilot_gazebo}"
+export AIRSHIP_SIM_BUILD="${AIRSHIP_SIM_BUILD:-$HOME/sim/build}"
+export AIRSHIP_SIM_RUN="${AIRSHIP_SIM_RUN:-$HOME/sim/run}"
+export GZ_VERSION="${GZ_VERSION:-harmonic}"
+
+# Home of the craft = origin of the Gazebo world: lat,lon,alt(m),heading(deg).
+# Keep it equal to <spherical_coordinates> in gazebo/worlds/wig_land_water_air.sdf.
+export WIG_HOME="${WIG_HOME:-43.5,-3.8,0,90}"
+
+_airship_prepend() {  # _airship_prepend VAR DIR
+  local var="$1" dir="$2"
+  case ":${!var:-}:" in *":$dir:"*) ;; *) export "$var"="$dir${!var:+:${!var}}" ;; esac
+}
+_airship_prepend GZ_SIM_SYSTEM_PLUGIN_PATH "$ARDUPILOT_GAZEBO_DIR/build"
+_airship_prepend GZ_SIM_SYSTEM_PLUGIN_PATH "$AIRSHIP_SIM_BUILD/plugins"
+_airship_prepend GZ_SIM_RESOURCE_PATH "$ARDUPILOT_GAZEBO_DIR/models:$ARDUPILOT_GAZEBO_DIR/worlds"
+_airship_prepend GZ_SIM_RESOURCE_PATH "$AIRSHIP_SIM_DIR/gazebo/models:$AIRSHIP_SIM_DIR/gazebo/worlds"
+_airship_prepend PATH "$ARDUPILOT_DIR/Tools/autotest"
+unset -f _airship_prepend

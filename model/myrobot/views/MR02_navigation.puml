@@ -1,0 +1,37 @@
+@startuml MR02_navigation
+!include _style.iuml
+left to right direction
+title MR02 Robot Navigation Pipelines  (A3SysMyRobotSystem::Structure::MyRobot)
+
+rectangle "battery : Battery" as bat
+rectangle "pdu : PowerDistributionUnit\nloadSwitch, port3, basePower" as pdu
+package "nav_lidar  (quality 0.9, default)" as pl {
+  rectangle "lidar : Lidar\nscanOut" as lidar
+}
+package "nav_camera  (quality 0.5)" as pc {
+  rectangle "camera : RgbdCamera\ncloudOut" as camera
+  rectangle "adaptor : PointcloudToLaserscan\ncloudIn, scanOut" as adaptor
+}
+rectangle "amcl : Amcl\nscanIn, poseOut" as amcl
+rectangle "nav2 : Nav2\nplanner, controller\nposeIn, cmdVelOut" as nav2
+rectangle "nav2Shadow : Nav2 [0..1]\nsame stack, no control authority" as shadow
+rectangle "base : Base\ncmdVelIn, powerIn" as base
+rectangle "missionManager : MissionManager\nwaypoints_goal, safe_waypoint" as mm
+rectangle "operatorLink : OperatorLink\noperator_radio (quality 1.0)" as olink
+
+bat --> pdu : power
+pdu --> lidar : port3
+pdu --> base : basePower
+lidar --> amcl : LaserScan
+camera --> adaptor : PointCloud
+adaptor --> amcl : LaserScan
+amcl --> nav2 : PoseEstimate
+nav2 --> base : VelocityCommand
+mm --> nav2 : goal
+amcl ..> shadow : PoseEstimate
+note bottom of adaptor
+  The adaptor makes the camera pipeline equivalent to
+  the LiDAR for AMCL: both deliver a LaserScan
+  (Yoneda equivalence, SysSelf Sc1).
+end note
+@enduml

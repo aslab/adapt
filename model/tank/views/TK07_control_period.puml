@@ -1,0 +1,24 @@
+@startuml TK07_control_period
+!include _style.iuml
+title TK07 Control Period  (A3SysTankSystem::Behavior::ControlPeriod, every 1 s)
+start
+:sample : SampleTemperature;
+note right: measurement (2 s lag, noise)
+fork
+  :runMpc : ControllerComputation;
+fork again
+  :runLqr : ControllerComputation;
+fork again
+  :runPid : ControllerComputation;
+end fork
+note right: hot standby: all three compute,\neach keeps its own state
+:switchOutput : ApplyActiveOutput;
+note right: active output if fresh (2 periods), error-free,\nfinite and within 0-3 kW; otherwise 0 W
+:heat : UpdateHeater;
+note right: cutout trips at 95 C and latches
+:integrate : IntegratePlant;
+note right: C dT/dt = P - UA (T - Ta) - Pd  (steps of 0.1 s)
+:phase : UpdatePhase;
+note right: SETTLING -> REGULATING after 15 s within 1 K
+stop
+@enduml

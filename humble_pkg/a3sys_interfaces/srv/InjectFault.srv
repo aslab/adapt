@@ -1,0 +1,5 @@
+# A3Sys-M only: inject a fault into a mockup or into A3Sys.
+string fault_id
+---
+bool success
+string message

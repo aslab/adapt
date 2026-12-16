@@ -1,0 +1,117 @@
+@startuml TK05_selfmodel
+!include _style.iuml
+title TK05 Self-Model  (A3SysTank::TankApplicationModel)
+top to bottom direction
+
+package "values" {
+  class "safety" as safety <<Value>> {
+    weight = 1.0
+  }
+  class "product_quality" as pq <<Value>> {
+    weight = 0.5
+  }
+}
+package "objectives" {
+  class "maintain_temperature" as om <<Objective>> {
+    fallbacks = safe_hold
+  }
+  class "safe_hold" as os <<Objective>> {
+    isFallback = true
+  }
+}
+package "functions" {
+  class "temperature_sensing" as fs <<Function>>
+  class "heating" as fh <<Function>>
+  class "temperature_control" as fc <<Function>> {
+    defaultDesign = control_mpc
+  }
+}
+package "designs" {
+  class "probe" as dprobe <<FunctionDesign>> {
+    1.0
+  }
+  class "electric_heater" as dheat <<FunctionDesign>> {
+    1.0
+  }
+  class "control_mpc" as dm <<FunctionDesign>> {
+    expectedPerformance = 1.0
+  }
+  class "control_lqr" as dl <<FunctionDesign>> {
+    expectedPerformance = 0.8
+  }
+  class "control_pid" as dp <<FunctionDesign>> {
+    expectedPerformance = 0.6
+  }
+}
+package "components" {
+  class "temperature_sensor" as cse <<Component>>
+  class "heater" as che <<Component>>
+  class "mpc_controller" as cm <<Component>>
+  class "lqr_controller" as cl <<Component>>
+  class "pid_controller" as cp <<Component>>
+  class "controller_switch" as csw <<Component>>
+}
+package "requirements" #FDECEA {
+  class "temperature_tracking" as rt <<FunctionRequirement>> {
+    tracking_error_c <= 3.0
+    phases = REGULATING
+  }
+  class "preferred_controller" as rp <<FunctionRequirement>> {
+    controller_quality_gap <= 0.0
+  }
+  class "temperature_limit" as rl <<FunctionRequirement>> {
+    tank_temperature_c <= 90.0
+  }
+}
+
+om --> safety : isAlignedWith
+om --> pq : isAlignedWith
+os --> safety : isAlignedWith
+om ..> os : fallback
+fs --> om : isEnabledBy
+fh --> om
+fc --> om
+fs --> os
+dprobe --> fs : solves
+dheat --> fh : solves
+dm --> fc : solves
+dl --> fc
+dp --> fc
+cse --> dprobe : requiresComponents
+che --> dheat
+cm --> dm
+cl --> dl
+cp --> dp
+csw --> dm
+csw --> dl
+csw --> dp
+rt ..> fc : constrains
+rp ..> fc : constrains
+rl ..> om : requirements
+package "tank_catalogue" #FBF3E8 {
+  class "switch_controller" as a1 <<Adaptation>> {
+    SUBSTITUTE_FUNCTION_DESIGN, STACK, L3
+    priority 10, settle 15 s
+  }
+  class "restore_preferred_controller" as a2 <<Adaptation>> {
+    SUBSTITUTE_FUNCTION_DESIGN, STACK, L3
+    priority 8
+  }
+  class "enter_safe_hold" as a3 <<Adaptation>> {
+    CHANGE_OBJECTIVE, MISSION, L5
+    priority 5
+  }
+  class "recommend_controller_repair" as a4 <<Adaptation>> {
+    RECOMMEND, PEOPLE, L2
+    priority 1
+  }
+}
+a1 ..> fc : onFunctionStatus /\nadaptsFunction
+a1 ..> rt : onRequirementViolated
+a2 ..> rp : onRequirementViolated
+a3 ..> rl : onRequirementViolated
+a3 ..> os : setsObjective
+a4 ..> cm : onComponentUnavailable
+a4 ..> cl
+a4 ..> cp
+@enduml

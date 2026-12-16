@@ -1,0 +1,53 @@
+@startuml D22_modes_labels
+!include _style.iuml
+hide empty members
+title D22 Adaptation Modes and Configuration Labels, OpsCon Table 10  (A3SysMetamodel, ModeMachine)
+
+class "ConfigurationLabelKind" as lab <<enum>> {
+  VERIFIED: in the configuration-controlled catalogue
+  NOT_VERIFIED: dynamic assembly built at run time
+}
+class "AdaptationModeKind" as mode <<enum>> {
+  STATIC: only VERIFIED configurations
+  DYNAMIC: also NOT-VERIFIED, within the hard
+  constraints of P-3 and Table 10
+}
+class "LabelAdmissible\nlabel, mode, level, deployment" as la {
+  VERIFIED: always, within the level
+  NOT_VERIFIED: only in DYNAMIC mode, and
+  at L5 only on DEPLOY_M and DEPLOY_SIL
+}
+class "PreApprovalAllowed" as pa {
+  VERIFIED only; NOT-VERIFIED needs
+  case-by-case confirmation at L4
+}
+class "HardConstraintsSatisfied\nfor a DynamicAssembly" as hc {
+  1 withinLevelAndCeiling: P-1, P-8
+  2 noFcsChange: CO-01, CO-03
+  3 fcsOperable: AD-09
+  4 humanAuthorityKept: P-2
+  5 colregAndAwarenessKept: CO-06
+  6 dependenciesComplete
+}
+class "DynamicAssembly\nlabel NOT_VERIFIED, preApprovable false" as da
+class "RuntimeOntology\nassemblies of a run" as ro
+ro *-- da
+hc ..> da : checks
+la ..> lab
+la ..> mode
+pa ..> lab
+
+package "AdaptationModeMachine, of the authority manager" as amm {
+  class "static\nSTATIC; initial, and after any fault" as st <<state>>
+  class "dynamic\nDYNAMIC" as dy <<state>>
+}
+st --> dy : DynamicModeRequest\nCONSOLE, confirmed,\nmaxMode DYNAMIC
+dy --> st : StaticModeRequest from anyone;\nInternalFault
+mode -[hidden]right- st
+note bottom of la
+  OpsCon Table 10, NOT-VERIFIED in DYNAMIC mode:
+  L1 would-have; L2 advised; L3 shadow stack;
+  L4 confirmed case by case, never pre-approved;
+  L5 only on mock and SIL deployments.
+end note
+@enduml

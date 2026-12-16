@@ -1,0 +1,17 @@
+@startuml MR08_navigation_design
+!include _style.iuml
+title MR08 Navigation Design, R2 and R2t  (A3SysMyRobotSystem::Behavior::NavigationDesignMachine)
+[*] --> navLidar
+state "navLidar\nnav_lidar: lidar, amcl, nav2, base\nquality 0.9" as navLidar
+state "powerCycling\npdu_port_3 power-cycled,\nwaiting 4 s settle time" as powerCycling
+state "navCamera\nnav_camera: camera, pointcloud_to_laserscan,\namcl, nav2, base; quality 0.5" as navCamera
+navLidar --> powerCycling : ScanInvalid\npower_cycle_lidar (L4)
+powerCycling --> navLidar : ScanValid\nR2t, transient
+powerCycling --> navCamera : DesignSelected [nav_camera]\nuse_camera_scan (L4; L3 shadow only)
+navCamera --> navLidar : DesignSelected [nav_lidar]
+note right of navLidar
+  The LiDAR driver stays alive while it publishes
+  zeros: only the scan observer sees the fault
+  (scan_valid_fraction = 0).
+end note
+@enduml

@@ -1,0 +1,81 @@
+<mxfile host="puml2drawio" type="device">
+  <diagram name="MR08_navigation_design" id="MR08_navigation_design">
+    <mxGraphModel dx="0" dy="0" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="754" pageHeight="576" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="&lt;div style=&quot;text-align:left&quot;&gt;navLidar&lt;br&gt;nav_lidar: lidar, amcl, nav2, base&lt;br&gt;quality 0.9&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#EEF4FB;strokeColor=#357;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="157.45" y="127.07" width="201.98" height="69.03" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="&lt;div style=&quot;text-align:left&quot;&gt;powerCycling&lt;br&gt;pdu_port_3 power-cycled,&lt;br&gt;waiting 4 s settle time&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#EEF4FB;strokeColor=#357;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="36.19" y="290.11" width="164.50" height="69.03" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="&lt;div style=&quot;text-align:left&quot;&gt;navCamera&lt;br&gt;nav_camera: camera, pointcloud_to_laserscan,&lt;br&gt;amcl, nav2, base; quality 0.5&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#EEF4FB;strokeColor=#357;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="97.74" y="453.14" width="281.40" height="69.03" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="" style="ellipse;html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#222;strokeColor=#222;strokeWidth=1;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="248.44" y="46.07" width="20.00" height="20.00" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="&lt;div style=&quot;text-align:left&quot;&gt;The LiDAR driver stays alive while it publishes&lt;br&gt;zeros: only the scan observer sees the fault&lt;br&gt;(scan_valid_fraction = 0).&lt;/div&gt;" style="shape=note;size=10;html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FEFFDD;strokeColor=#181818;strokeWidth=0.5;rounded=0;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="388.45" y="132.07" width="281.98" height="59.03" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#333333;strokeWidth=0.5;exitX=0.0000;exitY=0.5001;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="c6">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="388.45" y="161.59" as="sourcePoint" />
+            <mxPoint x="359.85" y="161.59" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c8" value="" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c5" target="c2">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="258.44" y="66.26" as="sourcePoint" />
+            <mxPoint x="258.44" y="121.71" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c9" value="ScanInvalid&lt;br&gt;power_cycle_lidar (L4)" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.0000;exitY=0.7627;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.3487;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c2" target="c3">
+          <mxGeometry relative="1" as="geometry" x="-0.4273">
+            <mxPoint x="29.32" y="41.49" as="offset" />
+            <mxPoint x="157.10" y="179.72" as="sourcePoint" />
+            <mxPoint x="93.56" y="285.22" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="91.44" y="226.11" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c10" value="ScanValid&lt;br&gt;R2t, transient" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.9088;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.4540;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c3" target="c2">
+          <mxGeometry relative="1" as="geometry" x="0.5397">
+            <mxPoint x="40.00" y="20.21" as="offset" />
+            <mxPoint x="185.69" y="289.75" as="sourcePoint" />
+            <mxPoint x="249.15" y="201.30" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="219.44" y="260.11" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c11" value="DesignSelected [nav_camera]&lt;br&gt;use_camera_scan (L4; L3 shadow only)" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.4405;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.1517;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c3" target="c4">
+          <mxGeometry relative="1" as="geometry" x="1.0000">
+            <mxPoint x="83.75" y="-42.67" as="offset" />
+            <mxPoint x="108.65" y="359.57" as="sourcePoint" />
+            <mxPoint x="140.43" y="449.96" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="115.44" y="423.14" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c12" value="DesignSelected [nav_lidar]" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.7550;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.7334;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c4" target="c2">
+          <mxGeometry relative="1" as="geometry" x="-0.0295">
+            <mxPoint x="105.47" y="-6.96" as="offset" />
+            <mxPoint x="310.19" y="452.68" as="sourcePoint" />
+            <mxPoint x="305.59" y="200.12" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="336.44" y="423.14" />
+              <mxPoint x="323.44" y="226.11" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c13" value="&lt;font style=&quot;font-size:14px&quot;&gt;MR08 Navigation Design, R2 and R2t&amp;nbsp; (A3SysMyRobotSystem::Behavior::NavigationDesignMachine)&lt;/font&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;" vertex="1" parent="1">
+          <mxGeometry x="8.00" y="12.49" width="693.62" height="17.00" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

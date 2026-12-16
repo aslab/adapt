@@ -1,0 +1,28 @@
+@startuml AS15_console_loop
+!include _style.iuml
+title AS15 Operator Console Loop  (ConsoleTick every 0.1 s; StepRuntime per 0.2 s simulated)
+start
+if (paused?) then (no)
+  :advance;
+  note right: owed time += 0.1 s x speed (x1 .. x20);\none StepRuntime per whole 0.2 s
+  repeat
+    :stepWorld;
+    note right: MockupWorld.step(): kinematics, energy,\nlink timers, FCS failsafes
+    :scenarioEvents;
+    note right: due events of the loaded scenario
+    :feed : ObserveA1;
+    :heartbeats;
+    note right: console and authority bus
+    if (reasoning period elapsed?) then (yes)
+      :cycle : A1AdaptationCycle;
+    endif
+    :sample;
+    note right: once a second: SoC, speed, RSSI, detection range
+  repeat while (more whole steps owed?) is (yes)
+  :world effects -> log lines;
+else (yes)
+endif
+:redraw;
+note right: banner, craft, components, self-model,\ndecisions and events
+stop
+@enduml

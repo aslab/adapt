@@ -1,0 +1,27 @@
+# ===========================================================================================
+# ASLab-UPM - A3Sys v3 - Tank example - deployment configuration on a tank in operation
+# Most restrictive: observe and advise only (ceiling L2); fault injection never available.
+# ===========================================================================================
+deployment: DEPLOY_SOI
+ceiling: L2
+console_loss_level: L1
+initial_level: L1
+raise_only_when_at_rest: true        # raises only in SAFE_HOLD (role COMPLETED)
+max_mode: STATIC
+allow_fault_injection: false
+fms_command_path_connected: false
+shadow_stack_available: false
+switchable_nodes: []
+console_timeout_s: 5.0
+reasoning_period_s: 1.0
+heartbeat_period_s: 0.2
+stale_after_s: 1.0
+confirmation_timeout_s: 60.0
+reasoner: python                     # no OWL check by default: no Java needed; pellet or hermit to add it
+application: a3sys_tank.application:TankApplication
+effectors:                           # served in-process by the tank system (harness.py)
+  reconfigure_active: /tank/select_controller
+  command_path: /tank/command
+application_model: models/tank_application_model.yaml
+catalogue: models/tank_catalogue.yaml
+log_dir: ~/.ros/a3sys

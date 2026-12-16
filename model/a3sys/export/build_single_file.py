@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+# ===========================================================================================
+# ASLab - Autonomous Systems Laboratory
+# Universidad Politecnica de Madrid (UPM)
+# -------------------------------------------------------------------------------------------
+# Project : AIRSHIP - Autonomous Flying Ships for Inter-Island and Inland Waters Transport
+#           Horizon Europe GA 101096487, tasks T7.2 and T7.3
+# System  : A3Sys - AIRSHIP Awareness, Anticipation and Adaptation System
+# File    : export/build_single_file.py - single-file exports of the SysML v2 models
+# Repo    : https://github.com/aslab/airship_a3sys
+# Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
+# ===========================================================================================
+"""Merge SysML v2 models into single files for tools that import one file (e.g. CATIA Magic).
+
+Targets:
+
+  a3sys    model/a3sys/export/AirShip_A3Sys_v3.sysml: the generic A3Sys model (model/a3sys/: the
+           packages imported by A3Sys.sysml) and the A-1 self-model and application interface
+           (A3SysAirShip, A3SysAirShipApplication).
+  airship  model/airship/export/A3SysAirShip_v3.sysml: the generic A3Sys model and the complete
+           A-1 application (A3SysAirShip, A3SysAirShipApplication, A3SysAirShipSystem,
+           A3SysAirShipViews).
+  myrobot  model/myrobot/export/A3SysMyRobot_v3.sysml: the generic A3Sys model and the complete
+           MyRobot example (A3SysMyRobot, ...Application, ...System, ...Views).
+  tank     model/tank/export/A3SysTank_v3.sysml: the generic A3Sys model and the complete tank
+           example (A3SysTank, ...Application, ...System, ...Views).
+
+Each export is self-contained: the packages of the per-file model become members of one root
+package, so the import creates one model tree. The `public import A3Sys;` of an application
+package is dropped, because the A3Sys packages are already members of the export root.
+Qualified references such as A3SysBehavior::AutonomicCycle still resolve, because
+A3SysBehavior is found in the enclosing namespace. The ASLab header of each file is dropped; the
+root header is kept. `expose A3Sys::**` becomes `expose <root>::**`.
+
+Usage: python3 model/a3sys/export/build_single_file.py [all|a3sys|airship|myrobot|tank ...]
+       (default: all)
+"""
+import re
+import sys
+from pathlib import Path
+
+EXPORT = Path(__file__).resolve().parent
+A3SYS = EXPORT.parent            # the generic A3Sys model (model/a3sys/)
+MODEL = A3SYS.parent             # model/
+
+# The imports of A3Sys.sysml, in order.
+A3SYS_PACKAGES = [
+    "A3SysConcerns", "A3SysRequirements", "A3SysMetamodel", "A3SysArchitecture",
+    "A3SysBehavior", "A3SysScenarios", "A3SysVerification", "A3SysTraceability", "A3SysViews",
+]
+
+
+def app_packages(prefix: str) -> list[str]:
+    return [prefix, f"{prefix}Application", f"{prefix}System", f"{prefix}Views"]
+
+
+# target: (root package, output file, application folder, application packages, description)
+TARGETS = {
+    "a3sys": ("AirShip_A3Sys_v3", EXPORT, "airship",
+              ["A3SysAirShip", "A3SysAirShipApplication"], None),
+    "airship": ("A3SysAirShip_v3", MODEL / "airship" / "export", "airship",
+                app_packages("A3SysAirShip"),
+                "A3Sys applied to AIRSHIP A-1, a wing-in-ground-effect craft (ekranoplan)"),
+    "myrobot": ("A3SysMyRobot_v3", MODEL / "myrobot" / "export", "myrobot",
+                app_packages("A3SysMyRobot"),
+                "A3Sys applied to the MyRobot example (A3Sys 09)"),
+    "tank": ("A3SysTank_v3", MODEL / "tank" / "export", "tank",
+             app_packages("A3SysTank"),
+             "A3Sys applied to the tank example (temperature control with MPC, LQR and PID)"),
+}
+
+
+def strip_header(text: str) -> str:
+    """Remove a leading /* ... */ header comment."""
+    text = text.lstrip()
+    if text.startswith("/*"):
+        text = text[text.index("*/") + 2:]
+    return text.strip()
+
+
+def root_head(root_name: str, description: str | None, packages: list[str]) -> str:
+    """The header and opening of the export root, from A3Sys.sysml."""
+    root = (A3SYS / "A3Sys.sysml").read_text()
+    if description is None:
+        # Keep the root header and doc; drop the package imports, the packages are now nested.
+        head = root[: root.index("    public import")].rstrip() + "\n"
+        head = head.replace("package A3Sys {", f"package {root_name} {{", 1)
+    else:
+        # Keep the root header; write a doc of its own.
+        head = root[: root.index("package A3Sys {")]
+        listed = ", ".join(packages)
+        head += (f"package {root_name} {{\n"
+                 f"    doc\n"
+                 f"    /*\n"
+                 f"     * Single-file export: {description}.\n"
+                 f"     * Holds the generic A3Sys model (the packages of A3Sys.sysml) and the\n"
+                 f"     * application packages {listed}.\n"
+                 f"     * Generated by model/a3sys/export/build_single_file.py; do not edit.\n"
+                 f"     */\n")
+    script = "export/build_single_file.py" if description is None else "model/a3sys/export/build_single_file.py"
+    return re.sub(r"\* File    : .*",
+                  f"* File    : export/{root_name}.sysml - single-file export (generated by {script})",
+                  head, count=1)
+
+
+def build(target: str) -> None:
+    root_name, out_dir, app_dir, application, description = TARGETS[target]
+    parts = [root_head(root_name, description, application)]
+    for name in A3SYS_PACKAGES + application:
+        src = (MODEL / app_dir if name in application else A3SYS) / f"{name}.sysml"
+        text = strip_header(src.read_text())
+        assert re.match(rf"package {name}\s*\{{", text), f"{name}.sysml must start with 'package {name} {{'"
+        text = text.replace("expose A3Sys::**;", f"expose {root_name}::**;")
+        text = re.sub(r"\n    public import A3Sys;\n", "\n", text)   # A3Sys is the export root itself
+        indented = "\n".join(("    " + line) if line.strip() else "" for line in text.splitlines())
+        parts.append(f"\n    /* ===== {name} (from {name}.sysml) ===== */\n{indented}\n")
+    parts.append("}\n")
+
+    out_dir.mkdir(exist_ok=True)
+    out = out_dir / f"{root_name}.sysml"
+    out.write_text("".join(parts))
+    print(f"written {out.relative_to(MODEL.parent)} ({out.read_text().count(chr(10))} lines)")
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:] or ["all"]
+    targets = list(TARGETS) if "all" in args else args
+    unknown = [t for t in targets if t not in TARGETS]
+    if unknown:
+        sys.exit(f"unknown target(s): {', '.join(unknown)}; choose from all, {', '.join(TARGETS)}")
+    for t in targets:
+        build(t)

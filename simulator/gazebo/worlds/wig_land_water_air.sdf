@@ -1,0 +1,285 @@
+<?xml version="1.0" ?>
+<!--
+===========================================================================================
+ASLab - Autonomous Systems Laboratory, Universidad Politecnica de Madrid (UPM)
+Project : AIRSHIP (Horizon Europe GA 101096487)
+File    : simulator/gazebo/worlds/wig_land_water_air.sdf - land, water and air for a WIG craft
+Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
+===========================================================================================
+Layout (ENU: x east, y north, z up; the water surface is z = 0):
+
+  y >= 160 m       LAND: plateau 1 m above the water, with a hangar and a windsock
+  120 to 160 m     BEACH / SLIPWAY: ramp from -1 m to +1 m (x from -300 to 300 m);
+                   PIER at x = 60 m, y from 70 to 130 m, deck 0.8 m above the water
+  y = 0            WIG start at (0, 0), heading east, on the route of
+                   missions/ige_circuit.waypoints (x from -1200 to 1700 m, y from -600 to 0)
+  (600, -300)      ISLET with a lighthouse, inside the circuit
+  buoys            at the turns of the circuit
+
+Media:
+  - Water (z < 0): density 1025 kg/m3. Buoyancy and hydrodynamics of the craft are in its
+    WigDynamics system, so no Buoyancy system is loaded here. The sea is calm (no
+    waves); the seabed is 6 m deep.
+  - Air (z > 0): density 1.225 kg/m3 for the aerodynamic systems of the craft.
+  - Land: static solids. The craft can taxi up the slipway onto land on its hull.
+
+The home location of ArduPilot SITL (scripts/run_gazebo.sh) is the world origin.
+-->
+<sdf version="1.9">
+  <world name="wig_land_water_air">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+
+
+    <gravity>0 0 -9.80665</gravity>
+    <magnetic_field>6e-06 2.3e-05 -4.2e-05</magnetic_field>
+    <atmosphere type="adiabatic"/>
+
+    <scene>
+      <ambient>0.6 0.6 0.6 1</ambient>
+      <background>0.62 0.78 0.95 1</background>
+      <grid>false</grid>
+      <sky></sky>
+    </scene>
+
+    <!-- Placeholder location at sea (Cantabrian Sea, off Santander); keep it equal to
+         WIG_HOME in scripts/common.sh -->
+    <spherical_coordinates>
+      <surface_model>EARTH_WGS84</surface_model>
+      <world_frame_orientation>ENU</world_frame_orientation>
+      <latitude_deg>43.5</latitude_deg>
+      <longitude_deg>-3.8</longitude_deg>
+      <elevation>0</elevation>
+      <heading_deg>0</heading_deg>
+    </spherical_coordinates>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 100 0 0 0</pose>
+      <diffuse>0.9 0.9 0.85 1</diffuse>
+      <specular>0.3 0.3 0.3 1</specular>
+      <direction>-0.4 0.3 -0.85</direction>
+    </light>
+
+    <!-- ============================================================ WATER -->
+    <model name="sea_surface">
+      <static>true</static>
+      <link name="link">
+        <visual name="water">
+          <geometry><plane><normal>0 0 1</normal><size>6000 6000</size></plane></geometry>
+          <material>
+            <ambient>0.02 0.18 0.32 0.85</ambient>
+            <diffuse>0.04 0.28 0.45 0.85</diffuse>
+            <specular>0.6 0.6 0.6 1</specular>
+          </material>
+          <transparency>0.25</transparency>
+          <cast_shadows>false</cast_shadows>
+        </visual>
+      </link>
+    </model>
+
+    <model name="seabed">
+      <static>true</static>
+      <pose>0 0 -6 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>6000 6000</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>6000 6000</size></plane></geometry>
+          <material><ambient>0.55 0.5 0.35 1</ambient><diffuse>0.6 0.55 0.4 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ============================================================= LAND -->
+    <!-- Slipway / beach: 40 m ramp from 1 m below to 1 m above the water -->
+    <model name="slipway">
+      <static>true</static>
+      <pose>0 140 -0.5 0.05 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>600 40.1 1</size></box></geometry>
+          <surface><friction><ode><mu>0.3</mu><mu2>0.3</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>600 40.1 1</size></box></geometry>
+          <material><ambient>0.76 0.7 0.5 1</ambient><diffuse>0.85 0.78 0.55 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Plateau: from y = 160 m northwards, 1 m above the water -->
+    <model name="land">
+      <static>true</static>
+      <pose>0 410 -3.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>600 500 9</size></box></geometry>
+          <surface><friction><ode><mu>0.8</mu><mu2>0.8</mu2></ode></friction></surface>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>600 500 9</size></box></geometry>
+          <material><ambient>0.25 0.45 0.18 1</ambient><diffuse>0.3 0.55 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="hangar">
+      <static>true</static>
+      <pose>0 200 3.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>16 12 5</size></box></geometry>
+        </collision>
+        <visual name="walls">
+          <geometry><box><size>16 12 5</size></box></geometry>
+          <material><ambient>0.55 0.58 0.62 1</ambient><diffuse>0.6 0.63 0.68 1</diffuse></material>
+        </visual>
+        <visual name="door">
+          <pose>0 -6.01 -0.5 0 0 0</pose>
+          <geometry><box><size>10 0.05 4</size></box></geometry>
+          <material><ambient>0.2 0.22 0.25 1</ambient><diffuse>0.25 0.27 0.3 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="windsock">
+      <static>true</static>
+      <pose>20 170 1 0 0 0</pose>
+      <link name="link">
+        <visual name="mast">
+          <pose>0 0 3 0 0 0</pose>
+          <geometry><cylinder><radius>0.05</radius><length>6</length></cylinder></geometry>
+          <material><ambient>0.7 0.7 0.7 1</ambient><diffuse>0.8 0.8 0.8 1</diffuse></material>
+        </visual>
+        <visual name="sock">
+          <pose>0.8 0 5.8 0 1.5708 0</pose>
+          <geometry><cylinder><radius>0.25</radius><length>1.6</length></cylinder></geometry>
+          <material><ambient>0.9 0.35 0.05 1</ambient><diffuse>1 0.4 0.05 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Pier: a low obstacle at the height of IGE flight (deck 0.8 m above the water) -->
+    <model name="pier">
+      <static>true</static>
+      <pose>60 100 0 0 0 0</pose>
+      <link name="link">
+        <collision name="deck">
+          <pose>0 0 0.8 0 0 0</pose>
+          <geometry><box><size>4 60 0.3</size></box></geometry>
+        </collision>
+        <visual name="deck">
+          <pose>0 0 0.8 0 0 0</pose>
+          <geometry><box><size>4 60 0.3</size></box></geometry>
+          <material><ambient>0.4 0.28 0.15 1</ambient><diffuse>0.5 0.35 0.2 1</diffuse></material>
+        </visual>
+        <visual name="pile_1">
+          <pose>0 -28 -2.5 0 0 0</pose>
+          <geometry><cylinder><radius>0.2</radius><length>7</length></cylinder></geometry>
+          <material><ambient>0.3 0.22 0.12 1</ambient><diffuse>0.35 0.25 0.15 1</diffuse></material>
+        </visual>
+        <visual name="pile_2">
+          <pose>0 -14 -2.5 0 0 0</pose>
+          <geometry><cylinder><radius>0.2</radius><length>7</length></cylinder></geometry>
+          <material><ambient>0.3 0.22 0.12 1</ambient><diffuse>0.35 0.25 0.15 1</diffuse></material>
+        </visual>
+        <visual name="pile_3">
+          <pose>0 0 -2.5 0 0 0</pose>
+          <geometry><cylinder><radius>0.2</radius><length>7</length></cylinder></geometry>
+          <material><ambient>0.3 0.22 0.12 1</ambient><diffuse>0.35 0.25 0.15 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ============================================== AIR: obstacles above water -->
+    <model name="islet">
+      <static>true</static>
+      <pose>600 -300 -2 0 0 0</pose>
+      <link name="link">
+        <collision name="rock">
+          <geometry><cylinder><radius>30</radius><length>7</length></cylinder></geometry>
+        </collision>
+        <visual name="rock">
+          <geometry><cylinder><radius>30</radius><length>7</length></cylinder></geometry>
+          <material><ambient>0.35 0.33 0.3 1</ambient><diffuse>0.42 0.4 0.36 1</diffuse></material>
+        </visual>
+        <collision name="lighthouse">
+          <pose>0 0 11 0 0 0</pose>
+          <geometry><cylinder><radius>2</radius><length>15</length></cylinder></geometry>
+        </collision>
+        <visual name="lighthouse">
+          <pose>0 0 11 0 0 0</pose>
+          <geometry><cylinder><radius>2</radius><length>15</length></cylinder></geometry>
+          <material><ambient>0.9 0.9 0.9 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material>
+        </visual>
+        <visual name="lantern">
+          <pose>0 0 19.5 0 0 0</pose>
+          <geometry><cylinder><radius>1.6</radius><length>2</length></cylinder></geometry>
+          <material><ambient>0.8 0.1 0.1 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Channel buoys marking the turns of missions/ige_circuit.waypoints -->
+    <model name="buoy_red_1">
+      <static>true</static>
+      <pose>1400 30 0.5 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.5</radius><length>2</length></cylinder></geometry>
+          <material><ambient>0.8 0.05 0.05 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="buoy_green_1">
+      <static>true</static>
+      <pose>1400 -630 0.5 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.5</radius><length>2</length></cylinder></geometry>
+          <material><ambient>0.05 0.6 0.1 1</ambient><diffuse>0.1 0.7 0.15 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="buoy_red_2">
+      <static>true</static>
+      <pose>-800 -630 0.5 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.5</radius><length>2</length></cylinder></geometry>
+          <material><ambient>0.8 0.05 0.05 1</ambient><diffuse>0.9 0.1 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+    <model name="buoy_green_2">
+      <static>true</static>
+      <pose>-1000 30 0.5 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><cylinder><radius>0.5</radius><length>2</length></cylinder></geometry>
+          <material><ambient>0.05 0.6 0.1 1</ambient><diffuse>0.1 0.7 0.15 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- =========================================================== THE CRAFT -->
+    <!-- Floating at rest: keel about 4 cm under the water -->
+    <include>
+      <uri>model://wig_ship</uri>
+      <name>wig_ship</name>
+      <pose>0 0 0.26 0 0 0</pose>
+    </include>
+  </world>
+</sdf>

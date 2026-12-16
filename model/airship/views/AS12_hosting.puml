@@ -1,0 +1,13 @@
+@startuml AS12_hosting
+!include _style.iuml
+title AS12 FMS Hosting and Failover, S18  (A3SysAirShipSystem::Behavior::FmsHostingMachine)
+left to right direction
+[*] --> primary
+state "onPrimary\nekf_localisation_node, local_planner_node,\nfusion_tracker_node on primary_computer" as primary
+state "primaryLost\nthe nodes stop publishing:\ncomponents UNAVAILABLE" as lost #FCEDEB
+state "onSecondary\nfms_failover (L4, priority 9, settle 4 s)\nenergy_efficiency DECREASED" as sec
+state "onSecondaryPrimaryRestarted\npower_cycle_primary (L4, priority 4,\nsettle 20 s); nodes stay on secondary" as restarted
+primary --> lost : HostLost [primary_computer]
+lost --> sec : NodesMigrated [secondary_computer]
+sec --> restarted : HostPowerCycled
+@enduml

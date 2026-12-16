@@ -1,0 +1,76 @@
+@startuml D08_core_decomposition
+!include _style.iuml
+hide empty members
+title D08 A3Sys Core Decomposition  (A3SysArchitecture::Core, Release::A3SysPackage)
+
+class "A3SysPackage" as pkg {
+  repository https://github.com/aslab/airship_a3sys
+  license BSD-3-Clause, rosDistro humble
+  configurations : DeploymentConfiguration [1..*]
+}
+class "A3SysControlConsole" as con
+class "MockupSuite" as mock
+class "FaultInjector" as fi
+class "A3SysCore\nsame code in every deployment, DP-01" as core
+class "selfModelManager : SelfModelManager" as smm {
+  selfModel, catalogue, runtimeOntology
+  reasoner : OwlReasoner, Pellet
+  solver : AdaptationSolver [0..1]
+}
+class "Observers" as obs {
+  diagnosticsObserver, missionObserver: generic
+  powerObserver, fcsTelemetryObserver,
+  hostObserver, environmentObserver:
+  supplied by the application
+}
+class "metacontroller : Metacontroller" as mc {
+  perform cycle : AutonomicCycle
+}
+class "configurationGenerator\nSelfModelConfigurationGenerator" as gen
+class "anticipator : Anticipator" as ant {
+  evaluator : ApplicationEvaluator [0..1], ref
+  powerDemand : PowerDemandEstimator
+  trajectoryValidator : TrajectoryValidator
+}
+class "authorityManager : AuthorityManager" as am {
+  currentLevel within ceiling
+  currentMode within maxMode
+  levels : AuthorityLevelMachine
+  modes : AdaptationModeMachine
+}
+class "Effect points, EffectPoint" as ep {
+  logger : Logger, L0
+  consoleGateway : ConsoleGateway, L1
+  advisoryReporter : AdvisoryReporter, L2
+  gcsBridge : GcsBridge, L2
+  reconfigurationExecutor, L3 shadow, L4 active
+  hardwareReconfigurator, L4
+  objectiveClient : ObjectiveMissionClient, L5
+}
+class "replayer : Replayer" as rep
+class "application : Application" as app {
+  name, pluginSpec
+  observers : ApplicationObserver [0..*]
+  evaluator : ApplicationEvaluator [0..1]
+  effectors : EffectorBinding
+  rosAdapter : RosApplicationAdapter [0..1]
+}
+pkg *-- core
+pkg *-- con
+pkg *-- mock
+pkg *-- fi
+core *-- smm
+core *-- obs
+core *-- mc
+core *-- gen
+core *-- ant
+core *-- am
+core *-- ep
+core *-- rep
+core *-- app
+note bottom of app
+  Everything A3Sys needs to know about the supervised
+  system beyond its application model; loaded at start-up
+  from the deployment configuration, package.module:Class.
+end note
+@enduml

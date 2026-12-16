@@ -1,0 +1,77 @@
+# ros_gz_bridge configuration for the A1 model in Gazebo Harmonic.
+# Reproduces the ROS 2 topic names the Gazebo Classic plugins publish.
+#   ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:=a1_bridge.yaml
+- ros_topic_name: "/clock"
+  gz_topic_name: "/clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "gz.msgs.Clock"
+  direction: GZ_TO_ROS
+
+# FPV nose camera
+- ros_topic_name: "/FPV/image_raw"
+  gz_topic_name: "/FPV/image_raw"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/FPV/camera_info"
+  gz_topic_name: "/FPV/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+
+# Stereo cameras (wing leading edges)
+- ros_topic_name: "/wig_airship/left/image_raw"
+  gz_topic_name: "/wig_airship/left/image_raw"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/wig_airship/left/camera_info"
+  gz_topic_name: "/wig_airship/left/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/wig_airship/right/image_raw"
+  gz_topic_name: "/wig_airship/right/image_raw"
+  ros_type_name: "sensor_msgs/msg/Image"
+  gz_type_name: "gz.msgs.Image"
+  direction: GZ_TO_ROS
+- ros_topic_name: "/wig_airship/right/camera_info"
+  gz_topic_name: "/wig_airship/right/camera_info"
+  ros_type_name: "sensor_msgs/msg/CameraInfo"
+  gz_type_name: "gz.msgs.CameraInfo"
+  direction: GZ_TO_ROS
+
+# Forward lidar -> PointCloud2 on /scan (as libgazebo_ros_ray_sensor did)
+- ros_topic_name: "/scan"
+  gz_topic_name: "/scan_raw/points"
+  ros_type_name: "sensor_msgs/msg/PointCloud2"
+  gz_type_name: "gz.msgs.PointCloudPacked"
+  direction: GZ_TO_ROS
+
+# Altitude lidar -> LaserScan
+- ros_topic_name: "/altitude_scan"
+  gz_topic_name: "/altitude_scan"
+  ros_type_name: "sensor_msgs/msg/LaserScan"
+  gz_type_name: "gz.msgs.LaserScan"
+  direction: GZ_TO_ROS
+
+# GPS
+- ros_topic_name: "/wig_airship/gps/data"
+  gz_topic_name: "/wig_airship/gps/data"
+  ros_type_name: "sensor_msgs/msg/NavSatFix"
+  gz_type_name: "gz.msgs.NavSat"
+  direction: GZ_TO_ROS
+
+# HDL-32E "radar" -> PointCloud2
+- ros_topic_name: "/radar/radar_points2"
+  gz_topic_name: "/radar/radar_scan/points"
+  ros_type_name: "sensor_msgs/msg/PointCloud2"
+  gz_type_name: "gz.msgs.PointCloudPacked"
+  direction: GZ_TO_ROS
+
+# Ground-truth odometry of the airframe
+- ros_topic_name: "/wig_airship/odom"
+  gz_topic_name: "/wig_airship/odom"
+  ros_type_name: "nav_msgs/msg/Odometry"
+  gz_type_name: "gz.msgs.Odometry"
+  direction: GZ_TO_ROS

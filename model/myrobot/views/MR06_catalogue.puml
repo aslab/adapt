@@ -1,0 +1,44 @@
+@startuml MR06_catalogue
+!include _style.iuml
+hide empty members
+title MR06 MyRobot Catalogue of Adaptations  (my_robot_catalogue 1.0.0)
+
+class "power_cycle_lidar" as a1 {
+  POWER_CYCLE_NODE on HARDWARE, needs L4
+  component lidar, node pdu_port_3
+  trigger: lidar unavailable
+  priority 10, 1 attempt, settle 4 s, pre-approvable
+  robot_integrity PRESERVED
+}
+class "use_camera_scan" as a2 {
+  SUBSTITUTE_FUNCTION_DESIGN on STACK, needs L3 shadow, L4 active
+  navigation: nav_lidar to nav_camera
+  trigger: navigation status, pose_covariance violated
+  priority 5, 1 attempt, settle 3 s, pre-approvable
+  robot_integrity DECREASED, exploration and efficiency PRESERVED
+}
+class "go_to_safe_waypoint" as a3 {
+  CHANGE_OBJECTIVE on MISSION, needs L5
+  objective safe_waypoint, requires safe_waypoint_reachable
+  trigger: operator_communication status, goal_reachable violated
+  priority 7
+  exploration DECREASED, robot_integrity PRESERVED
+}
+class "recommend_operator_check" as a4 {
+  RECOMMEND to PEOPLE, needs L2
+  check the operator link and the robot
+  trigger: operator_communication status
+  priority 1
+  robot_integrity PRESERVED
+}
+a1 -[hidden]right- a2
+a3 -[hidden]right- a4
+a1 -[hidden]down- a3
+legend bottom left
+  R2: the LiDAR publishes zeros at 10 s. power_cycle_lidar comes first; if the scan stays
+  invalid after the settle time, use_camera_scan follows. R2c: the same at L4, confirmed.
+  R2t: the fault is transient and the power cycle recovers the LiDAR.
+  R3: link loss. At L5 the robot goes to the safe waypoint; at L2 A3Sys only advises.
+  R4: battery drain makes goal_reachable violated before the goal: go_to_safe_waypoint at L5.
+endlegend
+@enduml

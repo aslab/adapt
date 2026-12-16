@@ -1,0 +1,6 @@
+# Pre-approve a named subset of pre-approvable catalogue adaptations for the run (AU-11).
+string[] adaptation_ids
+---
+bool success
+string[] accepted
+string message

@@ -1,0 +1,23 @@
+@startuml MR07_phases
+!include _style.iuml
+title MR07 Robot Phases  (A3SysMyRobotSystem::Behavior::RobotPhaseMachine)
+[*] --> parked
+state "parked\nPARKED, role IDLE" as parked
+state "navigating\nNAVIGATING" as navigating {
+  [*] --> driving
+  state "driving" as driving
+  state "stopped\nno usable scan: pose_cov 2.5 m, speed 0" as stopped
+  driving --> stopped : LocalisationLost
+  stopped --> driving : LocalisationRegained
+}
+state "arrived\nARRIVED, role COMPLETED" as arrived
+parked --> navigating : GoalSet
+navigating --> arrived : TargetReached
+arrived --> navigating : GoalCommanded
+note right of navigating
+  The requirements pose_covariance and
+  goal_reachable hold only in NAVIGATING.
+  pose_cov_m: 0.1 m with the LiDAR,
+  0.3 m with the camera scan.
+end note
+@enduml

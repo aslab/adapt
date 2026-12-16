@@ -1,0 +1,53 @@
+@startuml AS01_context
+!include _style.iuml
+title AS01 A-1 Supervision Context  (A3SysAirShipSystem::Structure::A1SupervisionContext, a3sys_c_a1)
+
+rectangle "ground : GroundSegment" as ground {
+  rectangle "gcs : GroundControlStation" as gcs
+  rectangle "consoleComputer\nconsole : A3SysControlConsole" as console
+  actor "RPIC, MD, MC,\nC2O, SO" as people
+}
+
+rectangle "environment : MaritimeEnvironment\nwaves and swell, wind, visibility, traffic, GNSS interference" as env #F7F7F7
+
+rectangle "craft : A1Craft  (WIG ekranoplan)" as craft #EEF4FB {
+  rectangle "sensors : SensorSuite\nlaser altimeter, LiDAR, RADAR, EO x2, IR,\nGNSS, IMU, air data, AIS" as sens
+  rectangle "aig : AigNetwork\npower nodes, load switch" as aig
+  rectangle "fcs : FlightControlSystem\nArduPilot; FS_GCS, BATT_FS_LOW_ACT" as fcs #FFF6E5
+  rectangle "fcsBridge : FcsBridge\nread only" as bridge
+  rectangle "fms : FlightManagementSystem" as fms {
+    rectangle "primaryComputer\nsecondaryComputer [0..1]" as hosts
+    rectangle "activeStack : AutonomyStack\nperception, localisation,\nguidance, control runtime" as act
+    rectangle "shadowStack [0..1]\nno control authority" as sh
+    rectangle "a3sys : A3SysCore\napplication : A1Application" as core #FBF3E8
+  }
+  rectangle "radios : RadioLinks\n433 / 866 MHz" as radio
+  rectangle "propulsion, controlSurfaces,\nbattery, emergencyCutOff" as prop
+}
+
+
+env --> craft
+sens --> act : sensor data
+sens ..> core : /diagnostics
+aig --> core : /a3sys/in/power
+fcs --> bridge : /ap/rc, /mavros/*
+bridge --> core : /a3sys/in/fcs_telemetry
+hosts --> core : host status
+act --> core : diagnostics, environment,\nmission, craft state
+core --> act : lifecycle (shadow L3, active L4)
+core --> aig : /aig/switch_load (L4)
+core ..> act : /fms/command_path (L5)\nDISCONNECTED on A-1
+act ..> fcs : setpoints\n(not connected on A-1)
+fcs --> prop : actuation
+radio -- gcs : MAVLink
+console -- core : console link
+core --> gcs : summaries
+gcs ..> core : lower\nthe level
+people -- console
+people -- gcs
+note bottom of core
+  a3sys_c_a1: ceiling L2, STATIC mode, console loss -> L1,
+  no fault injection. A3Sys observes and advises; the FCS
+  failsafes and the remote pilot keep their authority.
+end note
+@enduml
