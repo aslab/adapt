@@ -15,7 +15,7 @@ import json
 import os
 import sys
 
-REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'humble_pkg')
+REPO = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lyrical_pkg')
 sys.path.insert(0, os.path.join(REPO, 'applications/airship/a3sys_airship_mockups'))
 
 from a3sys_airship_mockups import _paths  # noqa: F401,E402

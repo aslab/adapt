@@ -12,7 +12,7 @@ The same craft can be simulated in two ways, with the same ArduPlane parameters 
 
 | Backend | Script | What it gives |
 |---|---|---|
-| **Gazebo Harmonic** | `scripts/run_gazebo.sh` | A 3D land, water and air world: sea, beach and slipway, land, a pier, an islet with a lighthouse, and buoys. The craft floats, taxis, takes off, flies in ground effect and lands. It can also be driven up the slipway onto land. |
+| **Gazebo Jetty** (or Harmonic) | `scripts/run_gazebo.sh` | A 3D land, water and air world: sea, beach and slipway, land, a pier, an islet with a lighthouse, and buoys. The craft floats, taxis, takes off, flies in ground effect and lands. It can also be driven up the slipway onto land. |
 | **JSBSim** | `scripts/run_jsbsim.sh` | Flight dynamics only, faster and lighter, with no 3D view. The water is JSBSim's ground at altitude 0. |
 
 ```
@@ -36,7 +36,7 @@ The coefficients are illustrative, sized to the A-1 figures of D8.3 §3.1: 5.5 m
 
 ```
 simulator/
-├── Containerfile                 image airship-sim: fms image + Gazebo Harmonic + JSBSim + ardupilot_gazebo
+├── Containerfile                 image airship-sim: fms image + Gazebo Jetty + JSBSim + ardupilot_gazebo
 ├── setup.bash                    environment (Gazebo paths, sim_vehicle.py, WIG_HOME)
 ├── gazebo/
 │   ├── worlds/wig_land_water_air.sdf   the land-water-air world
@@ -62,14 +62,16 @@ simulator/
 
 ## Build the image
 
-The simulator image is built on top of the development image of the repository root (`fms:latest`, see [../readme.md](../readme.md)), which already has ROS 2 Humble, MAVROS and the ArduPilot sources. Run both builds from the repository root:
+**ROS 2 Lyrical port.** The images are now based on Ubuntu 26.04 with ROS 2 Lyrical and Gazebo Jetty. The WigDynamics plugin builds against Jetty by default and against Harmonic with `GZ_VERSION=harmonic`. These two images have not yet been built or flown on Lyrical: the A3Sys packages were tested, the simulator was not (see the pull request that brought the port). Expect to adjust the first build.
+
+The simulator image is built on top of the development image of the repository root (`fms:latest`, see [../readme.md](../readme.md)), which already has ROS 2 Lyrical, MAVROS and the ArduPilot sources. Run both builds from the repository root:
 
 ```sh
 podman build -t fms:latest .                                                  # if not built yet
 podman build -t airship-sim:latest -f simulator/Containerfile simulator
 ```
 
-The second build adds Gazebo Harmonic, JSBSim 1.3.3 (built from source), ArduPilot's Gazebo plugin (`ardupilot_gazebo`), and an ArduPlane SITL build for `sim_vehicle.py`. It takes about 15 minutes.
+The second build adds Gazebo Jetty (the Gazebo release paired with ROS 2 Lyrical; on Ubuntu 26.04 from the OSRF repository), wxPython and shapely from Ubuntu, JSBSim 1.3.3 (built from source), ArduPilot's Gazebo plugin (`ardupilot_gazebo`), and an ArduPlane SITL build for `sim_vehicle.py`. It takes about 15 minutes.
 
 ## Start the container
 
@@ -187,7 +189,7 @@ MAVProxy forwards MAVLink to UDP 14550 and 14551 on localhost:
 
 - **QGroundControl or Mission Planner:** UDP connection to `127.0.0.1:14550`.
 - **MAVROS** (as in `ros_pkg/launch/sim_launch.py`): `fcu_url:=udp://0.0.0.0:14550@`. The A3Sys FCS bridge (`a3sys_airship/fcs_bridge.py`) reads `/mavros/state`, `/mavros/battery` and `/mavros/timesync_status`.
-- **ROS 2 topics from Gazebo** (joint states, poses) need a `ros_gz` bridge built for Harmonic (`ros-humble-ros-gzharmonic`, from the OSRF repository). The image does not install it.
+- **ROS 2 topics from Gazebo** (joint states, poses) need the `ros_gz` bridge, which for Lyrical is built against Jetty and released as `ros-lyrical-ros-gz`. The image does not install it.
 
 ## Run the A3Sys-S scenarios
 

@@ -5,12 +5,12 @@
  * -------------------------------------------------------------------------------------------
  * File    : A3SysAirShipSystem.sysml - package A3SysAirShipSystem
  * Role    : A3Sys applied to AIRSHIP A-1: structure and behaviour of the application as it is
- *           implemented in humble_pkg/applications/airship (application.py, evaluation.py,
+ *           implemented in lyrical_pkg/applications/airship (application.py, evaluation.py,
  *           ros_adapter.py, fcs_bridge.py; the mockups sim.py, harness.py, runtime.py and the
  *           A3Sys Operator Console console.py). Views in A3SysAirShipViews.sysml.
  *           Builds on the generic A-1 parts of A3SysArchitecture::AirshipSystems and on the
  *           application interface of A3SysAirShipApplication.sysml. The self-model content is
- *           in A3SysAirShip.sysml, whose layout belongs to humble_pkg/tools/yaml2sysml.py.
+ *           in A3SysAirShip.sysml, whose layout belongs to lyrical_pkg/tools/yaml2sysml.py.
  * Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
  * ===========================================================================================
  */

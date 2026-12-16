@@ -155,7 +155,7 @@ The Gazebo window shows the world with GPU rendering. Not tested: a ground stati
 
 ## Known limitations
 
-- **The cameras need a GPU.** Rendered on the CPU, with all A-1 sensors, the simulation runs at about 0.02 × real time once ArduPilot connects, and a 5-megapixel stereo frame takes minutes. Without cameras (`--no-cameras`, the lidars stay) it runs at about 0.75 × real time. With the NVIDIA libraries mounted in the container, as in [A3Sys 01 §3.6](../../doc/A3Sys_01_Setup.md), it runs at real time with all the cameras.
+- **The cameras need a GPU.** Rendered on the CPU, with all A-1 sensors, the simulation runs at about 0.02 × real time once ArduPilot connects, and a 5-megapixel stereo frame takes minutes. Without cameras (`--no-cameras`, the lidars stay) it runs at about 0.75 × real time. With the NVIDIA libraries mounted in the container, as in [A3Sys 01 §3.6](https://github.com/aslab/airship_a3sys/blob/main/doc/A3Sys_01_Setup.md), it runs at real time with all the cameras.
 - **Same physics as `wig_ship`.** That includes its limitations: the balloon after lift-off, the landing a few hundred metres short, and calm water only.
 - **The waves are only drawn.** The sea surface is flat for the physics, and the craft's buoyancy and hydrodynamics assume calm water at z = 0.
 - **The terrain is a 30 m model.** Small features of the coast, such as rocks, walls and the slipway, are not there. Ground effect is computed against sea level even over land.

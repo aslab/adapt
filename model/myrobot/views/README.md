@@ -14,7 +14,7 @@ These diagrams show the views in [`../A3SysMyRobotViews.sysml`](../A3SysMyRobotV
 
 MyRobot is the ground robot of the SysSelf article. It navigates in a mine with a LiDAR, or with an RGB-D camera whose point cloud `pointcloud_to_laserscan` turns into an equivalent scan. Its scenarios are R1 (nominal), R2, R2c and R2t (LiDAR publishing zeros), R3 (operator link loss) and R4 (battery drain).
 
-Each render is a PlantUML drawing written by hand to follow its view; Syside also draws each view from the model (see *Syside renders* below). MR05 and MR06 copy their names and numbers from the YAML self-model (`humble_pkg/applications/myrobot/a3sys_myrobot/config/models/`). If you change the model, update the `.puml` file too.
+Each render is a PlantUML drawing written by hand to follow its view; Syside also draws each view from the model (see *Syside renders* below). MR05 and MR06 copy their names and numbers from the YAML self-model (`lyrical_pkg/applications/myrobot/a3sys_myrobot/config/models/`). If you change the model, update the `.puml` file too.
 
 | View | Kind | Render |
 |---|---|---|

@@ -6,7 +6,7 @@
  * File    : A3SysAirShip.sysml - package A3SysAirShip
  * Role    : A3Sys applied to AIRSHIP A-1: the generic A3Sys model plus the application-
  *           specific content, source of the A3Sys self-model configuration items (SA-02).
- * Layout  : canonical layout of humble_pkg/tools/yaml2sysml.py. Edit by hand in the same
+ * Layout  : canonical layout of lyrical_pkg/tools/yaml2sysml.py. Edit by hand in the same
  *           style, or through yaml2sysml.py proposals; then run sysml2yaml.py (A3Sys 09).
  * Content : illustrative, to be agreed with the partners (TBD-05, TBD-06, TBD-07).
  * Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
@@ -43,7 +43,7 @@ package A3SysAirShip {
          * (components, functions and designs, requirements, objectives, values, anticipation
          * parameters and the catalogue of verified adaptations). It is the source of the
          * configuration items a1_application_model.yaml and a1_catalogue.yaml, which
-         * humble_pkg/tools/sysml2yaml.py generates from it (SA-02).
+         * lyrical_pkg/tools/sysml2yaml.py generates from it (SA-02).
          */
         attribute modelName : String = "a1_application_model";
         attribute modelVersion : String = "3.0.0";

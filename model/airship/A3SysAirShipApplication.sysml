@@ -5,8 +5,8 @@
  * -------------------------------------------------------------------------------------------
  * File    : A3SysAirShipApplication.sysml - package A3SysAirShipApplication
  * Role    : A3Sys applied to AIRSHIP A-1: the application interface (observation, evaluation,
- *           effector binding) of the ROS 2 packages humble_pkg/applications/airship.
- *           Kept apart from A3SysAirShip.sysml, whose layout belongs to humble_pkg/tools/yaml2sysml.py.
+ *           effector binding) of the ROS 2 packages lyrical_pkg/applications/airship.
+ *           Kept apart from A3SysAirShip.sysml, whose layout belongs to lyrical_pkg/tools/yaml2sysml.py.
  * Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
  * ===========================================================================================
  */
@@ -20,7 +20,7 @@ package A3SysAirShipApplication {
     part def AirShipApplication :> A3SysArchitecture::Core::Application {
         doc
         /*
-         * The A-1 application (ROS 2 packages humble_pkg/applications/airship): observes FCS
+         * The A-1 application (ROS 2 packages lyrical_pkg/applications/airship): observes FCS
          * telemetry, the AiG power monitor, the environment and the craft state; evaluates
          * energy and range margins, the A-1 predicates, the anticipations, trajectory validity,
          * readiness and power demand (S16); binds the effect points to the stack lifecycle

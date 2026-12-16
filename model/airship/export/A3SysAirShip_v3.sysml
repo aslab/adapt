@@ -5413,7 +5413,7 @@ package A3SysAirShip_v3 {
              * (components, functions and designs, requirements, objectives, values, anticipation
              * parameters and the catalogue of verified adaptations). It is the source of the
              * configuration items a1_application_model.yaml and a1_catalogue.yaml, which
-             * humble_pkg/tools/sysml2yaml.py generates from it (SA-02).
+             * lyrical_pkg/tools/sysml2yaml.py generates from it (SA-02).
              */
             attribute modelName : String = "a1_application_model";
             attribute modelVersion : String = "3.0.0";
@@ -5984,7 +5984,7 @@ package A3SysAirShip_v3 {
         part def AirShipApplication :> A3SysArchitecture::Core::Application {
             doc
             /*
-             * The A-1 application (ROS 2 packages humble_pkg/applications/airship): observes FCS
+             * The A-1 application (ROS 2 packages lyrical_pkg/applications/airship): observes FCS
              * telemetry, the AiG power monitor, the environment and the craft state; evaluates
              * energy and range margins, the A-1 predicates, the anticipations, trajectory validity,
              * readiness and power demand (S16); binds the effect points to the stack lifecycle

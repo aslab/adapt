@@ -7,7 +7,7 @@
  * Role    : Tank example: structure and behaviour of the supervised system (tank, sensor,
  *           heater, three redundant controllers, controller switch, process coordinator,
  *           operation console) and of its supervision by A3Sys. Implemented by the Python
- *           package humble_pkg/applications/tank (plant.py, controllers.py, system.py,
+ *           package lyrical_pkg/applications/tank (plant.py, controllers.py, system.py,
  *           observe.py, application.py, console.py). Views in A3SysTankViews.sysml.
  *           The self-model content is in A3SysTank.sysml, the application interface in
  *           A3SysTankApplication.sysml.

@@ -13,7 +13,7 @@ These diagrams show the views in [`../A3SysAirShipViews.sysml`](../A3SysAirShipV
 - [`../A3SysAirShipApplication.sysml`](../A3SysAirShipApplication.sysml): the application interface;
 - `A3SysArchitecture::AirshipSystems`, `Mockups` and `Deployments` in [`../../a3sys/`](../../a3sys/): the generic A-1 parts.
 
-Each render is a PlantUML drawing written by hand to follow its view; Syside also draws each view from the model (see *Syside renders* below). AS05–AS07 copy their names and numbers from the generated YAML self-model (`humble_pkg/applications/airship/a3sys_airship/config/models/`). If you change the model, update the `.puml` file too.
+Each render is a PlantUML drawing written by hand to follow its view; Syside also draws each view from the model (see *Syside renders* below). AS05–AS07 copy their names and numbers from the generated YAML self-model (`lyrical_pkg/applications/airship/a3sys_airship/config/models/`). If you change the model, update the `.puml` file too.
 
 The generic views D03 (A3Sys-C on A-1), D05 (A3Sys-M laptop) and D11 (FMS and A-1) in [`../../a3sys/A3SysViews.sysml`](../../a3sys/A3SysViews.sysml) show the same craft without the application.
 

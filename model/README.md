@@ -9,7 +9,7 @@ A3Sys SysML v2 model — version 3.0
 
 This directory holds a SysML v2 textual model of the AIRSHIP Awareness, Anticipation and Adaptation
 System (A3Sys) and of the systems it is deployed over. Version 3.0 follows the
-[A3Sys OpsCon v3.0](../doc/OpsCon/A3Sys_OpsCon_v3.md) and uses its identifiers (SN, CO, P, AS, S1–S19).
+[A3Sys OpsCon v3.0](https://github.com/aslab/airship_a3sys/blob/main/doc/OpsCon/A3Sys_OpsCon_v3.md) and uses its identifiers (SN, CO, P, AS, S1–S19).
 In that model:
 
 - A3Sys is delivered as a ROS 2 package that provides the A3 capability.
@@ -21,7 +21,7 @@ In that model:
   A3Sys-C (HIL/ironbird bench and A-1). A3Sys-C is kept available but is not deployed within the
   project (CO-04); the full-scale evidence is the L0 replay of the A-1 logs.
 
-Changes from version 2.0 (review [A3Sys 12](../doc/A3Sys_12_OpsCon_V2_Changes.md)):
+Changes from version 2.0 (review [A3Sys 12](https://github.com/aslab/airship_a3sys/blob/main/doc/A3Sys_12_OpsCon_V2_Changes.md)):
 
 - **Configuration labels and adaptation modes** (P-3, P-11, OpsCon Table 10): `ConfigurationLabelKind`
   VERIFIED / NOT_VERIFIED, `AdaptationModeKind` STATIC / DYNAMIC, `LabelAdmissible`,
@@ -78,13 +78,13 @@ The generic A3Sys model is in [`a3sys/`](a3sys/). It holds no application conten
 | `a3sys/A3SysRequirements.sysml` | `A3SysRequirements` | See the identifier table below |
 | `a3sys/A3SysMetamodel.sysml` | `A3SysMetamodel` | Status enums, `AuthorityLevel` L0–L5 with `LevelRank` / `Permits`, the SysSelf value layer, the AIRSHIP metamodel, adaptations and catalogue: the generic vocabulary of the self-model |
 | `airship/A3SysAirShip.sysml` | `A3SysAirShip` | A3Sys applied to AIRSHIP: imports `A3Sys` and holds the application-specific content of A-1 (OpsCon App. B): `FlightPhaseKind` and `A1ApplicationModel` with components, functions and designs, requirements, objectives, values, parameters and the catalogue of adaptations. Source of the YAML self-model |
-| `airship/A3SysAirShipApplication.sysml` | `A3SysAirShipApplication` | The A-1 application interface: `AirShipApplication :> A3SysArchitecture::Core::Application` (observers, evaluator, effector binding of `humble_pkg/applications/airship`). Apart from `A3SysAirShip.sysml`, which stays in the canonical layout of `yaml2sysml.py` |
+| `airship/A3SysAirShipApplication.sysml` | `A3SysAirShipApplication` | The A-1 application interface: `AirShipApplication :> A3SysArchitecture::Core::Application` (observers, evaluator, effector binding of `lyrical_pkg/applications/airship`). Apart from `A3SysAirShip.sysml`, which stays in the canonical layout of `yaml2sysml.py` |
 | `airship/A3SysAirShipSystem.sysml` | `A3SysAirShipSystem` | The A-1 application in full: observers, evaluator (anticipator, failsafe predictor, hard constraints, trajectory validator, power demand), ROS adapter and FCS bridge; A-1 supervised by A3Sys-C; the A3Sys-M operator console with its runtime and mockup world; state machines of the flight phases, objectives, GCS link, height estimation and FMS hosting; observation, anticipation, adaptation cycle and console loop. Hand-written; not read by the YAML tools |
 | `airship/A3SysAirShipViews.sysml`, `airship/views/` | `A3SysAirShipViews` | Views AS01–AS15 of the A-1 application, with PlantUML renders (`.puml`, `.svg`, `.png`) drawn after them. See [`airship/views/README.md`](airship/views/README.md) |
-| `myrobot/A3SysMyRobot.sysml`, `myrobot/A3SysMyRobotApplication.sysml` | `A3SysMyRobot`, `A3SysMyRobotApplication` | The MyRobot example (A3Sys 09), after the SysSelf article: self-model content (source of `humble_pkg/applications/myrobot/a3sys_myrobot/config/models/my_robot_*.yaml`) and application interface. Single-file export with the System and Views packages: `myrobot/export/A3SysMyRobot_v3.sysml` |
+| `myrobot/A3SysMyRobot.sysml`, `myrobot/A3SysMyRobotApplication.sysml` | `A3SysMyRobot`, `A3SysMyRobotApplication` | The MyRobot example (A3Sys 09), after the SysSelf article: self-model content (source of `lyrical_pkg/applications/myrobot/a3sys_myrobot/config/models/my_robot_*.yaml`) and application interface. Single-file export with the System and Views packages: `myrobot/export/A3SysMyRobot_v3.sysml` |
 | `myrobot/A3SysMyRobotSystem.sysml` | `A3SysMyRobotSystem` | MyRobot in full: items, ports and parts of the robot (LiDAR on PDU port 3, RGB-D camera, `pointcloud_to_laserscan`, AMCL, active and shadow Nav2, base, PDU, battery, mission manager, operator link); the application with its LiDAR scan and battery observers, range evaluator and ROS adapter; MyRobot supervised by A3Sys; the A3Sys-M laptop with the RobotWorld mockup; state machines of the robot phases, navigation design and goal; observation, range evaluation and adaptation cycle. Hand-written; not read by the YAML tools |
 | `myrobot/A3SysMyRobotViews.sysml`, `myrobot/views/` | `A3SysMyRobotViews` | Views MR01–MR11 of the MyRobot example, with PlantUML renders (`.puml`, `.svg`, `.png`) drawn after them. See [`myrobot/views/README.md`](myrobot/views/README.md) |
-| `tank/A3SysTank.sysml`, `tank/A3SysTankApplication.sysml` | `A3SysTank`, `A3SysTankApplication` | The tank example: temperature control with three redundant controllers (MPC, LQR, PID). Self-model content (source of `humble_pkg/applications/tank/a3sys_tank/config/models/tank_*.yaml`) and application interface. Single-file export with the System and Views packages: `tank/export/A3SysTank_v3.sysml` |
+| `tank/A3SysTank.sysml`, `tank/A3SysTankApplication.sysml` | `A3SysTank`, `A3SysTankApplication` | The tank example: temperature control with three redundant controllers (MPC, LQR, PID). Self-model content (source of `lyrical_pkg/applications/tank/a3sys_tank/config/models/tank_*.yaml`) and application interface. Single-file export with the System and Views packages: `tank/export/A3SysTank_v3.sysml` |
 | `tank/A3SysTankSystem.sysml` | `A3SysTankSystem` | The tank system itself: items, ports, parts (tank, sensor, heater with safety cutout, MPC/LQR/PID controllers, switch, coordinator, console), the supervision context that wires it to `A3SysCore`, and the behaviour (control period, controller computation, `observe_state()`, state machines, adaptation cycle). Hand-written; not read by the YAML tools |
 | `tank/A3SysTankViews.sysml`, `tank/views/` | `A3SysTankViews` | Views TK01–TK13 of the tank example, with PlantUML renders (`.puml`, `.svg`, `.png`) drawn after them. See [`tank/views/README.md`](tank/views/README.md) |
 | `a3sys/A3SysArchitecture.sysml` | `A3SysArchitecture` | Messages (level-stamped outputs), ports, interfaces, A3Sys core (observers, metacontroller, anticipator, authority manager, effect points) and the application interface (`Application`), console, release package and deployment configuration, AIRSHIP systems, mockups, deployments `a3sysM`, `a3sysS`, `a3sysCHil`, `a3sysC` |
@@ -113,10 +113,10 @@ The requirement identifiers in `A3SysRequirements.sysml` are:
 
 The file also holds the derivations GA → SN → system requirements.
 
-Sources: [OpsCon v3.0](../doc/OpsCon/A3Sys_OpsCon_v3.md) (governing), [A3Sys 12](../doc/A3Sys_12_OpsCon_V2_Changes.md), the AIRSHIP DoA (`work.md`), the
-D7.2 draft (`doc/D7.2/`), [`doc/A3Sys_07_Ontology_Analysis.md`](../doc/A3Sys_07_Ontology_Analysis.md) and
+Sources: [OpsCon v3.0](https://github.com/aslab/airship_a3sys/blob/main/doc/OpsCon/A3Sys_OpsCon_v3.md) (governing), [A3Sys 12](https://github.com/aslab/airship_a3sys/blob/main/doc/A3Sys_12_OpsCon_V2_Changes.md), the AIRSHIP DoA (`work.md`), the
+D7.2 draft (`doc/D7.2/`), [`doc/A3Sys_07_Ontology_Analysis.md`](https://github.com/aslab/airship_a3sys/blob/main/doc/A3Sys_07_Ontology_Analysis.md) and
 `ros_pkg/config/airship.rdf`. Editable draw.io versions of every view render are in the `views/` folders (`*.drawio`, converted by `tools/puml2drawio.py`); other editable draw.io diagrams are in [`../figures/`](../figures/) and the OpsCon
-figures are in [`../doc/OpsCon/fig/`](../doc/OpsCon/fig/).
+figures are in [`../doc/OpsCon/fig/`](https://github.com/aslab/airship_a3sys/blob/main/doc/OpsCon/fig/).
 
 Views and their renders
 -----------------------
@@ -244,12 +244,12 @@ syside check --warnings-as-errors model/
 
 Self-model generation (SA-02)
 -----------------------------
-`A3SysAirShip::A1ApplicationModel` (`model/airship/A3SysAirShip.sysml`) is the **source** of the A3Sys self-model. The configuration items `humble_pkg/applications/airship/a3sys_airship/config/models/a1_application_model.yaml` and `a1_catalogue.yaml` are generated from it, so edit the SysML, never the YAML:
+`A3SysAirShip::A1ApplicationModel` (`model/airship/A3SysAirShip.sysml`) is the **source** of the A3Sys self-model. The configuration items `lyrical_pkg/applications/airship/a3sys_airship/config/models/a1_application_model.yaml` and `a1_catalogue.yaml` are generated from it, so edit the SysML, never the YAML:
 
 ```sh
-python3 humble_pkg/tools/sysml2yaml.py            # regenerate both YAML files
-python3 humble_pkg/tools/sysml2yaml.py --check    # exit 1 if a committed file differs in content
-cd humble_pkg && ros2 run a3sys a3sys_release a3sys/config --write   # refresh the release manifest
+python3 lyrical_pkg/tools/sysml2yaml.py            # regenerate both YAML files
+python3 lyrical_pkg/tools/sysml2yaml.py --check    # exit 1 if a committed file differs in content
+cd lyrical_pkg && ros2 run a3sys a3sys_release a3sys/config --write   # refresh the release manifest
 python3 model/a3sys/export/build_single_file.py         # refresh the single-file exports
 ```
 
@@ -262,9 +262,9 @@ The generator uses a built-in, open-source parser of the restricted SysML subset
 
 Anything else is rejected with its line number. The generator also checks references, design–function consistency, and each adaptation's `requiredLevel` against its target.
 
-The Syside Automator Python library could replace the built-in parser if application models outgrow the subset. It is not used because it is proprietary, and the generator and its drift test (`humble_pkg/applications/airship/a3sys_airship/test/test_model_sync.py`) must run with open-source software only. See A3Sys 08 §5.6.
+The Syside Automator Python library could replace the built-in parser if application models outgrow the subset. It is not used because it is proprietary, and the generator and its drift test (`lyrical_pkg/applications/airship/a3sys_airship/test/test_model_sync.py`) must run with open-source software only. See A3Sys 08 §5.6.
 
-The reverse direction is covered by `humble_pkg/tools/yaml2sysml.py`. When the content was changed in YAML first, it compares the YAML with what the SysML generates and recommends the SysML changes, element by element, without writing anything. `--proposal FILE` writes the proposed file for review. `--apply` writes the SysML only if `A3SysAirShip.sysml` is in the tool's canonical layout (`--check-canonical`), so that no hand-written text can be lost. `--new` renders the first SysML file of a new system. Both tools are documented in `doc/A3Sys_09_Applying_A3Sys.md`.
+The reverse direction is covered by `lyrical_pkg/tools/yaml2sysml.py`. When the content was changed in YAML first, it compares the YAML with what the SysML generates and recommends the SysML changes, element by element, without writing anything. `--proposal FILE` writes the proposed file for review. `--apply` writes the SysML only if `A3SysAirShip.sysml` is in the tool's canonical layout (`--check-canonical`), so that no hand-written text can be lost. `--new` renders the first SysML file of a new system. Both tools are documented in `doc/A3Sys_09_Applying_A3Sys.md`.
 
 Notes
 -----
@@ -294,7 +294,7 @@ Open points
   system requirements. The assumptions (AS) are not verified in the model.
 - **A-1 application content not yet updated to v3.** `A1ApplicationModel` (`airship/A3SysAirShip.sysml`)
   is unchanged, because the runtime, the mockups, their tests and the YAML drift test depend on its
-  names and adaptation kinds. Still to do there, together with `humble_pkg`:
+  names and adaptation kinds. Still to do there, together with `lyrical_pkg`:
   - the FCS internal sensors as components in all deployments (today `fcs_sensor_set` and
     `height_from_fcs_sensors` model a second FCS, M/SIL only), and the FCS failsafes as `FcsFailsafe`
     items (TBD-18, TBD-19);
@@ -308,6 +308,6 @@ Open points
 - **Configuration generator and verifier** (OpsCon v3.0 §5.3 b, C-21, C-24, TBD-24): the built-in
   generator, the interfaces, the verdict handling and the mockups are in scope; the constraint-solving
   and search generators and the formal, model-execution and digital-twin verifiers are future work.
-  None of them is implemented in `humble_pkg` yet.
+  None of them is implemented in `lyrical_pkg` yet.
 - **OpsCon diagrams**: Figures 1–4 and 6 are revised for v3 (`doc/OpsCon/fig/A3Sys_v3_*`, TBD-23 closed);
   Figures 5 and 7 are the v2 figures. The model views D22–D24 are new.
