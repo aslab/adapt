@@ -1,0 +1,30 @@
+# ===========================================================================================
+# ASLab-UPM - SAS v3 - MyRobot example - deployment configuration on the robot in operation
+# Most restrictive: monitoring and advice only (ceiling L2) until a higher level is justified.
+# ===========================================================================================
+deployment: DEPLOY_SOI
+ceiling: L2
+console_loss_level: L1
+initial_level: L1
+raise_only_when_at_rest: true           # raises only while PARKED (IDLE) or ARRIVED (COMPLETED)
+max_mode: STATIC                 # highest adaptation mode (P-11, Table 9): STATIC on the SOI
+allow_fault_injection: false
+fms_command_path_connected: false
+shadow_stack_available: false
+switchable_nodes: []
+reasoning_period_s: 1.0
+heartbeat_period_s: 0.2
+stale_after_s: 1.0
+console_timeout_s: 5.0
+confirmation_timeout_s: 60.0
+reasoner: pellet
+application: sas_myrobot.application:MyRobotApplication
+ros_adapter: sas_myrobot.ros_adapter:MyRobotRosAdapter
+effectors:
+  reconfigure_active: /nav2/sas_reconfigure
+  reconfigure_shadow: /nav2_shadow/sas_reconfigure
+  switch_load: /pdu/switch_load
+  command_path: /mission/sas_command
+application_model: models/my_robot_application_model.yaml
+catalogue: models/my_robot_catalogue.yaml
+log_dir: ~/.ros/sas

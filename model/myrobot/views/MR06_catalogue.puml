@@ -38,7 +38,7 @@ legend bottom left
   R2: the LiDAR publishes zeros at 10 s. power_cycle_lidar comes first; if the scan stays
   invalid after the settle time, use_camera_scan follows. R2c: the same at L4, confirmed.
   R2t: the fault is transient and the power cycle recovers the LiDAR.
-  R3: link loss. At L5 the robot goes to the safe waypoint; at L2 A3Sys only advises.
+  R3: link loss. At L5 the robot goes to the safe waypoint; at L2 SAS only advises.
   R4: battery drain makes goal_reachable violated before the goal: go_to_safe_waypoint at L5.
 endlegend
 @enduml

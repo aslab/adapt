@@ -1,0 +1,64 @@
+@startuml D09_core_interconnection
+!include _style.iuml
+left to right direction
+title D09 SAS Core Interconnection and Authority Bus, OpsCon Figure 6  (SASArchitecture::Core::SASCore)
+
+rectangle "SASCore" as core #FBF3E8 {
+  rectangle "selfModelManager" as smm
+  rectangle "observers\ndiagnostics, power, fcsTelemetry,\nhost, environment, mission" as obs
+  rectangle "metacontroller" as mc
+  rectangle "anticipator\ntrajectoryValidator, powerDemand" as ant
+  rectangle "authorityManager" as am #FFF6E5
+  rectangle "logger, L0" as log
+  rectangle "consoleGateway, L1" as cg
+  rectangle "advisoryReporter, L2" as adv
+  rectangle "gcsBridge, L2" as gcs
+  rectangle "reconfigurationExecutor\nL3 shadow, L4 active" as rex
+  rectangle "hardwareReconfigurator, L4" as hw
+  rectangle "objectiveClient, L5" as obj
+  rectangle "replayer, L0" as rep
+  rectangle "application" as app
+  rectangle "configurationGenerator" as gen
+}
+rectangle "ports in\nontologyIn, diagnosticsIn, powerIn,\ntelemetryIn, hostIn, environmentIn,\nmissionIn, logFileIn" as pin
+rectangle "levelChangeIn" as lci
+rectangle "consoleLink" as cl
+rectangle "summaryOut, logOut" as sout
+rectangle "activeLifecycleOut,\nshadowLifecycleOut" as lco
+rectangle "loadSwitchOut" as lso
+rectangle "commandPathOut" as cpo
+rectangle "validation" as val
+
+pin --> obs : bind
+pin --> smm : ontologyIn
+pin --> rep : logFileIn
+lci --> am : bind
+obs --> smm : statuses, metrics
+app ..> obs : application observers
+smm <--> mc
+ant <--> mc
+gen <--> mc
+mc ..> rex : decisions
+am ==> mc : AuthorityBus
+am ==> log : AuthorityBus
+am ==> cg : AuthorityBus
+am ==> adv : AuthorityBus
+am ==> gcs : AuthorityBus
+am ==> rex : AuthorityBus
+am ==> hw : AuthorityBus
+am ==> obj : AuthorityBus
+adv --> gcs : SummaryLink
+cg -- cl : bind
+gcs --> sout : summaryOut
+log --> sout : logOut
+rex --> lco : bind
+hw --> lso : bind
+obj --> cpo : bind
+ant -- val : bind
+note bottom of am
+  Single authoritative level, within the ceiling, and mode;
+  published with a heartbeat on the authority bus. Every
+  effect point checks the level itself, immediately before
+  acting (AU-05); a stale heartbeat counts as L1 (AU-08).
+end note
+@enduml

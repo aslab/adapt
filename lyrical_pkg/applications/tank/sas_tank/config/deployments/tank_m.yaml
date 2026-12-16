@@ -1,0 +1,28 @@
+# ===========================================================================================
+# ASLab-UPM - SAS v3 - Tank example - deployment configuration on the simulated tank
+# Configuration item: integrity-checked at start-up against config/release_manifest.json;
+# read-only at run time; SAS refuses to start if it is missing or altered (AU-02).
+# ===========================================================================================
+deployment: DEPLOY_M
+ceiling: L5
+console_loss_level: unchanged
+initial_level: L1
+raise_only_when_at_rest: false
+max_mode: STATIC                     # only the verified catalogue
+allow_fault_injection: true
+fms_command_path_connected: true     # objective changes reach the tank (safe hold)
+shadow_stack_available: false        # no shadow controller bank: at L3 the switch is advised
+switchable_nodes: []
+console_timeout_s: 3.0
+reasoning_period_s: 1.0
+heartbeat_period_s: 0.2
+stale_after_s: 1.0
+confirmation_timeout_s: 60.0
+reasoner: python                     # no OWL check by default: no Java needed; pellet or hermit to add it
+application: sas_tank.application:TankApplication
+effectors:                           # served in-process by the tank system (harness.py)
+  reconfigure_active: /tank/select_controller
+  command_path: /tank/command
+application_model: models/tank_application_model.yaml
+catalogue: models/tank_catalogue.yaml
+log_dir: ~/.ros/sas

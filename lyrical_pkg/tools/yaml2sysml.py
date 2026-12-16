@@ -2,13 +2,13 @@
 # ===========================================================================================
 # ASLab - Autonomous Systems Laboratory, Universidad Politecnica de Madrid (UPM)
 # Project : AIRSHIP (Horizon Europe GA 101096487), tasks T7.2 and T7.3
-# System  : A3Sys v3 - AIRSHIP Awareness, Anticipation and Adaptation System
+# System  : SAS v3 - Self-Adapting System
 # Baseline: SA-02 (self-model derived from the engineering model); CO-08 (open source only)
 # Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
 # ===========================================================================================
-"""Reverse engineering of the A3Sys self-model: YAML -> SysML, as recommendations.
+"""Reverse engineering of the SAS self-model: YAML -> SysML, as recommendations.
 
-The SysML application model (e.g. model/myrobot/A3SysMyRobot.sysml) is the source of the YAML
+The SysML application model (e.g. model/myrobot/SASMyRobot.sysml) is the source of the YAML
 self-model, which sysml2yaml.py generates. This tool goes the other way, for the cases where
 the content was changed in YAML (a trial on the bench, a partner's proposal, a first model
 of a new system). It never changes the SysML silently:
@@ -52,7 +52,7 @@ from sysml2yaml import PHASE_BASE, REPO, PhaseEnum, SysmlSubsetError  # noqa: E4
 DEFAULT_MODEL = sysml2yaml.DEFAULT_MODEL
 DEFAULT_APP = os.path.join(sysml2yaml.DEFAULT_OUTPUT, 'my_robot_application_model.yaml')
 DEFAULT_CAT = os.path.join(sysml2yaml.DEFAULT_OUTPUT, 'my_robot_catalogue.yaml')
-DEFAULT_PACKAGE = 'A3SysMyRobot'
+DEFAULT_PACKAGE = 'SASMyRobot'
 DEFAULT_DEFINITION = sysml2yaml.DEFAULT_DEFINITION
 DEFAULT_PHASE_ENUM = 'RobotPhaseKind'
 
@@ -322,7 +322,7 @@ class Renderer:
         body: List[str] = [
             f'{I2}doc',
             f'{I2}/*',
-            f'{I2} * Application model: the system-specific content of the A3Sys self-model',
+            f'{I2} * Application model: the system-specific content of the SAS self-model',
             f'{I2} * (components, functions and designs, requirements, objectives, values, anticipation',
             f'{I2} * parameters and the catalogue of verified adaptations). It is the source of the',
             f'{I2} * configuration items {app["model"]}.yaml and {cat["catalogue"]}.yaml, which',
@@ -356,17 +356,17 @@ class Renderer:
                  f'{I3}attribute :>> releaseTag = {literal(str(cat["release"]))};', ''] +
                 sum(([a, ''] for a in adaptations), [])[:-1] + [f'{I2}}}'])
 
-        # A3SysMyRobot -> MyRobot
-        system = package[5:] if package.startswith('A3Sys') and len(package) > 5 else package
+        # SASMyRobot -> MyRobot
+        system = package[3:] if package.startswith('SAS') and len(package) > 3 else package
         head = [
             '/*',
             ' * ===========================================================================================',
             ' * ASLab - Autonomous Systems Laboratory, Universidad Politecnica de Madrid (UPM)',
             ' * Project : AIRSHIP (Horizon Europe GA 101096487), tasks T7.2 and T7.3',
-            ' * System  : A3Sys - AIRSHIP Awareness, Anticipation and Adaptation System',
+            ' * System  : SAS - Self-Adapting System',
             f' * File    : {file_name} - package {package}',
-            f' * Role    : A3Sys applied to {system}: the generic A3Sys model plus the application-',
-            ' *           specific content, source of the A3Sys self-model configuration items (SA-02).',
+            f' * Role    : SAS applied to {system}: the generic SAS model plus the application-',
+            ' *           specific content, source of the SAS self-model configuration items (SA-02).',
             ' * Layout  : canonical layout of lyrical_pkg/tools/yaml2sysml.py. Edit by hand in the same',
             ' *           style, or through yaml2sysml.py proposals; then run sysml2yaml.py (A3Sys 09).',
         ] + [
@@ -376,16 +376,16 @@ class Renderer:
             f'package {package} {{',
             f'{I1}doc',
             f'{I1}/*',
-            f'{I1} * A3Sys applied to {system}: the generic A3Sys model (package A3Sys) together with the',
+            f'{I1} * SAS applied to {system}: the generic SAS model (package SAS) together with the',
             f'{I1} * application-specific content of the system, written with the concepts of',
-            f'{I1} * A3SysMetamodel: its mission phases and its application model, the source of the A3Sys',
-            f'{I1} * self-model configuration items (SA-02). To apply A3Sys to another system, write another',
+            f'{I1} * SASMetamodel: its mission phases and its application model, the source of the SAS',
+            f'{I1} * self-model configuration items (SA-02). To apply SAS to another system, write another',
             f'{I1} * package like this one (A3Sys 09).',
             f'{I1} */',
             '',
-            f'{I1}public import A3Sys;',
+            f'{I1}public import SAS;',
             f'{I1}private import ScalarValues::*;',
-            f'{I1}private import A3SysMetamodel::*;',
+            f'{I1}private import SASMetamodel::*;',
             '',
         ] + self.phase_enum_def() + [
             f'{I1}item def {definition} :> ApplicationModel {{',

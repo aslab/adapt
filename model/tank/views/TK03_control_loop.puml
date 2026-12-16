@@ -1,6 +1,6 @@
 @startuml TK03_control_loop
 !include _style.iuml
-title TK03 Control Loop Interconnection  (A3SysTankSystem::Structure::TankSystem)
+title TK03 Control Loop Interconnection  (SASTankSystem::Structure::TankSystem)
 left to right direction
 
 rectangle "coordinator : ProcessCoordinator" as coord {

@@ -2,15 +2,15 @@
 # ===========================================================================================
 # ASLab - Autonomous Systems Laboratory, Universidad Politecnica de Madrid (UPM)
 # Project : AIRSHIP (Horizon Europe GA 101096487), tasks T7.2 and T7.3
-# System  : A3Sys v3 - AIRSHIP Awareness, Anticipation and Adaptation System
-# Baseline: A3Sys OpsCon v3.0 (5.3 b, 7.3; SA-11, C-22); SysML A3SysMyRobot::MyRobotApplicationModel;
+# System  : SAS v3 - Self-Adapting System
+# Baseline: A3Sys OpsCon v3.0 (5.3 b, 7.3; SA-11, C-22); SysML SASMyRobot::MyRobotApplicationModel;
 #           SA-02 (self-model derived from the engineering model); CO-08 (open source only)
 # Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
 # ===========================================================================================
-"""Generate the A3Sys self-model configuration items from the SysML v2 engineering model.
+"""Generate the SAS self-model configuration items from the SysML v2 engineering model.
 
-The SysML application model (an ``item def`` such as ``A3SysMyRobot::MyRobotApplicationModel``)
-is the source; the YAML application model and catalogue loaded by A3Sys at run time are
+The SysML application model (an ``item def`` such as ``SASMyRobot::MyRobotApplicationModel``)
+is the source; the YAML application model and catalogue loaded by SAS at run time are
 generated from it, so that the run-time self-model is derived from the engineering model
 (SA-02) instead of being kept in step by hand.
 
@@ -42,8 +42,8 @@ A full parser such as the Syside Automator Python library (Sensmetry, proprietar
 required) could replace the parser below; it is not used so that generation and the drift
 test run everywhere, including the container, with open-source software only.
 
-Usage:  sysml2yaml.py [--model model/myrobot/A3SysMyRobot.sysml] [--definition MyRobotApplicationModel]
-                      [--output-dir lyrical_pkg/applications/myrobot/a3sys_myrobot/config/models] [--check]
+Usage:  sysml2yaml.py [--model model/myrobot/SASMyRobot.sysml] [--definition MyRobotApplicationModel]
+                      [--output-dir lyrical_pkg/applications/myrobot/sas_myrobot/config/models] [--check]
 """
 from __future__ import annotations
 
@@ -59,9 +59,9 @@ import yaml
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.normpath(os.path.join(HERE, '..', '..'))
-DEFAULT_MODEL = os.path.join(REPO, 'model', 'myrobot', 'A3SysMyRobot.sysml')
+DEFAULT_MODEL = os.path.join(REPO, 'model', 'myrobot', 'SASMyRobot.sysml')
 DEFAULT_DEFINITION = 'MyRobotApplicationModel'
-DEFAULT_OUTPUT = os.path.join(REPO, 'lyrical_pkg', 'applications', 'myrobot', 'a3sys_myrobot', 'config', 'models')
+DEFAULT_OUTPUT = os.path.join(REPO, 'lyrical_pkg', 'applications', 'myrobot', 'sas_myrobot', 'config', 'models')
 
 
 class SysmlSubsetError(Exception):
@@ -568,13 +568,13 @@ def header(title: str, model_path: str, definition: str) -> str:
     source = os.path.relpath(model_path, REPO)
     return (
         '# ===========================================================================================\n'
-        f'# ASLab-UPM - A3Sys v3 - {title}\n'
+        f'# ASLab-UPM - SAS v3 - {title}\n'
         '# GENERATED - DO NOT EDIT. Edit the SysML source and regenerate:\n'
         f'#   source   : {source}, item def {definition}\n'
         '#   generator: lyrical_pkg/tools/sysml2yaml.py (SA-02)\n'
         '# Illustrative content, to be agreed with the partners (TBD-05, TBD-06, TBD-07).\n'
         '# Configuration item: covered by config/release_manifest.json (AU-02, P-6); regenerate the\n'
-        '# manifest after regenerating this file (a3sys_release <config_root> --write).\n'
+        '# manifest after regenerating this file (sas_release <config_root> --write).\n'
         '# ===========================================================================================\n')
 
 

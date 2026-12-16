@@ -2,11 +2,11 @@
 
 - **Organisation:** ASLab - Autonomous Systems Laboratory, Universidad Politécnica de Madrid (UPM)
 - **Project:** AIRSHIP (Horizon Europe GA 101096487), tasks T7.2 and T7.3
-- **System:** A3Sys - AIRSHIP Awareness, Anticipation and Adaptation System
+- **System:** SAS - Self-Adapting System
 - **File:** `model/tank/views/README.md` - renders of the tank example views
 - **Copyright:** © 2026 Universidad Politécnica de Madrid. BSD-3-Clause license.
 
-These diagrams show the views in [`../A3SysTankViews.sysml`](../A3SysTankViews.sysml). The model elements are in [`../A3SysTankSystem.sysml`](../A3SysTankSystem.sysml), [`../A3SysTank.sysml`](../A3SysTank.sysml) and [`../A3SysTankApplication.sysml`](../A3SysTankApplication.sysml).
+These diagrams show the views in [`../SASTankViews.sysml`](../SASTankViews.sysml). The model elements are in [`../SASTankSystem.sysml`](../SASTankSystem.sysml), [`../SASTank.sysml`](../SASTank.sysml) and [`../SASTankApplication.sysml`](../SASTankApplication.sysml).
 
 Each render is a PlantUML drawing written by hand to follow its view; Syside also draws each view from the model (see *Syside renders* below). If you change the model, update the `.puml` file too.
 

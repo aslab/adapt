@@ -1,6 +1,6 @@
 @startuml MR09_goal
 !include _style.iuml
-title MR09 Goal and Safe Waypoint, R3 and R4  (A3SysMyRobotSystem::Behavior::GoalMachine)
+title MR09 Goal and Safe Waypoint, R3 and R4  (SASMyRobotSystem::Behavior::GoalMachine)
 [*] --> waypointsGoal
 state "waypointsGoal\nwaypoints_goal: exploration, efficiency\nrequires goal_reachable" as waypointsGoal
 state "safeWaypoint\nsafe_waypoint, fallback: robot_integrity\nwait for maintenance" as safeWaypoint

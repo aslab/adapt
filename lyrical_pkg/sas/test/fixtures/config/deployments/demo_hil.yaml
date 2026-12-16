@@ -1,0 +1,15 @@
+# ASLab-UPM - SAS v3 - generic test fixture: hardware-in-the-loop deployment (generic application)
+deployment: DEPLOY_HIL
+ceiling: L5
+console_loss_level: L2
+initial_level: L1
+raise_only_when_at_rest: true
+max_mode: DYNAMIC                # highest adaptation mode (P-11, Table 9)
+allow_fault_injection: false
+fms_command_path_connected: true
+shadow_stack_available: true
+switchable_nodes: [node_sensor_a]
+reasoner: python
+application_model: models/demo_application_model.yaml
+catalogue: models/demo_catalogue.yaml
+log_dir: /tmp/sas_test

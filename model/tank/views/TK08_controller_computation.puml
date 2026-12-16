@@ -1,6 +1,6 @@
 @startuml TK08_controller_computation
 !include _style.iuml
-title TK08 Controller Computation and Faults  (A3SysTankSystem::Behavior::ControllerComputation)
+title TK08 Controller Computation and Faults  (SASTankSystem::Behavior::ControllerComputation)
 start
 if (fault == hang?) then (yes)
   :no heartbeat, no output;

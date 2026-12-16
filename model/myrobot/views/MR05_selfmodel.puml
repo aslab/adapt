@@ -1,7 +1,7 @@
 @startuml MR05_selfmodel
 !include _style.iuml
 hide empty members
-title MR05 MyRobot Self-Model  (A3SysMyRobot::MyRobotApplicationModel, my_robot_application_model 1.0.0)
+title MR05 MyRobot Self-Model  (SASMyRobot::MyRobotApplicationModel, my_robot_application_model 1.0.0)
 
 package "Values and stakeholders" as pv {
   class "robot_integrity\nweight 1.0" as v1

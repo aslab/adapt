@@ -1,0 +1,74 @@
+@startuml D18_lifecycle_status
+!include _style.iuml
+title D18 SAS Lifecycle and Status Machines  (SASBehavior::Lifecycle, StatusMachines)
+state "SASLifecycle" as lc {
+  [*] --> unconfigured
+  state "unconfigured\nnodes created, nothing loaded" as unconfigured
+  state "configuring\nentry: CheckConfigurationIntegrity;\nload the model, consistency, SA-03" as configuring
+  state "running" as running {
+    [*] --> waiting
+    state "waiting" as waiting
+    state "cycling\ndo: AutonomicCycle" as cycling
+    waiting --> cycling : ReasoningTick
+    cycling --> waiting
+  }
+  state "failSilent\nentry: DeactivateAllEffectors; P-4" as failSilent
+  state "shuttingDown\nentry: SaveSnapshot" as shuttingDown
+  unconfigured --> configuring : StartRequest
+  configuring --> running : ConfigurationValid
+  configuring --> unconfigured : ConfigurationInvalid
+  configuring --> failSilent : ModelInconsistent
+  running --> failSilent : InternalFault
+  running --> shuttingDown : ShutdownRequest
+  failSilent --> shuttingDown : ShutdownRequest
+  shuttingDown --> [*]
+}
+state "ComponentStatusMachine" as csm {
+  [*] --> c_un
+  state "unavailable" as c_un
+  state "available" as c_av
+  c_un --> c_av : ComponentAvailable
+  c_av --> c_un : ComponentLost
+}
+state "FunctionStatusMachine" as fsm {
+  [*] --> f_nom
+  state "nominal" as f_nom
+  state "degraded" as f_deg
+  state "unavailable" as f_un
+  f_nom --> f_deg : RequirementViolated
+  f_deg --> f_nom : RequirementRestored,\nAlternativeApplied
+  f_nom --> f_un : ComponentLost
+  f_deg --> f_un : ComponentLost
+  f_un --> f_nom : AlternativeApplied
+}
+state "ObjectiveStatusMachine" as osm {
+  [*] --> o_in
+  state "inactive" as o_in
+  state "inProgress" as o_pr
+  state "atRisk" as o_ar
+  state "predictedUnachievable" as o_pu
+  state "completed" as o_co
+  state "failed" as o_fa
+  o_in --> o_pr : GoalActivated
+  o_pr --> o_ar : GoalThreatened
+  o_ar --> o_pr : GoalRecovered
+  o_pr --> o_pu : GoalPredictedUnachievable
+  o_ar --> o_pu : GoalPredictedUnachievable
+  o_pu --> o_pr : GoalRecovered
+  o_pu --> o_fa : GoalAborted
+  o_pr --> o_co : GoalAchieved
+  o_pr --> o_fa : GoalAborted
+  o_ar --> o_fa : GoalAborted
+}
+state "SystemStatusMachine" as ssm {
+  [*] --> s_off
+  state "offline" as s_off
+  state "online" as s_on
+  state "degraded" as s_deg
+  s_off --> s_on : SystemStarted
+  s_on --> s_deg : DegradationDetected
+  s_deg --> s_on : AllNominal
+  s_on --> s_off : SystemStopped
+  s_deg --> s_off : SystemStopped
+}
+@enduml

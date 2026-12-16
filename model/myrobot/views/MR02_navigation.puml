@@ -1,7 +1,7 @@
 @startuml MR02_navigation
 !include _style.iuml
 left to right direction
-title MR02 Robot Navigation Pipelines  (A3SysMyRobotSystem::Structure::MyRobot)
+title MR02 Robot Navigation Pipelines  (SASMyRobotSystem::Structure::MyRobot)
 
 rectangle "battery : Battery" as bat
 rectangle "pdu : PowerDistributionUnit\nloadSwitch, port3, basePower" as pdu

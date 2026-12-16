@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- ASLab-UPM - SAS v3 - Baseline: A3Sys OpsCon v3.0 / SysML model v2 (tag a3sys-v2-baseline) -->
+<package format="3">
+  <name>sas</name>
+  <version>3.0.0</version>
+  <description>SAS v3 generic core: Self-Adapting System (self-model, generic
+    observers, metacontroller, authority manager L0-L5 with pervasive enforcement, effect points, L0 replay,
+    release tool) and the application interface. Application-specific observation, evaluation,
+    effectors and configuration items are in the application packages (e.g. sas_myrobot, sas_tank).</description>
+  <maintainer email="aslab@upm.es">ASLab-UPM</maintainer>
+  <license>BSD-3-Clause</license>
+  <url type="repository">https://github.com/aslab/airship_a3sys</url>
+
+  <depend>sas_interfaces</depend>
+  <exec_depend>rclpy</exec_depend>
+  <exec_depend>std_msgs</exec_depend>
+  <exec_depend>diagnostic_msgs</exec_depend>
+  <exec_depend>builtin_interfaces</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <!-- Owlready2 (pip) and a Java runtime for Pellet/HermiT: installed by the Containerfile -->
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

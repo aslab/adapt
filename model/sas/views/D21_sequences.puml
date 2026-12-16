@@ -1,0 +1,27 @@
+@startuml D21_sequences
+!include _style.iuml
+title D21 Sequences S3, OpsCon Figure 7, and S13  (SASScenarios::Sequences)
+participant "altimeterObserver" as obs
+participant "metacontroller" as mc
+participant "console" as con
+participant "reconfigurationExecutor" as rex
+participant "objectiveClient" as oc
+participant "faultInjector" as fi
+participant "authorityManager" as am
+participant "activeStack" as act
+== S3AltimeterSequence: S3 at L4 on SAS-M/S ==
+obs -> mc : errorMsg : ComponentError
+mc -> con : confirmRequest : ConfirmationRequest
+con -> mc : confirmMsg : Confirmation
+mc -> rex : activateMsg : ActivateEstimator
+rex -> am : levelCheck : LevelCheck
+am -> rex : levelOk : LevelOk
+rex -> act : lifecycleMsg : LifecycleRequest
+mc -> con : situationMsg : SituationUpdate
+== S13EnforcementSequence: raise to L4, out-of-level action refused ==
+con -> am : raise : LevelChangeRequest
+am -> con : l4 : AuthorityState, L4
+fi -> oc : defective : CommandPathRequest, needs L5
+oc -> am : violation : ViolationReport
+am -> con : l1 : AuthorityState, L1
+@enduml

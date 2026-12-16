@@ -2,26 +2,26 @@
 
 - **Organisation:** ASLab - Autonomous Systems Laboratory, Universidad Politécnica de Madrid (UPM)
 - **Project:** AIRSHIP (Horizon Europe GA 101096487), tasks T7.2 and T7.3
-- **System:** A3Sys - AIRSHIP Awareness, Anticipation and Adaptation System
+- **System:** SAS - Self-Adapting System
 - **File:** `model/myrobot/views/README.md` - renders of the MyRobot views
 - **Copyright:** © 2026 Universidad Politécnica de Madrid. BSD-3-Clause license.
 
-These diagrams show the views in [`../A3SysMyRobotViews.sysml`](../A3SysMyRobotViews.sysml). The model elements are in:
+These diagrams show the views in [`../SASMyRobotViews.sysml`](../SASMyRobotViews.sysml). The model elements are in:
 
-- [`../A3SysMyRobotSystem.sysml`](../A3SysMyRobotSystem.sysml): structure and behaviour of the robot and of the application;
-- [`../A3SysMyRobot.sysml`](../A3SysMyRobot.sysml): the self-model and the catalogue;
-- [`../A3SysMyRobotApplication.sysml`](../A3SysMyRobotApplication.sysml): the application interface.
+- [`../SASMyRobotSystem.sysml`](../SASMyRobotSystem.sysml): structure and behaviour of the robot and of the application;
+- [`../SASMyRobot.sysml`](../SASMyRobot.sysml): the self-model and the catalogue;
+- [`../SASMyRobotApplication.sysml`](../SASMyRobotApplication.sysml): the application interface.
 
 MyRobot is the ground robot of the SysSelf article. It navigates in a mine with a LiDAR, or with an RGB-D camera whose point cloud `pointcloud_to_laserscan` turns into an equivalent scan. Its scenarios are R1 (nominal), R2, R2c and R2t (LiDAR publishing zeros), R3 (operator link loss) and R4 (battery drain).
 
-Each render is a PlantUML drawing written by hand to follow its view; Syside also draws each view from the model (see *Syside renders* below). MR05 and MR06 copy their names and numbers from the YAML self-model (`lyrical_pkg/applications/myrobot/a3sys_myrobot/config/models/`). If you change the model, update the `.puml` file too.
+Each render is a PlantUML drawing written by hand to follow its view; Syside also draws each view from the model (see *Syside renders* below). MR05 and MR06 copy their names and numbers from the YAML self-model (`lyrical_pkg/applications/myrobot/sas_myrobot/config/models/`). If you change the model, update the `.puml` file too.
 
 | View | Kind | Render |
 |---|---|---|
 | MR01 MyRobot Supervision Context | structure, interconnection | `MR01_context` |
 | MR02 Robot Navigation Pipelines | structure, interconnection | `MR02_navigation` |
 | MR03 MyRobot Application Decomposition | structure, tree | `MR03_application` |
-| MR04 A3Sys-M of MyRobot | structure, interconnection | `MR04_laptop` |
+| MR04 SAS-M of MyRobot | structure, interconnection | `MR04_laptop` |
 | MR05 MyRobot Self-Model | self-model | `MR05_selfmodel` |
 | MR06 MyRobot Catalogue of Adaptations | self-model | `MR06_catalogue` |
 | MR07 Robot Phases | behaviour, state machine | `MR07_phases` |

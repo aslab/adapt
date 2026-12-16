@@ -187,7 +187,7 @@
             <mxPoint x="440.65" y="113.24" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="c45" value="&lt;font style=&quot;font-size:14px&quot;&gt;TK07 Control Period&amp;nbsp; (A3SysTankSystem::Behavior::ControlPeriod, every 1 s)&lt;/font&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;" vertex="1" parent="1">
+        <mxCell id="c45" value="&lt;font style=&quot;font-size:14px&quot;&gt;TK07 Control Period&amp;nbsp; (SASTankSystem::Behavior::ControlPeriod, every 1 s)&lt;/font&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;" vertex="1" parent="1">
           <mxGeometry x="198.57" y="22.49" width="530.96" height="17.00" as="geometry" />
         </mxCell>
       </root>

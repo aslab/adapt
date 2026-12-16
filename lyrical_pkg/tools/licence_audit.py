@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # ===========================================================================================
-# ASLab-UPM - A3Sys v3 - open-source licence audit (OpsCon v3.0 CO-08, VV-08) (BSD-3-Clause)
+# ASLab-UPM - SAS v3 - open-source licence audit (OpsCon v3.0 CO-08, VV-08) (BSD-3-Clause)
 # ===========================================================================================
-"""Check that every package and every declared dependency of A3Sys has an open-source licence.
+"""Check that every package and every declared dependency of SAS has an open-source licence.
 
 Reads the package.xml files under the given source folder, collects their own licence and their
 dependencies, and checks each dependency against the table below (system packages and Python
@@ -27,10 +27,10 @@ KNOWN = {
     'python3-owlready2': 'LGPL-3.0', 'owlready2': 'LGPL-3.0',
     'default-jre-headless': 'GPL-2.0-with-classpath-exception',
     # Java reasoners shipped with Owlready2. Pellet 2.3.1 is dual-licensed AGPL-3.0 / commercial
-    # (owlready2/pellet/LICENSE.txt); A3Sys runs it unmodified as a separate process.
+    # (owlready2/pellet/LICENSE.txt); SAS runs it unmodified as a separate process.
     'pellet': 'AGPL-3.0', 'hermit': 'LGPL-3.0',
     'ardupilot_msgs': 'GPL-3.0', 'mavros_msgs': 'BSD-3-Clause',
-    # MyRobot in Gazebo (a3sys_myrobot_gazebo): Gazebo bridge, Nav2, TF, RViz
+    # MyRobot in Gazebo (sas_myrobot_gazebo): Gazebo bridge, Nav2, TF, RViz
     'action_msgs': 'Apache-2.0', 'nav_msgs': 'Apache-2.0', 'tf2_ros': 'BSD-3-Clause',
     'ros_gz_sim': 'Apache-2.0', 'ros_gz_bridge': 'Apache-2.0', 'nav2_msgs': 'Apache-2.0',
     'nav2_bringup': 'Apache-2.0', 'pointcloud_to_laserscan': 'BSD-3-Clause', 'rviz2': 'BSD-3-Clause',
@@ -53,7 +53,7 @@ def main(argv=None) -> int:
                 for element in tree.findall(tag):
                     deps.setdefault(element.text.strip(), set()).add(name)
     status = 0
-    print('A3Sys packages:')
+    print('SAS packages:')
     for name, licence in sorted(own.items()):
         ok = licence in OSI
         status |= not ok

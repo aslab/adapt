@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- ASLab-UPM - SAS v3 - Baseline: A3Sys OpsCon v3.0 / SysML model v2 (tag a3sys-v2-baseline) -->
+<package format="3">
+  <name>sas_mockups</name>
+  <version>3.0.0</version>
+  <description>SAS generic headless harness: closed loop of the SAS core with a mockup world in
+    simulated time, scenario definition and the headless scenario runner. The mockup worlds and
+    scenarios of each application are in the application's mockup package (e.g. sas_myrobot_mockups).</description>
+  <maintainer email="aslab@upm.es">ASLab-UPM</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <depend>sas</depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

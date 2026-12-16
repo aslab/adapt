@@ -1,6 +1,6 @@
 @startuml TK11_control_configuration
 !include _style.iuml
-title TK11 Temperature Control Configuration  (A3SysTankSystem::Behavior::TemperatureControlMachine)
+title TK11 Temperature Control Configuration  (SASTankSystem::Behavior::TemperatureControlMachine)
 [*] --> mpc
 state "mpcInCharge\ncontrol_mpc  q 1.0" as mpc
 state "lqrInCharge\ncontrol_lqr  q 0.8" as lqr

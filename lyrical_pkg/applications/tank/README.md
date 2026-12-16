@@ -1,9 +1,9 @@
-# Tank — example application of A3Sys
+# Tank — example application of SAS
 
 **ASLab – Autonomous Systems Laboratory, Universidad Politécnica de Madrid (UPM)**
 BSD-3-Clause licence.
 
-Tank is a small example of A3Sys used for resilience through redundancy. An electric heater keeps a tank at a set temperature. Three alternative controllers can drive the heater:
+Tank is a small example of SAS used for resilience through redundancy. An electric heater keeps a tank at a set temperature. Three alternative controllers can drive the heater:
 
 | Controller | Quality | Character |
 |---|---|---|
@@ -11,13 +11,13 @@ Tank is a small example of A3Sys used for resilience through redundancy. An elec
 | LQR, linear-quadratic regulator | 0.8 | Good performance, no constraint handling |
 | PID | 0.6 | Robust and simple, but slower |
 
-A3Sys keeps the best usable controller in use: **MPC; if it fails, LQR; if that fails too, PID**. If no controller is left, it puts the tank in a safe hold with the heater off. When a better controller has been repaired and has stayed healthy for 10 s, A3Sys returns to it.
+SAS keeps the best usable controller in use: **MPC; if it fails, LQR; if that fails too, PID**. If no controller is left, it puts the tank in a safe hold with the heater off. When a better controller has been repaired and has stayed healthy for 10 s, SAS returns to it.
 
 Every component is judged by one polymorphic function, `observe_state()`. It applies to controllers, the sensor, the heater, or anything else, and returns a state: `WORKING`, `DEGRADED`, `ERROR`, `STALE`, `OFF` or `UNKNOWN`.
 
 The example comes with a simulation of the tank and the three controllers, scenarios with a headless regression, and an operation console in the terminal, built with [Textual](https://textual.textualize.io/). In the console you can watch the system and inject faults into the controllers.
 
-Tank uses the generic A3Sys core unchanged, like the other application here, [MyRobot](../myrobot/README.md). It is plain Python and needs no ROS at run time.
+Tank uses the generic SAS core unchanged, like the other application here, [MyRobot](../myrobot/README.md). It is plain Python and needs no ROS at run time.
 
 ## Quick start
 
@@ -25,27 +25,27 @@ From a checkout, with Python 3.10 or later:
 
 ```bash
 pip install pyyaml textual
-cd lyrical_pkg/applications/tank/a3sys_tank
-python -m a3sys_tank.console                 # the console; --cold starts the tank at 20 C
-python -m a3sys_tank.ci                      # the scenarios, headless (18 runs)
+cd lyrical_pkg/applications/tank/sas_tank
+python -m sas_tank.console                 # the console; --cold starts the tank at 20 C
+python -m sas_tank.ci                      # the scenarios, headless (18 runs)
 python -m pytest -q test                     # the tests
 ```
 
-The entry points find the generic packages (`lyrical_pkg/a3sys`, `lyrical_pkg/a3sys_mockups`) in the checkout by themselves. After a `colcon build`, the same programs are installed as `a3sys_tank_console` and `a3sys_tank_ci`.
+The entry points find the generic packages (`lyrical_pkg/sas`, `lyrical_pkg/sas_mockups`) in the checkout by themselves. After a `colcon build`, the same programs are installed as `sas_tank_console` and `sas_tank_ci`.
 
 ## Try it
 
 1. Start the console. The banner shows **L1 Monitoring**. The tank is at 60 °C under MPC, and every component is `WORKING`.
 2. Press `+` four times to raise the authority level to **L5 Autonomous adaptation**.
 3. Press `1` to choose the MPC, then `e` to make it raise exceptions. Within a second:
-   - `observe_state` reports the MPC as `ERROR`, and A3Sys sees it as `UNAVAILABLE`;
+   - `observe_state` reports the MPC as `ERROR`, and SAS sees it as `UNAVAILABLE`;
    - the function `temperature_control` becomes `UNAVAILABLE`;
-   - A3Sys executes `switch_controller -> control_lqr` and recommends repairing the MPC.
+   - SAS executes `switch_controller -> control_lqr` and recommends repairing the MPC.
 
    The tank hardly notices.
-4. Press `2` then `s`: the LQR output is now stuck at full power. Its `observe_state` still says `WORKING`. The temperature climbs until the tracking requirement (3 °C) is violated. A3Sys then switches to PID, and demotes the LQR as a suspect.
-5. Press `1` then `r` to repair the MPC. After 10 s of health, A3Sys executes `restore_preferred_controller -> control_mpc`.
-6. Press `0` to go back to L1, and repeat the faults. Now A3Sys only logs what it would have done.
+4. Press `2` then `s`: the LQR output is now stuck at full power. Its `observe_state` still says `WORKING`. The temperature climbs until the tracking requirement (3 °C) is violated. SAS then switches to PID, and demotes the LQR as a suspect.
+5. Press `1` then `r` to repair the MPC. After 10 s of health, SAS executes `restore_preferred_controller -> control_mpc`.
+6. Press `0` to go back to L1, and repeat the faults. Now SAS only logs what it would have done.
    - With a stuck MPC, nothing stops the heating until the hardware safety cutout trips at 95 °C.
    - Before that, the panel's anticipation line warns that the 90 °C limit will be reached.
 
@@ -71,12 +71,12 @@ Console options:
 | `--cold` | Start at 20 °C and watch the heat-up |
 | `--config tank_soi` | The in-operation configuration: ceiling L2, no fault injection |
 | `--reasoner pellet` | Check the self-model with an OWL reasoner at start-up (needs Owlready2 and Java) |
-| `--no-log` | Do not write the A3Sys log |
+| `--no-log` | Do not write the SAS log |
 | `--seed N` | Seed of the sensor noise |
 
-By default A3Sys writes its JSONL log to `~/.ros/a3sys/a3sys_tank_<stamp>.jsonl`; the console prints the path when it quits.
+By default SAS writes its JSONL log to `~/.ros/sas/sas_tank_<stamp>.jsonl`; the console prints the path when it quits.
 
-What A3Sys does with the same fault depends on the authority level. For example, when the MPC raises exceptions:
+What SAS does with the same fault depends on the authority level. For example, when the MPC raises exceptions:
 
 | Level | `switch_controller` | Result |
 |---|---|---|
@@ -99,15 +99,15 @@ What A3Sys does with the same fault depends on the authority level. For example,
 | `overrun` | `DEGRADED` | Deadline misses: still usable, so no switch |
 | `stuck` | `WORKING` | The output is valid, just wrong |
 
-A stuck output can only be found by its effect, at the function level. The self-model gives `temperature_control` the requirement `temperature_tracking`: once the tank is regulating, it must stay within 3 °C of the set point. When this requirement is violated, A3Sys switches controllers just as it does when a component fails.
+A stuck output can only be found by its effect, at the function level. The self-model gives `temperature_control` the requirement `temperature_tracking`: once the tank is regulating, it must stay within 3 °C of the set point. When this requirement is violated, SAS switches controllers just as it does when a component fails.
 
 ### Demotion
 
-After a stuck controller has been replaced, it still looks `WORKING`. Without further knowledge, A3Sys would switch back to it. The application therefore demotes it: if the controller in use is replaced while the tracking requirement is violated, and it looked usable, it is reported unavailable until it is repaired (a new generation). The console marks it "demoted, suspect output".
+After a stuck controller has been replaced, it still looks `WORKING`. Without further knowledge, SAS would switch back to it. The application therefore demotes it: if the controller in use is replaced while the tracking requirement is violated, and it looked usable, it is reported unavailable until it is repaired (a new generation). The console marks it "demoted, suspect output".
 
 ### Returning to the best controller
 
-The application publishes `controller_quality_gap`: the quality of the best controller that has been usable for at least `restore_delay_s` (10 s), minus the quality of the one in use. A positive gap violates the requirement `preferred_controller`. A3Sys then returns to the better controller. That decision declares "product quality INCREASED".
+The application publishes `controller_quality_gap`: the quality of the best controller that has been usable for at least `restore_delay_s` (10 s), minus the quality of the one in use. A positive gap violates the requirement `preferred_controller`. SAS then returns to the better controller. That decision declares "product quality INCREASED".
 
 ### Hot standby
 
@@ -116,23 +116,23 @@ All three controllers compute an output every second; only the active one drives
 ### Other safeguards
 
 - **Safe hold.** With no controller left, or above 90 °C, `enter_safe_hold` changes the objective to `safe_hold` (heater off). It needs L5.
-- **Hardware cutout.** At 95 °C, a bimetal cutout switches the heater off and latches. It is outside every controller and outside A3Sys.
+- **Hardware cutout.** At 95 °C, a bimetal cutout switches the heater off and latches. It is outside every controller and outside SAS.
 
 ## Packages and files
 
 ```
 tank/
-└── a3sys_tank/
-    ├── a3sys_tank/
+└── sas_tank/
+    ├── sas_tank/
     │   ├── plant.py          ThermalModel, TankPlant, TemperatureSensor, Heater (with its cutout)
     │   ├── controllers.py    Controller, MpcController, LqrController, PidController, ControllerSwitch
-    │   ├── system.py         TankSystem: the components, operator actions, A3Sys effect sinks
+    │   ├── system.py         TankSystem: the components, operator actions, SAS effect sinks
     │   ├── observe.py        ComponentState, StateReport and observe_state() (singledispatch)
     │   ├── application.py    TankApplication: observation, demotion, quality gap, evaluation
-    │   ├── harness.py        TankWorld: the tank in the generic A3Sys harness
+    │   ├── harness.py        TankWorld: the tank in the generic SAS harness
     │   ├── scenarios.py      scenarios T1-T9 and their expected outcomes
     │   ├── ci.py             headless regression of every scenario at every level
-    │   ├── runtime.py        TankRuntime: tank + A3Sys core in one process, operator commands
+    │   ├── runtime.py        TankRuntime: tank + SAS core in one process, operator commands
     │   ├── console.py        the Textual operation console
     │   └── _paths.py         finds the generic packages in a checkout
     ├── config/
@@ -151,8 +151,8 @@ The SysML model is outside the package, with the other applications' models:
 
 ```
 model/tank/
-├── A3SysTank.sysml              self-model and catalogue: source of the two YAML files
-└── A3SysTankApplication.sysml   the application interface (observer, evaluator, effect points)
+├── SASTank.sysml              self-model and catalogue: source of the two YAML files
+└── SASTankApplication.sysml   the application interface (observer, evaluator, effect points)
 ```
 
 ### The simulation (`plant.py`, `controllers.py`, `system.py`)
@@ -161,7 +161,7 @@ model/tank/
 
 | | Nominal model | Simulated tank |
 |---|---|---|
-| Used by | the controllers and A3Sys | the simulation |
+| Used by | the controllers and SAS | the simulation |
 | Heat capacity C | 8000 J/K | 8400 J/K |
 | Loss coefficient UA | 30 W/K | 33 W/K |
 
@@ -181,7 +181,7 @@ The difference between the two is the model error every model-based controller m
 
 No numerical library is needed.
 
-**`TankSystem`** puts the components together. It offers what an operator does (set point, disturbance, manual selection, faults, repair, resume) and two effect sinks for A3Sys:
+**`TankSystem`** puts the components together. It offers what an operator does (set point, disturbance, manual selection, faults, repair, resume) and two effect sinks for SAS:
 
 - `reconfigure` selects a controller; it refuses requests stamped below L4;
 - `command` changes the objective; it refuses requests stamped below L5.
@@ -210,17 +210,17 @@ Every implementation returns a `StateReport`: the state, a human-readable detail
 
 ### The application (`application.py`)
 
-`TankApplication` subclasses the generic `a3sys.core.application.Application`.
+`TankApplication` subclasses the generic `sas.core.application.Application`.
 
-- `observe_system()` applies `observe_state()` to every component. A component is available to A3Sys if its state is usable (`WORKING` or `DEGRADED`) and it is not demoted.
+- `observe_system()` applies `observe_state()` to every component. A component is available to SAS if its state is usable (`WORKING` or `DEGRADED`) and it is not demoted.
 - It publishes the metrics `tank_temperature_c`, `tracking_error_c`, `heater_power_w` and `controller_quality_gap`, and the objective and phase.
 - `evaluate()` predicts the temperature 60 s ahead at the current heater power, and the time to the 90 °C limit. These form the anticipation record `overtemperature`.
 
-All the application's own state goes through the observations, so an A3Sys log replays to the same decisions.
+All the application's own state goes through the observations, so an SAS log replays to the same decisions.
 
-### The self-model and the catalogue (`model/tank/A3SysTank.sysml`)
+### The self-model and the catalogue (`model/tank/SASTank.sysml`)
 
-The source is the SysML model [`A3SysTank.sysml`](../../../model/tank/A3SysTank.sysml), item def `TankApplicationModel`, as for MyRobot. The two files in `config/models/` that A3Sys loads are generated from it: do not edit them. The self-model has:
+The source is the SysML model [`SASTank.sysml`](../../../model/tank/SASTank.sysml), item def `TankApplicationModel`, as for MyRobot. The two files in `config/models/` that SAS loads are generated from it: do not edit them. The self-model has:
 
 - **Values:** safety (weight 1.0) and product quality (0.5).
 - **Components:** the sensor, the heater, the controller switch and the three controllers.
@@ -243,18 +243,18 @@ The catalogue, `tank_catalogue.yaml`:
 | `enter_safe_hold` | change the objective (needs L5) | a function unavailable, or `temperature_limit` violated | Heater off, wait for people |
 | `recommend_controller_repair` | recommendation (L2 and above) | a controller unavailable | Asks people to repair it |
 
-`switch_controller` has the highest priority. So with no controller left, it is not applicable, and the safe hold is chosen. Choosing *which* controller is generic A3Sys behaviour: the usable design with the highest quality.
+`switch_controller` has the highest priority. So with no controller left, it is not applicable, and the safe hold is chosen. Choosing *which* controller is generic SAS behaviour: the usable design with the highest quality.
 
 After changing the SysML model, regenerate the YAML and then the release manifest (from the repository root):
 
 ```bash
-python3 lyrical_pkg/tools/sysml2yaml.py --model model/tank/A3SysTank.sysml \
+python3 lyrical_pkg/tools/sysml2yaml.py --model model/tank/SASTank.sysml \
     --definition TankApplicationModel \
-    --output-dir lyrical_pkg/applications/tank/a3sys_tank/config/models
+    --output-dir lyrical_pkg/applications/tank/sas_tank/config/models
 syside check --warnings-as-errors model/      # optional: validate the SysML
 ```
 
-Keep `A3SysTank.sysml` in the layout that `lyrical_pkg/tools/yaml2sysml.py` writes; the test `test_model_sync.py` checks both that layout and that the committed YAML matches the model. The application interface, [`A3SysTankApplication.sysml`](../../../model/tank/A3SysTankApplication.sysml), is written by hand and generates nothing. Pellet and HermiT both find the self-model consistent (`--reasoner pellet` or `hermit`).
+Keep `SASTank.sysml` in the layout that `lyrical_pkg/tools/yaml2sysml.py` writes; the test `test_model_sync.py` checks both that layout and that the committed YAML matches the model. The application interface, [`SASTankApplication.sysml`](../../../model/tank/SASTankApplication.sysml), is written by hand and generates nothing. Pellet and HermiT both find the self-model consistent (`--reasoner pellet` or `hermit`).
 
 ### Deployments
 
@@ -265,15 +265,15 @@ Keep `A3SysTank.sysml` in the layout that `lyrical_pkg/tools/yaml2sysml.py` writ
 | Raise the level only at rest | no | yes (in `SAFE_HOLD`) |
 | Objective changes reach the tank | yes | no |
 
-A3Sys checks every file under `config/` against `release_manifest.json` at start-up. After a deliberate change, regenerate the manifest (from `lyrical_pkg`):
+SAS checks every file under `config/` against `release_manifest.json` at start-up. After a deliberate change, regenerate the manifest (from `lyrical_pkg`):
 
 ```bash
-PYTHONPATH=a3sys python3 -m a3sys.release_tool applications/tank/a3sys_tank/config --write --release 1.0.0
+PYTHONPATH=sas python3 -m sas.release_tool applications/tank/sas_tank/config --write --release 1.0.0
 ```
 
 ## Scenarios
 
-`python -m a3sys_tank.ci` runs every scenario at every level listed for it, 18 runs in about 4 s, and prints PASS or FAIL. It takes the generic options: `--only`, `--seed`, `--reasoner`, `--config` and `--report`.
+`python -m sas_tank.ci` runs every scenario at every level listed for it, 18 runs in about 4 s, and prints PASS or FAIL. It takes the generic options: `--only`, `--seed`, `--reasoner`, `--config` and `--report`.
 
 Unless a scenario says otherwise, the tank starts at its 60 °C set point under MPC, is regulating after 15 s, and the fault comes at 30 s.
 
@@ -285,7 +285,7 @@ Unless a scenario says otherwise, the tank starts at its 60 °C set point under 
 | T3 | MPC hangs, then LQR outputs NaN | L5 | LQR at 33 s, PID at 71 s |
 | T3d | MPC and LQR fail together | L5 | Straight to PID at 31 s |
 | T4 | MPC output stuck at full power | L5 | Tracking violated: LQR at 48 s, peak 63.5 °C. MPC demoted, never selected again |
-| T4l | Same, A3Sys at L1 | L1 | Would-have switch at 48 s. Anticipated overtemperature; would-have safe hold at 259 s; hardware cutout at 326 s |
+| T4l | Same, SAS at L1 | L1 | Would-have switch at 48 s. Anticipated overtemperature; would-have safe hold at 259 s; hardware cutout at 326 s |
 | T5 | MPC fails and is repaired at 60 s | L5 | LQR at 31 s, back to MPC at 70 s (after 10 s of health) |
 | T6 | All three controllers fail | L1, L5 | L5: safe hold at 31 s, heater off |
 | T7 | MPC overruns its deadline | L5 | MPC `DEGRADED`, still in use: no switch |
@@ -300,12 +300,12 @@ The tests (`python -m pytest -q test`, 77 tests in about 18 s) also cover:
 - configuration tampering;
 - the in-operation configuration, which only advises;
 - the console, driven headless with Textual's test pilot (skipped if Textual is not installed);
-- replay of A3Sys logs, which reproduces the same decisions;
+- replay of SAS logs, which reproduces the same decisions;
 - the generated YAML against the SysML model (skipped outside a checkout).
 
 ## Limits of the example
 
-- **The console and the simulation run in one process with A3Sys.** The application observes the components directly. In a ROS deployment, `observe_state` would run beside the components and its reports would reach A3Sys as `/diagnostics`, and the controller switch would serve the reconfiguration request. This package has no ROS adapter yet.
+- **The console and the simulation run in one process with SAS.** The application observes the components directly. In a ROS deployment, `observe_state` would run beside the components and its reports would reach SAS as `/diagnostics`, and the controller switch would serve the reconfiguration request. This package has no ROS adapter yet.
 - **The thermal model is a single lump.** There are no mixing delays, no phase change and no actuator dynamics. That is enough to make the controllers differ, not to design a real one.
 - **Execution times are simulated, not measured.** An overrun flags deadline misses but still delivers the output.
 - **The container image does not include this package or Textual.** Run it from a checkout, as above.
@@ -313,5 +313,5 @@ The tests (`python -m pytest -q test`, 77 tests in about 18 s) also cover:
 ## See also
 
 - [`lyrical_pkg/README.md`](../../README.md): the generic packages and the application interface.
-- [A3Sys 09 — Applying A3Sys](https://github.com/aslab/airship_a3sys/blob/main/doc/A3Sys_09_Applying_A3Sys.md): how to write an application.
+- [A3Sys 09 — Applying SAS](https://github.com/aslab/airship_a3sys/blob/main/doc/A3Sys_09_Applying_A3Sys.md): how to write an application.
 - [MyRobot](../myrobot/README.md): the other application.

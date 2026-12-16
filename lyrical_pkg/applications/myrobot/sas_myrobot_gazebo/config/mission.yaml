@@ -1,0 +1,13 @@
+# ===========================================================================================
+# ASLab-UPM - SAS v3 - MyRobot in Gazebo: the mission of the robot (BSD-3-Clause)
+# Parameters of the robot software node (sas_myrobot_robot), in the map frame (= world).
+# tools/make_world.py places the robot at `start` and checks that every point is free.
+# ===========================================================================================
+/**:
+  ros__parameters:
+    start: [6.0, 2.0, 0.0]               # x, y (m), yaw (rad): where the robot starts
+    safe_waypoint: [-2.0, 10.0, 0.0]     # the refuge chamber off the west tunnel
+    # The patrol (objective waypoints_goal): x0, y0, x1, y1, ... once round the loop,
+    # anticlockwise, repeated `laps` times. The goal is the last waypoint of the last lap.
+    waypoints: [17.0, 2.0, 33.5, 2.5, 33.5, 17.5, 17.0, 18.0, 2.5, 17.5, 2.5, 2.5]
+    laps: 2

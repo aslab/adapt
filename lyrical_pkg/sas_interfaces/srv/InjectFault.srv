@@ -1,0 +1,5 @@
+# SAS-M only: inject a fault into a mockup or into SAS.
+string fault_id
+---
+bool success
+string message

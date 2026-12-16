@@ -1,6 +1,0 @@
-# A3Sys-M only: select scenario S1-S16 and seed.
-string scenario_id
-int32 seed
----
-bool success
-string message

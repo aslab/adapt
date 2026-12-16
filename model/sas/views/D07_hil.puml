@@ -1,0 +1,28 @@
+@startuml D07_hil
+!include _style.iuml
+left to right direction
+title D07 SAS-C HIL / Ironbird Bench  (SASArchitecture::Deployments::HilIronbirdBench)
+
+rectangle "sasCHil : HilIronbirdBench" as bench #F7F7F7 {
+  rectangle "vehicleSimulation : VehicleSimulator\nsimulated vehicle and environment" as sim #EEF4FB
+  rectangle "fms : FlightManagementSystem\nreal FMS hardware" as fms {
+    rectangle "activeStack, shadowStack [0..1]" as act
+    rectangle "sas : SASCore" as core #FBF3E8
+  }
+  rectangle "fcs : FlightControlSystem\nreal FCS" as fcs
+  rectangle "aig : AigNetwork\nreal AiG" as aig
+  rectangle "console : SASControlConsole" as con
+}
+sim --> act : sensorsOut to sensorsIn
+aig --> core : power monitor
+fcs --> core : telemetry
+act --> fcs : SetpointLink\nphysicallyConnected = true
+core --> aig : LoadSwitchLink
+core -- con : ConsoleLink
+note bottom of core
+  config: DEPLOY_HIL, ceiling L5, console loss L2, DYNAMIC,
+  fault injection. Verification of SAS-C (timing, load,
+  interfaces; VV-04), only if a deployment of SAS-C is
+  requested (CO-04).
+end note
+@enduml

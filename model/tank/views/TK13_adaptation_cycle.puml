@@ -1,6 +1,6 @@
 @startuml TK13_adaptation_cycle
 !include _style.iuml
-title TK13 Tank Adaptation Cycle  (A3SysTankSystem::Behavior::TankAdaptationCycle, every 1 s)
+title TK13 Tank Adaptation Cycle  (SASTankSystem::Behavior::TankAdaptationCycle, every 1 s)
 start
 partition "Monitor (tank application)" {
   :observeComponents;

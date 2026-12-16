@@ -1,6 +1,6 @@
 @startuml MR01_context
 !include _style.iuml
-title MR01 MyRobot Supervision Context  (A3SysMyRobotSystem::Structure::MyRobotSupervisionContext)
+title MR01 MyRobot Supervision Context  (SASMyRobotSystem::Structure::MyRobotSupervisionContext)
 
 rectangle "robot : MyRobot  (ground robot in a mine)" as robot #EEF4FB {
   rectangle "lidar : Lidar\n2D LiDAR on pdu_port_3" as lidar
@@ -15,11 +15,11 @@ rectangle "robot : MyRobot  (ground robot in a mine)" as robot #EEF4FB {
   rectangle "operatorLink : OperatorLink" as olink
 }
 
-rectangle "a3sys : A3SysCore\napplication : MyRobotFullApplication" as core #FBF3E8
+rectangle "sas : SASCore\napplication : MyRobotFullApplication" as core #FBF3E8
 
 rectangle "station : OperatorStation" as station {
   rectangle "radio" as radio
-  rectangle "console : A3SysControlConsole" as console
+  rectangle "console : SASControlConsole" as console
 }
 actor "operator\nrobotic worker,\nmine worker" as op
 
@@ -28,11 +28,11 @@ pdu --> core : /battery_state\n(batteryObserver)
 camera ..> core : /diagnostics
 amcl ..> core : /diagnostics\npose_cov_m
 nav2 ..> core : /diagnostics\ndistances, speed
-mm --> core : /a3sys/in/mission
+mm --> core : /sas/in/mission
 core --> nav2 : lifecycle, reconfigure (L4)
 core --> shadow : lifecycle, reconfigure (L3)
 core --> pdu : /pdu/switch_load (L4)
-core --> mm : /mission/a3sys_command (L5)
+core --> mm : /mission/sas_command (L5)
 nav2 --> core : validation
 core -- console : console link
 olink -- radio : operator radio

@@ -1,0 +1,103 @@
+<mxfile host="Electron">
+  <diagram name="D07_hil" id="D07_hil">
+    <mxGraphModel dx="2412" dy="1166" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1217" pageHeight="432" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" parent="1" style="html=1;whiteSpace=nowrap;fontFamily=Ubuntu Mono;fontSize=12;fillColor=#F7F7F7;strokeColor=#999;strokeWidth=1;rounded=1;arcSize=6;absoluteArcSize=1;container=0;align=center;verticalAlign=top;spacingLeft=4;" value="sasCHil : HilIronbirdBench" vertex="1">
+          <mxGeometry height="241" width="1156.93" x="25" y="55.75999999999999" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="html=1;whiteSpace=nowrap;fontFamily=Ubuntu Mono;fontSize=12;fillColor=#F7F7F7;strokeColor=#999;strokeWidth=1;rounded=1;arcSize=6;absoluteArcSize=1;container=0;align=center;verticalAlign=top;spacingLeft=4;" value="fms : FlightManagementSystem&lt;br&gt;real FMS hardware" vertex="1">
+          <mxGeometry height="174" width="254" x="532" y="98.75999999999999" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="html=1;whiteSpace=nowrap;fontFamily=Ubuntu Mono;fontSize=12;fillColor=#EEF4FB;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" value="&lt;div style=&quot;text-align:center&quot;&gt;vehicleSimulation : VehicleSimulator&lt;br&gt;simulated vehicle and environment&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52.69" width="264" x="41" y="219.42000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="html=1;whiteSpace=nowrap;fontFamily=Ubuntu Mono;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" value="&lt;div style=&quot;text-align:left&quot;&gt;fcs : FlightControlSystem&lt;br&gt;real FCS&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52.69" width="197.91" x="73.09" y="111.41999999999999" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="html=1;whiteSpace=nowrap;fontFamily=Ubuntu Mono;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" value="&lt;div style=&quot;text-align:left&quot;&gt;aig : AigNetwork&lt;br&gt;real AiG&lt;/div&gt;" vertex="1">
+          <mxGeometry height="52.69" width="128" x="1013" y="181.42000000000002" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="1" style="html=1;whiteSpace=nowrap;fontFamily=Ubuntu Mono;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" value="&lt;div style=&quot;text-align:center&quot;&gt;console : SASControlConsole&lt;/div&gt;" vertex="1">
+          <mxGeometry height="36.34" width="216.93" x="949" y="91.59" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" parent="1" style="html=1;whiteSpace=nowrap;fontFamily=Ubuntu Mono;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" value="&lt;div style=&quot;text-align:center&quot;&gt;activeStack, shadowStack [0..1]&lt;/div&gt;" vertex="1">
+          <mxGeometry height="36.34" width="221.13" x="549" y="219.41999999999996" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" parent="1" style="html=1;whiteSpace=nowrap;fontFamily=Ubuntu Mono;fontSize=14;fillColor=#FBF3E8;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;fontStyle=1" value="&lt;div style=&quot;text-align:center&quot;&gt;sas : SASCore&lt;/div&gt;" vertex="1">
+          <mxGeometry height="36.34" width="158.4" x="575.7" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" parent="1" style="shape=note;size=10;html=1;whiteSpace=nowrap;fontFamily=Ubuntu Mono;fontSize=12;fillColor=#FEFFDD;strokeColor=#181818;strokeWidth=0.5;rounded=0;align=left;verticalAlign=top;spacingLeft=4;spacingTop=4;" value="&lt;div style=&quot;text-align:left&quot;&gt;config: &lt;br&gt;DEPLOY_HIL, ceiling L5, console loss L2, DYNAMIC, fault injection. &lt;br&gt;Verification of SAS-C (timing, load, interfaces; VV-04), only if a deployment of SAS-C is requested (CO-04).&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="783" x="267.5" y="319" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" edge="1" parent="1" source="c10" style="html=1;endArrow=none;dashed=1;strokeColor=#333333;strokeWidth=0.5;exitX=0.5;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;fontFamily=Ubuntu Mono;" target="c3" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="650.83" y="47.09" as="sourcePoint" />
+            <mxPoint x="650.83" y="149.28" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c12" edge="1" parent="1" source="c4" style="html=1;whiteSpace=nowrap;fontFamily=Ubuntu Mono;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.5491;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.6650;entryDx=0;entryDy=0;entryPerimeter=0;" target="c8" value="sensorsOut to sensorsIn">
+          <mxGeometry relative="1" x="-0.1277" y="-9" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="294.51" y="248.76" />
+              <mxPoint x="447.51" y="248.76" />
+            </Array>
+            <mxPoint x="264.78" y="248.35000000000002" as="sourcePoint" />
+            <mxPoint x="548.39" y="244.76" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c13" edge="1" parent="1" source="c6" style="html=1;whiteSpace=nowrap;fontFamily=Ubuntu Mono;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.0000;exitY=0.3984;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=0.6697;entryDx=0;entryDy=0;entryPerimeter=0;" target="c9" value="power monitor">
+          <mxGeometry relative="1" x="-0.2245" as="geometry">
+            <mxPoint x="1.12" y="-11.62" as="offset" />
+            <mxPoint x="1012.81" y="202.41000000000003" as="sourcePoint" />
+            <mxPoint x="716.07" y="173.93" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c14" edge="1" parent="1" source="c9" style="html=1;whiteSpace=nowrap;fontFamily=Ubuntu Mono;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.6912;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.6438;entryDx=0;entryDy=0;entryPerimeter=0;" target="c6" value="LoadSwitchLink">
+          <mxGeometry relative="1" x="0.2327" y="-15" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="824.14" y="202.76" />
+              <mxPoint x="854.14" y="220.76" />
+              <mxPoint x="943.14" y="220.76" />
+            </Array>
+            <mxPoint x="711.07" y="174.70999999999998" as="sourcePoint" />
+            <mxPoint x="1007.8" y="215.33999999999997" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c15" edge="1" parent="1" source="c5" style="html=1;whiteSpace=nowrap;fontFamily=Ubuntu Mono;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.5671;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.3583;entryDx=0;entryDy=0;entryPerimeter=0;" target="c9" value="telemetry">
+          <mxGeometry relative="1" x="-0.2189" as="geometry">
+            <mxPoint x="0.66" y="-12.34" as="offset" />
+            <Array as="points">
+              <mxPoint x="447.51" y="152.76" />
+            </Array>
+            <mxPoint x="232.64" y="141.3" as="sourcePoint" />
+            <mxPoint x="585.55" y="162.61" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c16" edge="1" parent="1" source="c8" style="html=1;whiteSpace=nowrap;fontFamily=Ubuntu Mono;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.0000;exitY=0.3596;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.8889;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" target="c5" value="SetpointLink&lt;br&gt;physicallyConnected = true">
+          <mxGeometry relative="1" x="0.0862" as="geometry">
+            <mxPoint x="4.02" y="-26.79" as="offset" />
+            <Array as="points">
+              <mxPoint x="294.51" y="194.76" />
+            </Array>
+            <mxPoint x="553.54" y="233.66000000000003" as="sourcePoint" />
+            <mxPoint x="214.72" y="166.52" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c17" edge="1" parent="1" source="c9" style="html=1;whiteSpace=nowrap;fontFamily=Ubuntu Mono;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=none;startArrow=none;curved=1;exitX=1.0000;exitY=0.2729;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.8662;entryDx=0;entryDy=0;entryPerimeter=0;" target="c7" value="ConsoleLink">
+          <mxGeometry relative="1" x="0.4474" as="geometry">
+            <mxPoint x="-1.76" y="-12.63" as="offset" />
+            <mxPoint x="711.09" y="159.51" as="sourcePoint" />
+            <mxPoint x="972.91" y="123.07" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c18" parent="1" style="html=1;whiteSpace=nowrap;fontFamily=Ubuntu Mono;fontSize=12;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;" value="&lt;font style=&quot;font-size:14px&quot;&gt;D07 SAS-C HIL / Ironbird Bench&amp;nbsp; (SASArchitecture::Deployments::HilIronbirdBench)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="17" width="609.8" x="350" y="22" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

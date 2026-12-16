@@ -1,0 +1,33 @@
+@startuml D25_sil_hybrid
+!include _style.iuml
+title D25 SAS-S Hybrid SIL Bench, ArduPlane SITL and mockups  (SASArchitecture::Deployments::SASSilHybridBench)
+
+rectangle "sasSHybrid : SASSilHybridBench\none process, no ROS 2 (rosInTheLoop = false)" as bench #F7F7F7 {
+  rectangle "vehicleSim : VehicleSimulator\nJSBSim WIG model, 91.1 kg,\nestimated coefficients" as sim #EEF4FB
+  rectangle "fcs : ArduPilotSitl\nreal ArduPlane: modes, mission,\nGCS and battery failsafes,\nSYS_STATUS sensor health" as fcs #EEF4FB
+  rectangle "runner : SilScenarioRunner\nS8, S12, S17, S17f, S17b\nSITL clock, seed 0, step 0.2 s\noperator at the console" as run
+  rectangle "fcsAdapter : MavlinkFcsAdapter\ntelemetry, failsafes,\nFCS sensor health\nbatteryCoupling : BatteryCoupling" as ad
+  rectangle "fmsCommandPath : FmsCommandPathMockup\nobjective -> MAVLink mission\nparameters -> DO_CHANGE_SPEED\nnothing during an FCS failsafe (P-2)" as cp
+  rectangle "gcs : EmulatedGcs\nheartbeat every 1 s" as gcs
+  rectangle "core : SASCore\nconfig sas_s, L5 ceiling" as core #FBF3E8
+  rectangle "mockups of SAS-M\nsensors, aig, primaryHost, secondaryHost,\nactiveStack, shadowStack, environment,\nenergyModel (energy only)" as mock
+  rectangle "faultInjector : FaultInjector\nworld faults, FMS air data,\nSITL parameters (SIM_BARO_DISABLE)" as fi
+}
+sim -- fcs : JSBSim flight dynamics
+gcs --> fcs : EmulatedGcsLink\nlost beyond 1100 m (S8)
+fcs --> ad : MavlinkCompanionLink\n(TCP 5762)
+ad --> fcs : battery reset\n(energy model SoC)
+ad --> core : TelemetryLink
+mock --> core : diagnostics, power,\nhosts, environment, mission
+core --> mock : lifecycle, load switch
+core --> cp : CommandPathLink (L5)
+cp --> fcs : SetpointLink\nphysicallyConnected = true
+run ..> core : raise level,\nconfirmations
+fi ..> mock : faults
+fi ..> fcs : SITL parameters
+note bottom of bench
+  DEPLOY_SIL: ceiling L5, console loss L5, DYNAMIC allowed (STATIC in the runs), fault injection.
+  Next to SASSilBench (D06), the target form through ROS 2, MAVROS and the FCS bridge.
+  Results: D7.2 Appendix B; verification SilHybridScenarioTest in silCampaign.
+end note
+@enduml

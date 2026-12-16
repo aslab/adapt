@@ -1,0 +1,67 @@
+@startuml D14_enforcement
+!include _style.iuml
+hide empty members
+title D14 Authority Enforcement: effect points and levels  (OpsCon 5.3.1, Table 5)
+
+class "AuthorityManager" as am {
+  currentLevel, ceiling, consoleLossLevel
+  currentMode, maxMode
+  assert levelWithinCeiling
+  assert modeWithinMax
+  port authorityOut : AuthorityStatePort
+  port levelChangeIn : LevelChangePort
+}
+abstract class "EffectPoint" as ep {
+  requiredLevel : AuthorityLevel
+  currentLevel : AuthorityLevel
+  permitted = Permits of currentLevel, requiredLevel
+  port authorityIn : ~AuthorityStatePort
+  perform guardedEffect : GuardedEffect
+}
+class "Logger\nrequiredLevel L0" as lg {
+  logs and status; every record stamped, P-5
+}
+class "ConsoleGateway\nrequiredLevel L1" as cg {
+  authority state, situation, decisions
+}
+class "AdvisoryReporter\nrequiredLevel L2" as ar {
+  advisories to console, C2O, T5.4
+  never to the RPIC directly
+}
+class "GcsBridge\nrequiredLevel L2" as gb {
+  drops messages stamped above the level
+}
+class "ReconfigurationExecutor\nrequiredLevel L3, activeStackLevel L4" as re {
+  lifecycle, remapping, parameters
+  shadow stack at L3; active stack at L4
+  node migration, FMS failover
+}
+class "HardwareReconfigurator\nrequiredLevel L4" as hr {
+  non-flight-critical node power via AiG
+  L4 confirmed, L5 automatic
+}
+class "ObjectiveMissionClient\nrequiredLevel L5" as oc {
+  fallback objectives, parameters,
+  mission and mode via the FMS command path
+}
+ep <|-- lg
+ep <|-- cg
+ep <|-- ar
+ep <|-- gb
+ep <|-- re
+ep <|-- hr
+ep <|-- oc
+am --> ep : AuthorityBus: level, ceiling,\nmode, heartbeat
+ep ..> am : EnforcementViolation:\nlower to L1
+note right of am
+  Raise: only by a human at the console, confirmed,
+  within the ceiling (P-9, AU-09). Lower: by anyone, in
+  one action (AU-10). SAS never raises its own level.
+end note
+note bottom of ep
+  Checks the level itself, immediately before acting (AU-05);
+  its interfaces are inactive below requiredLevel (AU-06);
+  checks the configuration label against mode and Table 10 (AU-14);
+  with a stale heartbeat it acts as at L1 (AU-08).
+end note
+@enduml

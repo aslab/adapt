@@ -1,0 +1,73 @@
+<mxfile host="puml2drawio" type="device">
+  <diagram name="D23_fault_injection" id="D23_fault_injection">
+    <mxGraphModel dx="0" dy="0" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="912" pageHeight="766" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="&lt;div style=&quot;text-align:center&quot;&gt;FaultInjector&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;border:none;border-top:1px solid #333333;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;enabled : Boolean&lt;br&gt;scenarioFile [0..1]&lt;br&gt;port faultsOut : FaultInjectionPort&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="312.26" y="208.44" width="201.90" height="83.38" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="&lt;div style=&quot;text-align:center&quot;&gt;FaultInjectionPort&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;border:none;border-top:1px solid #333333;&quot;&gt;&lt;div style=&quot;text-align:center&quot;&gt;out FaultInjection: faultId, faultClass, target&lt;br&gt;out InjectedFaultRecord: ground truth, P-5&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="7.00" y="394.33" width="256.42" height="67.03" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;i&gt;«enum»&lt;/i&gt;&lt;br&gt;FaultClassKind&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;border:none;border-top:1px solid #333333;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;EXTERNAL: sensor loss, freezing, noise;&lt;br&gt;node crash; link loss; battery drain&lt;br&gt;ENVIRONMENTAL: sea state, fog,&lt;br&gt;GNSS interference&lt;br&gt;INTERNAL: reasoner exception or time-out,&lt;br&gt;inconsistent self-model, stale level,&lt;br&gt;defective decision&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="8.10" y="546.88" width="254.22" height="165.10" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="&lt;div style=&quot;text-align:center&quot;&gt;ScenarioPanel&lt;br&gt;console, where enabled&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;border:none;border-top:1px solid #333333;&quot;&gt;&lt;div style=&quot;text-align:center&quot;&gt;scenario selection S1-S18, seed&lt;br&gt;interactive or scripted injection&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="204.78" y="47.07" width="186.85" height="83.38" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="&lt;div style=&quot;text-align:center&quot;&gt;ScenarioRunner&lt;br&gt;MockupSuite&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;border:none;border-top:1px solid #333333;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;plays scenarios from a seed&lt;br&gt;headless in CI or from the console&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="426.14" y="47.07" width="204.15" height="83.38" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="&lt;div style=&quot;text-align:center&quot;&gt;Targets&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;border:none;border-top:1px solid #333333;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;SAS-M: mockups&lt;br&gt;SAS-S: nodes, topics, simulator&lt;br&gt;settings, ArduPilot SITL parameters&lt;br&gt;HIL bench: only if SAS-C is requested&lt;br&gt;A-1: never, CO-12&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="298.29" y="369.82" width="229.84" height="116.06" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="&lt;div style=&quot;text-align:left&quot;&gt;A separate element, outside the metacontroller:&lt;br&gt;SAS sees only the effects of a fault, as it would&lt;br&gt;a real one. Active only where the deployment&lt;br&gt;configuration enables it (noFaultInjectionOnSoi).&lt;/div&gt;" style="shape=note;size=10;html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FEFFDD;strokeColor=#181818;strokeWidth=0.5;rounded=0;align=left;verticalAlign=top;spacingLeft=4;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="557.32" y="388.15" width="299.79" height="77.39" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#333333;strokeWidth=0.5;exitX=0.0000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="c8">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="557.32" y="388.15" as="sourcePoint" />
+            <mxPoint x="482.47" y="292.11" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c10" value="" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=none;startArrow=none;curved=1;exitX=0.1789;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.7024;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c2" target="c3">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="348.38" y="292.11" as="sourcePoint" />
+            <mxPoint x="187.12" y="394.04" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c11" value="" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;dashed=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c3" target="c4">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="135.21" y="461.81" as="sourcePoint" />
+            <mxPoint x="135.21" y="541.75" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c12" value="drives" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.6585;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.3383;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c5" target="c2">
+          <mxGeometry relative="1" as="geometry" x="0.3539">
+            <mxPoint x="13.66" y="-9.85" as="offset" />
+            <mxPoint x="327.82" y="130.80" as="sourcePoint" />
+            <mxPoint x="380.56" y="203.89" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c13" value="scenario files" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.3549;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.6616;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c6" target="c2">
+          <mxGeometry relative="1" as="geometry" x="-0.4612">
+            <mxPoint x="27.63" y="19.94" as="offset" />
+            <mxPoint x="498.59" y="130.80" as="sourcePoint" />
+            <mxPoint x="445.85" y="203.89" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c14" value="injects" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;dashed=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c2" target="c7">
+          <mxGeometry relative="1" as="geometry" x="0.1019">
+            <mxPoint x="19.11" y="0.00" as="offset" />
+            <mxPoint x="413.21" y="291.89" as="sourcePoint" />
+            <mxPoint x="413.21" y="364.34" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c15" value="&lt;font style=&quot;font-size:14px&quot;&gt;D23 Fault Injection, SAS-M and SAS-S&amp;nbsp; (SASArchitecture::Testing, Console::ScenarioPanel)&lt;/font&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;" vertex="1" parent="1">
+          <mxGeometry x="101.30" y="12.49" width="664.52" height="17.00" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

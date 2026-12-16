@@ -1,0 +1,9 @@
+{
+  "files": {
+    "deployments/myrobot_m.yaml": "64263bb46de14d997163af2ce0439f44acc8674b39af30286db24d64743e150c",
+    "deployments/myrobot_soi.yaml": "141aee9fb8365db4d0ac9d7ce7f027da8c86e44adf48b026e81849cdb04523a5",
+    "models/my_robot_application_model.yaml": "e69fb239cddf630fc15a44ed8ff949172462e362e2c5eb176a7f179ac4edf1ff",
+    "models/my_robot_catalogue.yaml": "fd80f9f9dbd07a399e08de8b95249ec23b0b73b23937f7e771c4942053bc7420"
+  },
+  "release": "1.0.0"
+}
