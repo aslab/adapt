@@ -33,4 +33,9 @@ _airship_prepend GZ_SIM_SYSTEM_PLUGIN_PATH "$AIRSHIP_SIM_BUILD/plugins"
 _airship_prepend GZ_SIM_RESOURCE_PATH "$ARDUPILOT_GAZEBO_DIR/models:$ARDUPILOT_GAZEBO_DIR/worlds"
 _airship_prepend GZ_SIM_RESOURCE_PATH "$AIRSHIP_SIM_DIR/gazebo/models:$AIRSHIP_SIM_DIR/gazebo/worlds"
 _airship_prepend PATH "$ARDUPILOT_DIR/Tools/autotest"
+# ArduPilot's Python venv (made by install-prereqs-ubuntu.sh on Ubuntu 24.04 and later): it holds
+# MAVProxy, pymavlink and waf's dependencies. It sees the system and ROS packages
+# (--system-site-packages), so putting it first on PATH works for the simulator and A3Sys-S.
+export ARDUPILOT_VENV="${ARDUPILOT_VENV:-$HOME/venv-ardupilot}"
+[ -d "$ARDUPILOT_VENV/bin" ] && _airship_prepend PATH "$ARDUPILOT_VENV/bin"
 unset -f _airship_prepend
