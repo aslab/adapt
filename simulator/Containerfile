@@ -22,18 +22,15 @@ ARG GZ_RELEASE=jetty
 USER root
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Gazebo Jetty (gz-sim 10) from the OSRF repository, with the headers to build plugins.
+# Gazebo Jetty (gz-sim 10) as packaged by ROS 2 Lyrical (ros-lyrical-ros-gz and the gz_*_vendor
+# packages, under /opt/ros/lyrical/opt): the OSRF repository has no gz-jetty for Ubuntu 26.04
+# (resolute) on arm64. Sourcing /opt/ros/lyrical/setup.bash puts gz and gz-sim on the paths.
 # wxPython (MAVProxy console and map) and shapely >= 2.1, numpy, Pillow (build_world_models.py)
 # are recent enough in Ubuntu 26.04, so they come from apt instead of pip; the ArduPilot venv
 # (~/venv-ardupilot) is made with --system-site-packages and sees them.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        curl lsb-release gnupg ca-certificates cmake build-essential git \
-    && curl -fsSL https://packages.osrfoundation.org/gazebo.gpg \
-        -o /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg \
-    && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] http://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" \
-        > /etc/apt/sources.list.d/gazebo-stable.list \
-    && apt-get update && apt-get install -y --no-install-recommends \
-        gz-${GZ_RELEASE} libgz-sim10-dev rapidjson-dev libopencv-dev \
+        ca-certificates cmake build-essential git \
+        ros-${ROS_DISTRO}-ros-gz rapidjson-dev libopencv-dev \
         libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
         gstreamer1.0-plugins-bad gstreamer1.0-libav gstreamer1.0-gl \
         python3-wxgtk4.0 python3-shapely python3-numpy python3-pil \
@@ -52,9 +49,10 @@ WORKDIR /home/${USERNAME}
 
 # ArduPilot's Gazebo plugin (ArduPilotPlugin: the JSON link between Gazebo and SITL).
 RUN git clone --depth 1 https://github.com/ArduPilot/ardupilot_gazebo.git sim/ardupilot_gazebo \
-    && cd sim/ardupilot_gazebo \
-    && GZ_VERSION=${GZ_RELEASE} cmake -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo \
-    && cmake --build build -j"$(nproc)"
+    && /bin/bash -c "source /opt/ros/${ROS_DISTRO}/setup.bash \
+        && cd sim/ardupilot_gazebo \
+        && GZ_VERSION=${GZ_RELEASE} cmake -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+        && cmake --build build -j\"\$(nproc)\""
 
 # ArduPlane SITL binary used by sim_vehicle.py (waf build tree of the ArduPilot sources).
 # ~/.ardupilot_env activates the ArduPilot venv, which holds waf's Python dependencies
