@@ -7,7 +7,7 @@
  * Role    : Tank example: structure and behaviour of the supervised system (tank, sensor,
  *           heater, three redundant controllers, controller switch, process coordinator,
  *           operation console) and of its supervision by SAS. Implemented by the Python
- *           package lyrical_pkg/applications/tank (plant.py, controllers.py, system.py,
+ *           package demos/tank (plant.py, controllers.py, system.py,
  *           observe.py, application.py, console.py). Views in SASTankViews.sysml.
  *           The self-model content is in SASTank.sysml, the application interface in
  *           SASTankApplication.sysml.

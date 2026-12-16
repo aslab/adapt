@@ -16,7 +16,7 @@ simulator/
 ├── initcnt               keeps the container running in the background
 ├── setup.bash            environment (sources ROS, Gazebo resource and plugin paths)
 ├── gazebo/models/        robot and object models (SDF), found as model://NAME
-│   └── pioneer2at        the Pioneer 2-AT of MyRobot (link to lyrical_pkg/.../sas_myrobot_gazebo)
+│   └── pioneer2at        the Pioneer 2-AT of MyRobot (link to demos/myrobot/sas_myrobot_gazebo)
 ├── gazebo/worlds/        worlds (SDF), found by name by run_gazebo.sh
 │   └── mine_gallery.sdf  the mine gallery of MyRobot, with the Pioneer 2-AT (link, as above)
 └── scripts/run_gazebo.sh open a world in Gazebo
@@ -46,11 +46,11 @@ echo 'source <repository>/simulator/setup.bash' >> ~/.bashrc && source ~/.bashrc
 <repository>/simulator/scripts/run_gazebo.sh --world NAME       # gazebo/worlds/NAME.sdf
 ```
 
-For the SAS ROS packages (MyRobot, Tank), see [`lyrical_pkg/README.md`](../lyrical_pkg/README.md).
+For the SAS ROS packages (MyRobot, Tank), see [SAS-02 Packages](../doc/SAS-02%20Packages.md).
 
 ## MyRobot on a Pioneer 2-AT
 
-The MyRobot example of SAS runs on a simulated Pioneer 2-AT in a mine gallery. Its model and world live in the ROS package [`sas_myrobot_gazebo`](../lyrical_pkg/applications/myrobot/sas_myrobot_gazebo/README.md), which installs them, and are linked here so that `run_gazebo.sh` finds them too. To look at the world and the robot alone, with no ROS:
+The MyRobot example of SAS runs on a simulated Pioneer 2-AT in a mine gallery. Its model and world live in the ROS package [`sas_myrobot_gazebo`](../demos/myrobot/sas_myrobot_gazebo/README.md), which installs them, and are linked here so that `run_gazebo.sh` finds them too. To look at the world and the robot alone, with no ROS:
 
 ```sh
 scripts/run_gazebo.sh --world mine_gallery --software-gl      # --software-gl on a VM such as lemu
@@ -60,7 +60,7 @@ To run the whole system (Gazebo, the ROS bridge, Nav2, the robot software, SAS a
 
 ```sh
 sudo apt install ros-lyrical-navigation2 ros-lyrical-nav2-bringup ros-lyrical-pointcloud-to-laserscan
-cd <repository>/lyrical_pkg && colcon build --packages-up-to sas_myrobot_gazebo && source install/setup.bash
+cd <ws> && colcon build --packages-up-to sas_myrobot_gazebo && source install/setup.bash   # <ws>/src holds the repository
 ros2 launch sas_myrobot_gazebo myrobot_gazebo.launch.py software_gl:=true
 ```
 

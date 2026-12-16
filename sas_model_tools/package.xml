@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- ASLab-UPM - SAS v3 - Baseline: A3Sys OpsCon v3.0 / SysML model v3 (tag a3sys-v3-baseline) -->
+<package format="3">
+  <name>sas_model_tools</name>
+  <version>3.0.0</version>
+  <description>SAS model tools: generate the self-model configuration items of an application from
+    its SysML v2 model (sysml2yaml, SA-02), recommend SysML changes from edited YAML (yaml2sysml)
+    and export a deployment's self-model to OWL (selfmodel2owl). The SysML models are in model/
+    at the top of the repository.</description>
+  <maintainer email="aslab@upm.es">ASLab-UPM</maintainer>
+  <license>BSD-3-Clause</license>
+
+  <exec_depend>sas</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

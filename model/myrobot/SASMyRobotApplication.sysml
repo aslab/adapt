@@ -5,8 +5,8 @@
  * -------------------------------------------------------------------------------------------
  * File    : SASMyRobotApplication.sysml - package SASMyRobotApplication
  * Role    : MyRobot example application: the application interface (observation, evaluation,
- *           effector binding) of the ROS 2 packages lyrical_pkg/applications/myrobot.
- *           Kept apart from SASMyRobot.sysml, whose layout belongs to lyrical_pkg/tools/yaml2sysml.py.
+ *           effector binding) of the ROS 2 packages demos/myrobot.
+ *           Kept apart from SASMyRobot.sysml, whose layout belongs to sas_model_tools.yaml2sysml.
  * Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
  * ===========================================================================================
  */
@@ -38,7 +38,7 @@ package SASMyRobotApplication {
     part def MyRobotApplication :> SASArchitecture::Core::Application {
         doc
         /*
-         * The MyRobot application (ROS 2 packages lyrical_pkg/applications/myrobot). Observes
+         * The MyRobot application (ROS 2 packages demos/myrobot). Observes
          * the raw LiDAR scan (all-zero or invalid scans make the LiDAR unavailable, as the
          * SysSelf observer does) and the battery state; evaluates the battery range against
          * the distances to the goal and to the safe waypoint; binds the effect points to the

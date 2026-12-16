@@ -77,10 +77,10 @@ The generic SAS model is in [`sas/`](sas/). It holds no application content. Eac
 | `sas/SASConcerns.sysml` | `SASConcerns` | Stakeholders (OpsCon user classes), concern definitions and usages (ISO 42010) |
 | `sas/SASRequirements.sysml` | `SASRequirements` | See the identifier table below |
 | `sas/SASMetamodel.sysml` | `SASMetamodel` | Status enums, `AuthorityLevel` L0–L5 with `LevelRank` / `Permits`, the SysSelf value layer, the AIRSHIP metamodel, adaptations and catalogue: the generic vocabulary of the self-model |
-| `myrobot/SASMyRobot.sysml`, `myrobot/SASMyRobotApplication.sysml` | `SASMyRobot`, `SASMyRobotApplication` | The MyRobot example (A3Sys 09), after the SysSelf article: self-model content (source of `lyrical_pkg/applications/myrobot/sas_myrobot/config/models/my_robot_*.yaml`) and application interface. Single-file export with the System and Views packages: `myrobot/export/SASMyRobot_v3.sysml` |
+| `myrobot/SASMyRobot.sysml`, `myrobot/SASMyRobotApplication.sysml` | `SASMyRobot`, `SASMyRobotApplication` | The MyRobot example (A3Sys 09), after the SysSelf article: self-model content (source of `demos/myrobot/sas_myrobot/config/models/my_robot_*.yaml`) and application interface. Single-file export with the System and Views packages: `myrobot/export/SASMyRobot_v3.sysml` |
 | `myrobot/SASMyRobotSystem.sysml` | `SASMyRobotSystem` | MyRobot in full: items, ports and parts of the robot (LiDAR on PDU port 3, RGB-D camera, `pointcloud_to_laserscan`, AMCL, active and shadow Nav2, base, PDU, battery, mission manager, operator link); the application with its LiDAR scan and battery observers, range evaluator and ROS adapter; MyRobot supervised by SAS; the SAS-M laptop with the RobotWorld mockup; state machines of the robot phases, navigation design and goal; observation, range evaluation and adaptation cycle. Hand-written; not read by the YAML tools |
 | `myrobot/SASMyRobotViews.sysml`, `myrobot/views/` | `SASMyRobotViews` | Views MR01–MR11 of the MyRobot example, with PlantUML renders (`.puml`, `.svg`, `.png`) drawn after them. See [`myrobot/views/README.md`](myrobot/views/README.md) |
-| `tank/SASTank.sysml`, `tank/SASTankApplication.sysml` | `SASTank`, `SASTankApplication` | The tank example: temperature control with three redundant controllers (MPC, LQR, PID). Self-model content (source of `lyrical_pkg/applications/tank/sas_tank/config/models/tank_*.yaml`) and application interface. Single-file export with the System and Views packages: `tank/export/SASTank_v3.sysml` |
+| `tank/SASTank.sysml`, `tank/SASTankApplication.sysml` | `SASTank`, `SASTankApplication` | The tank example: temperature control with three redundant controllers (MPC, LQR, PID). Self-model content (source of `demos/tank/sas_tank/config/models/tank_*.yaml`) and application interface. Single-file export with the System and Views packages: `tank/export/SASTank_v3.sysml` |
 | `tank/SASTankSystem.sysml` | `SASTankSystem` | The tank system itself: items, ports, parts (tank, sensor, heater with safety cutout, MPC/LQR/PID controllers, switch, coordinator, console), the supervision context that wires it to `SASCore`, and the behaviour (control period, controller computation, `observe_state()`, state machines, adaptation cycle). Hand-written; not read by the YAML tools |
 | `tank/SASTankViews.sysml`, `tank/views/` | `SASTankViews` | Views TK01–TK13 of the tank example, with PlantUML renders (`.puml`, `.svg`, `.png`) drawn after them. See [`tank/views/README.md`](tank/views/README.md) |
 | `sas/SASArchitecture.sysml` | `SASArchitecture` | Messages (level-stamped outputs), ports, interfaces, SAS core (observers, metacontroller, anticipator, authority manager, effect points) and the application interface (`Application`), console, release package and deployment configuration, AIRSHIP systems, mockups, deployments `sasM`, `sasS`, `sasCHil`, `sasC` |
@@ -220,12 +220,12 @@ syside check --warnings-as-errors model/
 
 Self-model generation (SA-02)
 -----------------------------
-Each application model is the **source** of its SAS self-model. For MyRobot (the default of the tools), `SASMyRobot::MyRobotApplicationModel` (`model/myrobot/SASMyRobot.sysml`) generates the configuration items `lyrical_pkg/applications/myrobot/sas_myrobot/config/models/my_robot_application_model.yaml` and `my_robot_catalogue.yaml`; Tank is `SASTank::TankApplicationModel` (pass `--model`, `--definition` and `--output-dir`). Edit the SysML, never the YAML:
+Each application model is the **source** of its SAS self-model. For MyRobot (the default of the tools), `SASMyRobot::MyRobotApplicationModel` (`model/myrobot/SASMyRobot.sysml`) generates the configuration items `demos/myrobot/sas_myrobot/config/models/my_robot_application_model.yaml` and `my_robot_catalogue.yaml`; Tank is `SASTank::TankApplicationModel` (pass `--model`, `--definition` and `--output-dir`). Edit the SysML, never the YAML. From the repository root (after a colcon build, `ros2 run sas_model_tools sas_sysml2yaml` runs the same tool):
 
 ```sh
-python3 lyrical_pkg/tools/sysml2yaml.py            # regenerate both YAML files
-python3 lyrical_pkg/tools/sysml2yaml.py --check    # exit 1 if a committed file differs in content
-cd lyrical_pkg && ros2 run sas sas_release applications/myrobot/sas_myrobot/config --write   # refresh the release manifest
+python3 sas_model_tools/sas_model_tools/sysml2yaml.py            # regenerate both YAML files
+python3 sas_model_tools/sas_model_tools/sysml2yaml.py --check    # exit 1 if a committed file differs in content
+ros2 run sas sas_release demos/myrobot/sas_myrobot/config --write   # refresh the release manifest
 python3 model/sas/export/build_single_file.py         # refresh the single-file exports
 ```
 
@@ -238,9 +238,9 @@ The generator uses a built-in, open-source parser of the restricted SysML subset
 
 Anything else is rejected with its line number. The generator also checks references, design–function consistency, and each adaptation's `requiredLevel` against its target.
 
-The Syside Automator Python library could replace the built-in parser if application models outgrow the subset. It is not used because it is proprietary, and the generator and its drift test (`lyrical_pkg/applications/myrobot/sas_myrobot/test/test_model_sync.py`) must run with open-source software only. See A3Sys 08 §5.6.
+The Syside Automator Python library could replace the built-in parser if application models outgrow the subset. It is not used because it is proprietary, and the generator and its drift test (`demos/myrobot/sas_myrobot/test/test_model_sync.py`) must run with open-source software only. See A3Sys 08 §5.6.
 
-The reverse direction is covered by `lyrical_pkg/tools/yaml2sysml.py`. When the content was changed in YAML first, it compares the YAML with what the SysML generates and recommends the SysML changes, element by element, without writing anything. `--proposal FILE` writes the proposed file for review. `--apply` writes the SysML only if the application model (e.g. `SASMyRobot.sysml`) is in the tool's canonical layout (`--check-canonical`), so that no hand-written text can be lost. `--new` renders the first SysML file of a new system. Both tools are documented in `doc/A3Sys_09_Applying_A3Sys.md`.
+The reverse direction is covered by `sas_model_tools.yaml2sysml`. When the content was changed in YAML first, it compares the YAML with what the SysML generates and recommends the SysML changes, element by element, without writing anything. `--proposal FILE` writes the proposed file for review. `--apply` writes the SysML only if the application model (e.g. `SASMyRobot.sysml`) is in the tool's canonical layout (`--check-canonical`), so that no hand-written text can be lost. `--new` renders the first SysML file of a new system. Both tools are documented in `doc/A3Sys_09_Applying_A3Sys.md` of aslab/airship_a3sys.
 
 Notes
 -----
@@ -269,6 +269,6 @@ Open points
 - **Configuration generator and verifier** (OpsCon v3.0 §5.3 b, C-21, C-24, TBD-24): the built-in
   generator, the interfaces, the verdict handling and the mockups are in scope; the constraint-solving
   and search generators and the formal, model-execution and digital-twin verifiers are future work.
-  None of them is implemented in `lyrical_pkg` yet.
+  None of them is implemented in the SAS packages yet.
 - **OpsCon diagrams**: Figures 1–4 and 6 are revised for v3 (`doc/OpsCon/fig/A3Sys_v3_*`, TBD-23 closed);
   Figures 5 and 7 are the v2 figures. The model views D22–D24 are new.
