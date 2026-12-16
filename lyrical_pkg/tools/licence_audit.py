@@ -30,6 +30,10 @@ KNOWN = {
     # (owlready2/pellet/LICENSE.txt); A3Sys runs it unmodified as a separate process.
     'pellet': 'AGPL-3.0', 'hermit': 'LGPL-3.0',
     'ardupilot_msgs': 'GPL-3.0', 'mavros_msgs': 'BSD-3-Clause',
+    # MyRobot in Gazebo (a3sys_myrobot_gazebo): Gazebo bridge, Nav2, TF, RViz
+    'action_msgs': 'Apache-2.0', 'nav_msgs': 'Apache-2.0', 'tf2_ros': 'BSD-3-Clause',
+    'ros_gz_sim': 'Apache-2.0', 'ros_gz_bridge': 'Apache-2.0', 'nav2_msgs': 'Apache-2.0',
+    'nav2_bringup': 'Apache-2.0', 'pointcloud_to_laserscan': 'BSD-3-Clause', 'rviz2': 'BSD-3-Clause',
 }
 EXTRA = ['owlready2', 'default-jre-headless', 'pellet', 'hermit']   # installed by the Containerfile
 DEPENDENCY_TAGS = ('depend', 'build_depend', 'exec_depend', 'test_depend', 'buildtool_depend',

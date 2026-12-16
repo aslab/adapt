@@ -55,6 +55,15 @@ myrobot/
     │   └── console.py              operation console in the terminal (Textual), no ROS
     ├── launch/myrobot_m.launch.py  A3Sys core + mock-up + console
     └── test/                       scenario regression, ROS 2 integration test
+└── a3sys_myrobot_gazebo/           the robot simulated in Gazebo: a Pioneer 2-AT with Nav2
+    ├── a3sys_myrobot_gazebo/
+    │   ├── robot_software.py       RobotSoftware: PDU, LiDAR faults, scan switch, battery, mission (no ROS)
+    │   └── robot_node.py           ROS 2 node: the robot's software around Gazebo and Nav2
+    ├── models/pioneer2at/          the Pioneer 2-AT (SDF): 2D LiDAR, RGB-D camera, skid steer
+    ├── worlds/, maps/              the mine gallery and its Nav2 map (tools/make_world.py)
+    ├── config/                     bridge topics, Nav2 parameters, the mission (patrol, safe waypoint)
+    ├── launch/myrobot_gazebo.launch.py   Gazebo + bridge + Nav2 + robot software + A3Sys + console
+    └── test/                       robot software, world and map, ROS 2 integration with A3Sys
 ```
 
 ### `a3sys_myrobot`: the application
@@ -222,6 +231,18 @@ ros2 topic echo /a3sys/console/decisions --field adaptation_id
 ```
 
 The console stops sending its heartbeat when it is not running (`console:=false`). Depending on the deployment, A3Sys may then lower the level, so a script should publish `std_msgs/Empty` on `/a3sys/console/heartbeat`. [`test_ros_integration.py`](a3sys_myrobot_mockups/test/test_ros_integration.py) shows how, and it is a good start for scripts of your own.
+
+## Run in Gazebo on a Pioneer 2-AT
+
+[`a3sys_myrobot_gazebo`](a3sys_myrobot_gazebo/README.md) replaces the mock-up with a Pioneer 2-AT simulated in Gazebo Jetty. The robot drives a patrol through a mine gallery with Nav2 and AMCL, on a simulated 2D LiDAR and RGB-D camera, and A3Sys supervises it through the same interfaces as on the mock-up. Faults are injected in the same way, so the walk-through above works unchanged, and the switch to the camera scan really changes what Nav2 drives on.
+
+On Ubuntu 26.04 with ROS 2 Lyrical:
+
+```bash
+sudo apt install ros-lyrical-ros-gz ros-lyrical-navigation2 ros-lyrical-nav2-bringup ros-lyrical-pointcloud-to-laserscan
+colcon build --packages-up-to a3sys_myrobot_gazebo && source install/setup.bash
+ros2 launch a3sys_myrobot_gazebo myrobot_gazebo.launch.py                  # add software_gl:=true in a VM
+```
 
 ## Run the operation console in a terminal
 
