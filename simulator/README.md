@@ -62,7 +62,7 @@ simulator/
 
 ## Build the image
 
-**ROS 2 Lyrical port.** The images are now based on Ubuntu 26.04 with ROS 2 Lyrical and Gazebo Jetty. The WigDynamics plugin builds against Jetty by default and against Harmonic with `GZ_VERSION=harmonic`. These two images have not yet been built or flown on Lyrical: the A3Sys packages were tested, the simulator was not (see the pull request that brought the port). Expect to adjust the first build.
+**ROS 2 Lyrical port.** The images are now based on Ubuntu 26.04 with ROS 2 Lyrical and Gazebo Jetty. The WigDynamics plugin builds against Jetty by default and against Harmonic with `GZ_VERSION=harmonic`. These two images have not yet been built or flown on Lyrical: the A3Sys packages were tested, the simulator was not (see the pull request that brought the port). Expect to adjust the first build. To run without containers, see [Run natively on Ubuntu 26.04](#run-natively-on-ubuntu-2604).
 
 The simulator image is built on top of the development image of the repository root (`fms:latest`, see [../readme.md](../readme.md)), which already has ROS 2 Lyrical, MAVROS and the ArduPilot sources. Run both builds from the repository root:
 
@@ -71,7 +71,7 @@ podman build -t fms:latest .                                                  # 
 podman build -t airship-sim:latest -f simulator/Containerfile simulator
 ```
 
-The second build adds Gazebo Jetty (the Gazebo release paired with ROS 2 Lyrical; on Ubuntu 26.04 from the OSRF repository), wxPython and shapely from Ubuntu, JSBSim 1.3.3 (built from source), ArduPilot's Gazebo plugin (`ardupilot_gazebo`), and an ArduPlane SITL build for `sim_vehicle.py`. It takes about 15 minutes.
+The second build adds Gazebo Jetty (the Gazebo release paired with ROS 2 Lyrical, from the ROS packages `ros-lyrical-ros-gz`: the OSRF repository has no `gz-jetty` for Ubuntu 26.04 on arm64), wxPython and shapely from Ubuntu, JSBSim 1.3.3 (built from source), ArduPilot's Gazebo plugin (`ardupilot_gazebo`), and an ArduPlane SITL build for `sim_vehicle.py`. It takes about 15 minutes.
 
 ## Start the container
 
@@ -119,6 +119,66 @@ You get an `oper@airship-sim` prompt. The login shell sources `~/simulator/setup
   The files land in `~/Pictures/pictures` on the host.
 
 If Gazebo or the MAVProxy map cannot open a window, see [Troubleshooting](#troubleshooting).
+
+## Run natively on Ubuntu 26.04
+
+On an Ubuntu 26.04 machine (amd64 or arm64) the simulator runs without containers, and Gazebo opens its window on your own display. The steps follow the two Containerfiles and keep the paths that `setup.bash` expects (`~/fms/src/ardupilot`, `~/sim/ardupilot_gazebo`, `~/sim/build`). Gazebo Jetty comes from ROS 2 Lyrical (`ros-lyrical-ros-gz` and its `gz_*_vendor` packages): the OSRF repository has no `gz-jetty` for Ubuntu 26.04 on arm64. Sourcing `/opt/ros/lyrical/setup.bash` puts `gz` on `PATH` and gz-sim where CMake finds it; `setup.bash` does that for you when no ROS environment is active.
+
+**1. ROS 2 Lyrical, Gazebo Jetty, MAVROS and the system packages**
+
+```sh
+sudo apt install -y software-properties-common curl && sudo add-apt-repository -y universe
+V=$(curl -s https://api.github.com/repos/ros-infrastructure/ros-apt-source/releases/latest | grep -F tag_name | awk -F'"' '{print $4}')
+curl -L -o /tmp/ros2-apt-source.deb "https://github.com/ros-infrastructure/ros-apt-source/releases/download/$V/ros2-apt-source_$V.resolute_all.deb"
+sudo dpkg -i /tmp/ros2-apt-source.deb && sudo apt update
+sudo apt install -y ros-lyrical-desktop ros-dev-tools ros-lyrical-mavros ros-lyrical-ros-gz \
+    rapidjson-dev libopencv-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
+    gstreamer1.0-plugins-bad gstreamer1.0-libav gstreamer1.0-gl \
+    python3-tk python3-yaml python3-pytest default-jre-headless \
+    python3-wxgtk4.0 python3-shapely python3-numpy python3-pil cmake build-essential git
+sudo /opt/ros/lyrical/lib/mavros/install_geographiclib_datasets.sh
+```
+
+**2. JSBSim 1.3.3**
+
+```sh
+git clone --depth 1 --branch v1.3.3 https://github.com/JSBSim-Team/jsbsim.git /tmp/jsbsim
+cmake -S /tmp/jsbsim -B /tmp/jsbsim/build -DCMAKE_BUILD_TYPE=Release -DBUILD_PYTHON_MODULE=OFF -DBUILD_DOCS=OFF
+cmake --build /tmp/jsbsim/build --target JSBSim -j"$(nproc)"
+sudo install -m 755 /tmp/jsbsim/build/src/JSBSim /usr/local/bin/JSBSim
+```
+
+**3. ArduPilot and the ArduPlane SITL.** The prerequisites script makes a Python venv, `~/venv-ardupilot`, and activates it from `~/.profile`.
+
+```sh
+mkdir -p ~/fms/src && cd ~/fms
+vcs import --recursive --input <repository>/ros2/ros2.lyrical.repos src
+DO_AP_STM_ENV=0 SKIP_AP_EXT_ENV=1 SKIP_AP_COV_ENV=1 DO_PYTHON_VENV_ENV=1 \
+    src/ardupilot/Tools/environment_install/install-prereqs-ubuntu.sh -y
+. ~/.profile
+cd src/ardupilot && ./waf configure --board sitl && ./waf plane
+```
+
+The ArduPilot ROS 2 (DDS) build of the root Containerfile is optional: A3Sys talks to SITL over MAVLink (A3Sys-S runner) and MAVROS (FCS bridge).
+
+**4. ArduPilot's Gazebo plugin**
+
+```sh
+source /opt/ros/lyrical/setup.bash
+git clone --depth 1 https://github.com/ArduPilot/ardupilot_gazebo.git ~/sim/ardupilot_gazebo
+cd ~/sim/ardupilot_gazebo && GZ_VERSION=jetty cmake -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo
+cmake --build build -j"$(nproc)"
+```
+
+**5. Environment and run.** `run_gazebo.sh` builds the WigDynamics plugin on its first run.
+
+```sh
+echo 'source <repository>/simulator/setup.bash' >> ~/.bashrc && source ~/.bashrc
+<repository>/simulator/scripts/run_gazebo.sh                          # wig_ship, land-water-air world
+<repository>/simulator/scripts/run_gazebo.sh --world valle_gran_rey   # A-1 at Valle Gran Rey
+```
+
+Then fly the mission from the MAVProxy prompt as in [Run with Gazebo](#run-with-gazebo), with the mission files under `<repository>/simulator/missions/`. Without a GPU, OpenGL falls back to software rendering and Gazebo is slow: add `--no-cameras`. The A3Sys-S scenarios run as in [Run the A3Sys-S scenarios](#run-the-a3sys-s-scenarios), with `A3SYS_REPO=<repository>`; for the A3Sys ROS packages, see [`lyrical_pkg/README.md`](../lyrical_pkg/README.md).
 
 ## Run with Gazebo
 

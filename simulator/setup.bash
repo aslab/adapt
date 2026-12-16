@@ -3,6 +3,16 @@
 # Source it: `source simulator/setup.bash` (the airship-sim image does it in ~/.bashrc).
 # Override any of these variables before sourcing to use other locations.
 # ===========================================================================================
+# ROS 2 Lyrical carries Gazebo Jetty (ros-lyrical-ros-gz, the gz_*_vendor packages): sourcing
+# ROS puts `gz` on PATH and gz-sim on CMAKE_PREFIX_PATH. Source it here unless a ROS environment
+# is already active. ROS's setup.bash does not tolerate `set -u`, so lift it while sourcing.
+if [ -z "${AMENT_PREFIX_PATH:-}" ] && [ -f "/opt/ros/${ROS_DISTRO:-lyrical}/setup.bash" ]; then
+  case $- in *u*) _airship_had_u=1; set +u ;; *) _airship_had_u=0 ;; esac
+  source "/opt/ros/${ROS_DISTRO:-lyrical}/setup.bash"
+  [ "$_airship_had_u" = 1 ] && set -u
+  unset _airship_had_u
+fi
+
 export AIRSHIP_SIM_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 export ARDUPILOT_DIR="${ARDUPILOT_DIR:-$HOME/fms/src/ardupilot}"
 export ARDUPILOT_GAZEBO_DIR="${ARDUPILOT_GAZEBO_DIR:-$HOME/sim/ardupilot_gazebo}"
