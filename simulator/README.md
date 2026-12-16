@@ -134,7 +134,7 @@ sudo dpkg -i /tmp/ros2-apt-source.deb && sudo apt update
 sudo apt install -y ros-lyrical-desktop ros-dev-tools ros-lyrical-mavros ros-lyrical-ros-gz \
     rapidjson-dev libopencv-dev libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
     gstreamer1.0-plugins-bad gstreamer1.0-libav gstreamer1.0-gl \
-    python3-tk python3-yaml python3-pytest default-jre-headless \
+    python3-pip python3-tk python3-yaml python3-pytest default-jre-headless \
     python3-wxgtk4.0 python3-shapely python3-numpy python3-pil cmake build-essential git
 sudo /opt/ros/lyrical/lib/mavros/install_geographiclib_datasets.sh
 ```

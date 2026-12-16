@@ -1,5 +1,5 @@
 # ASLab-UPM - A3Sys v3 - ROS 2 interface definitions (BSD-3-Clause)
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.10)
 project(a3sys_interfaces)
 
 find_package(ament_cmake REQUIRED)
