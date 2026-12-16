@@ -1,11 +1,12 @@
 # ===========================================================================================
 # ASLab - Autonomous Systems Laboratory, Universidad Politecnica de Madrid (UPM)
 # Project : AIRSHIP (Horizon Europe GA 101096487)
-# System  : AIRSHIP simulator image: ArduPilot SITL (ArduPlane) + Gazebo Harmonic + JSBSim
+# System  : AIRSHIP simulator image: ArduPilot SITL (ArduPlane) + Gazebo Jetty + JSBSim
+#           on ROS 2 Lyrical Luth (Ubuntu 26.04)
 # Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
 # ===========================================================================================
 # Built on top of the development image of the repository root (Containerfile, tag fms:latest),
-# which already holds ROS 2 Humble, MAVROS and the ArduPilot sources in ~/fms/src/ardupilot.
+# which already holds ROS 2 Lyrical, MAVROS and the ArduPilot sources in ~/fms/src/ardupilot.
 #
 # Build (from the repository root):
 #   podman build -t fms:latest .
@@ -15,12 +16,16 @@ FROM ${BASE_IMAGE}
 
 ARG USERNAME=oper
 ARG JSBSIM_VERSION=v1.3.3
-ARG GZ_RELEASE=harmonic
+# Gazebo Jetty is the Gazebo release paired with ROS 2 Lyrical.
+ARG GZ_RELEASE=jetty
 
 USER root
 ENV DEBIAN_FRONTEND=noninteractive
 
-# Gazebo Harmonic (gz-sim8) from the OSRF repository, with the headers to build plugins.
+# Gazebo Jetty (gz-sim 10) from the OSRF repository, with the headers to build plugins.
+# wxPython (MAVProxy console and map) and shapely >= 2.1, numpy, Pillow (build_world_models.py)
+# are recent enough in Ubuntu 26.04, so they come from apt instead of pip; the ArduPilot venv
+# (~/venv-ardupilot) is made with --system-site-packages and sees them.
 RUN apt-get update && apt-get install -y --no-install-recommends \
         curl lsb-release gnupg ca-certificates cmake build-essential git \
     && curl -fsSL https://packages.osrfoundation.org/gazebo.gpg \
@@ -28,10 +33,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] http://packages.osrfoundation.org/gazebo/ubuntu-stable $(lsb_release -cs) main" \
         > /etc/apt/sources.list.d/gazebo-stable.list \
     && apt-get update && apt-get install -y --no-install-recommends \
-        gz-${GZ_RELEASE} libgz-sim8-dev rapidjson-dev libopencv-dev \
+        gz-${GZ_RELEASE} libgz-sim10-dev rapidjson-dev libopencv-dev \
         libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
         gstreamer1.0-plugins-bad gstreamer1.0-libav gstreamer1.0-gl \
-        libsecret-1-0 \
+        python3-wxgtk4.0 python3-shapely python3-numpy python3-pil \
     && rm -rf /var/lib/apt/lists/*
 
 # JSBSim flight dynamics (the standalone executable that ArduPilot SITL starts).
@@ -45,16 +50,6 @@ RUN git clone --depth 1 --branch ${JSBSIM_VERSION} https://github.com/JSBSim-Tea
 USER ${USERNAME}
 WORKDIR /home/${USERNAME}
 
-# wxPython >= 4.2.1 for the MAVProxy console and map: Ubuntu 22.04 ships 4.0.7, which MAVProxy
-# rejects on Python 3.10. Prebuilt wheel only (building it from source takes very long).
-# libsecret-1-0 (installed above) is the one runtime library it needs that the image lacks.
-RUN pip3 install --user --no-cache-dir --only-binary=wxPython \
-        -f https://extras.wxpython.org/wxPython4/extras/linux/gtk3/ubuntu-22.04/ "wxPython>=4.2.1"
-
-# scripts/build_world_models.py (meshes of the Valle Gran Rey port): shapely >= 2.1 for the
-# constrained triangulation along the coastline. Ubuntu 22.04 ships shapely 1.8.
-RUN pip3 install --user --no-cache-dir "shapely>=2.1" "numpy>=1.21" "Pillow>=9"
-
 # ArduPilot's Gazebo plugin (ArduPilotPlugin: the JSON link between Gazebo and SITL).
 RUN git clone --depth 1 https://github.com/ArduPilot/ardupilot_gazebo.git sim/ardupilot_gazebo \
     && cd sim/ardupilot_gazebo \
@@ -62,9 +57,12 @@ RUN git clone --depth 1 https://github.com/ArduPilot/ardupilot_gazebo.git sim/ar
     && cmake --build build -j"$(nproc)"
 
 # ArduPlane SITL binary used by sim_vehicle.py (waf build tree of the ArduPilot sources).
-RUN cd fms/src/ardupilot \
+# ~/.ardupilot_env activates the ArduPilot venv, which holds waf's Python dependencies
+# (on Ubuntu 26.04 they are no longer installed with pip --user).
+RUN /bin/bash -c "source ~/.ardupilot_env \
+    && cd fms/src/ardupilot \
     && ./waf configure --board sitl \
-    && ./waf plane
+    && ./waf plane"
 
 # The simulator folder of the repository is mounted at ~/simulator (see simulator/README.md);
 # its setup script is sourced by every interactive shell.

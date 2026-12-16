@@ -1,5 +1,5 @@
 # ===========================================================================================
-# AIRSHIP simulator - environment for ArduPilot SITL + Gazebo Harmonic + JSBSim.
+# AIRSHIP simulator - environment for ArduPilot SITL + Gazebo Jetty + JSBSim.
 # Source it: `source simulator/setup.bash` (the airship-sim image does it in ~/.bashrc).
 # Override any of these variables before sourcing to use other locations.
 # ===========================================================================================
@@ -8,7 +8,7 @@ export ARDUPILOT_DIR="${ARDUPILOT_DIR:-$HOME/fms/src/ardupilot}"
 export ARDUPILOT_GAZEBO_DIR="${ARDUPILOT_GAZEBO_DIR:-$HOME/sim/ardupilot_gazebo}"
 export AIRSHIP_SIM_BUILD="${AIRSHIP_SIM_BUILD:-$HOME/sim/build}"
 export AIRSHIP_SIM_RUN="${AIRSHIP_SIM_RUN:-$HOME/sim/run}"
-export GZ_VERSION="${GZ_VERSION:-harmonic}"
+export GZ_VERSION="${GZ_VERSION:-jetty}"   # Gazebo paired with ROS 2 Lyrical; harmonic also works
 
 # Home of the craft = origin of the Gazebo world: lat,lon,alt(m),heading(deg).
 # Keep it equal to <spherical_coordinates> in gazebo/worlds/wig_land_water_air.sdf.

@@ -25,7 +25,7 @@ SITL_PID=$!
 trap 'pkill -P $SITL_PID 2>/dev/null; kill $SITL_PID 2>/dev/null; pkill -f bin/arduplane 2>/dev/null; pkill -f JSBSim 2>/dev/null; true' EXIT
 sleep 5
 
-H="$REPO/humble_pkg"
+H="$REPO/lyrical_pkg"
 export PYTHONPATH="$H/a3sys:$H/a3sys_mockups:$H/applications/airship/a3sys_airship:$H/applications/airship/a3sys_airship_mockups${PYTHONPATH:+:$PYTHONPATH}"
 STATUS=0
 python3 -m a3sys_airship_mockups.sil --level "$LEVEL" --out "$OUT" "$@" 2>&1 | tee "$OUT/runner.log" || STATUS=$?

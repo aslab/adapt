@@ -20,13 +20,14 @@ Instructions for Claude Code when working in this repository.
 
 - A3Sys (Awareness, Anticipation and Adaptation System) is the autonomic layer
   for the AIRSHIP drone. It is built on the SysSelf metacontroller and runs on
-  ROS 2 Humble with ArduPilot SITL. See [readme.md](readme.md).
+  ROS 2 Lyrical Luth (Ubuntu 26.04) with ArduPilot SITL. See [readme.md](readme.md).
+  This repository (aslab/sas) is the Lyrical port of aslab/airship_a3sys (ROS 2 Humble).
 - Main folders:
-  - `humble_pkg/`: the ROS 2 Humble packages (a3sys, console, interfaces, mockups,
+  - `lyrical_pkg/`: the ROS 2 Lyrical packages (a3sys, console, interfaces, mockups,
     applications).
   - `model/`: system models (a3sys, airship, myrobot).
-  - `doc/`: documentation (A3Sys_*.md, OpsCon, D7.2 in Typst).
+  - Documentation (A3Sys_*.md, OpsCon, D7.2) stays in aslab/airship_a3sys, under `doc/`.
   - `tools/`: document conversion scripts.
   - `simulator/`: SITL simulator of the WIG craft. ArduPlane runs with either Gazebo
-    Harmonic (land-water-air world) or JSBSim. See
+    Jetty (land-water-air world) or JSBSim. See
     [simulator/README.md](simulator/README.md).

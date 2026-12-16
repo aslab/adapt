@@ -9,7 +9,7 @@ set -uo pipefail
 OUT_ROOT="${1:?output root}"; shift
 HERE="$(cd "$(dirname "$0")" && pwd)"
 REPO="${A3SYS_REPO:-$HOME/airship_a3sys}"
-H="$REPO/humble_pkg"
+H="$REPO/lyrical_pkg"
 export PYTHONPATH="$H/a3sys:$H/a3sys_mockups:$H/applications/airship/a3sys_airship:$H/applications/airship/a3sys_airship_mockups${PYTHONPATH:+:$PYTHONPATH}"
 mkdir -p "$OUT_ROOT"
 MATRIX=$(python3 -c "

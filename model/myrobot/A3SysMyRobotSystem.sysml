@@ -5,10 +5,10 @@
  * -------------------------------------------------------------------------------------------
  * File    : A3SysMyRobotSystem.sysml - package A3SysMyRobotSystem
  * Role    : MyRobot example application: structure and behaviour of the robot and of its
- *           supervision by A3Sys, as implemented in humble_pkg/applications/myrobot
+ *           supervision by A3Sys, as implemented in lyrical_pkg/applications/myrobot
  *           (application.py, ros_adapter.py; the mockups sim.py, harness.py, mockup_node.py,
  *           scenarios.py). Views in A3SysMyRobotViews.sysml. The self-model content is in
- *           A3SysMyRobot.sysml, whose layout belongs to humble_pkg/tools/yaml2sysml.py; the
+ *           A3SysMyRobot.sysml, whose layout belongs to lyrical_pkg/tools/yaml2sysml.py; the
  *           application interface is in A3SysMyRobotApplication.sysml.
  * Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
  * ===========================================================================================
