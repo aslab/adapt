@@ -1,0 +1,10 @@
+{
+  "files": {
+    "deployments/demo_hil.yaml": "c5dde23a0bc413a77008fe8f1600b316c34550cafd9d49bb6a53118eddd62380",
+    "deployments/demo_m.yaml": "5b1bd24e6acc2461724a326c1ab90083678e08977c1dd10ffd99406cb749f3b8",
+    "deployments/demo_soi.yaml": "8d32fe33806246c71e13d35a50a21d5f3ca52ad50eeb0bc3e10c9509222e2839",
+    "models/demo_application_model.yaml": "337870cf773ecfeb3561c60e81991d8111b71d3f8ff647cc14fa20ab7f396c91",
+    "models/demo_catalogue.yaml": "0ce5adfa914932e60c68cdd62986324c4437d54a70b6b1ed34a7ba1caec414ce"
+  },
+  "release": "1.0.0"
+}

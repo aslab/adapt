@@ -1,0 +1,41 @@
+@startuml D05_laptop
+!include _style.iuml
+left to right direction
+title D05 SAS-M Laptop  (SASArchitecture::Deployments::SASMLaptop, Mockups::MockupSuite)
+
+rectangle "sasM : SASMLaptop\nUbuntu 22.04 LTS, ROS 2 humble, networkConnected = false" as lap #F7F7F7 {
+  rectangle "console : SASControlConsole\nwith ScenarioPanel" as con
+  rectangle "core : SASCore" as core #FBF3E8
+  rectangle "mockups : MockupSuite" as mock #EEF4FB {
+    rectangle "activeStack : MockAutonomyStack\nACTIVE, control authority" as act
+    rectangle "shadowStack : MockAutonomyStack\nSHADOW, no control authority" as sh
+    rectangle "aig : MockAig" as aig
+    rectangle "fcs : MockFcs\nsame failsafes as the SITL" as fcs
+    rectangle "primaryHost, secondaryHost : MockHost" as hosts
+    rectangle "gcs : MockGcs" as gcs
+    rectangle "configurationGenerator : MockConfigurationGenerator\nconfigurationVerifier : MockConfigurationVerifier\ndefault PASSED" as gen
+    rectangle "sensors : MockSensors\nenvironment : MockEnvironment\ncraftModel : CraftKinematicEnergyModel" as world
+    rectangle "scenarioRunner : ScenarioRunner, seed\nfaultInjector : FaultInjector, enabled" as run
+  }
+}
+con -- core : ConsoleLink
+act --> core : diagnostics, environment,\nmission, validation
+aig --> core : power monitor
+fcs --> core : TelemetryLink
+hosts --> core : host status
+core --> act : LifecycleLink, CommandPathLink
+core --> sh : LifecycleLink
+core --> aig : LoadSwitchLink
+core --> gcs : SummaryLink
+gcs --> core : level change
+core -- gen : generationOut, verificationOut
+world --> act : sensor data
+act --> fcs : setpoints
+run ..> world : scripted faults
+note bottom of core
+  config: DEPLOY_M, ceiling L5, console loss L5,
+  DYNAMIC, fault injection enabled.
+  Mockups have the assumed interfaces of the AIRSHIP
+  systems (AS-03) and no flight dynamics (DP-03).
+end note
+@enduml

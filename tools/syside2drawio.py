@@ -24,11 +24,11 @@ How the Syside SVG is mapped:
 
 Usage:
   # one view, or all views under a name (each becomes NAME.drawio in DIR)
-  python3 tools/syside2drawio.py view "model/a3sys/*.sysml" "model/tank/*.sysml" \\
-      -n A3SysTankViews::Diagrams::TK01 -o build/tank-views
+  python3 tools/syside2drawio.py view "model/sas/*.sysml" "model/tank/*.sysml" \\
+      -n SASTankViews::Diagrams::TK01 -o build/tank-views
   # an element without a view
-  python3 tools/syside2drawio.py element "model/a3sys/*.sysml" \\
-      -n A3SysBehavior::AuthorityMachine::AuthorityLevelMachine -v state_transition \\
+  python3 tools/syside2drawio.py element "model/sas/*.sysml" \\
+      -n SASBehavior::AuthorityMachine::AuthorityLevelMachine -v state_transition \\
       -o build/D15.drawio
   # SVG files already drawn by syside viz (writes X.drawio next to X.svg, or in --out)
   python3 tools/syside2drawio.py convert build/tank-views/*.svg [--out DIR]

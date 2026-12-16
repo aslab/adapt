@@ -1,6 +1,6 @@
 @startuml TK09_component_states
 !include _style.iuml
-title TK09 Component State Machine  (A3SysTankSystem::Behavior::ComponentStateMachine)
+title TK09 Component State Machine  (SASTankSystem::Behavior::ComponentStateMachine)
 [*] --> working
 state "WORKING" as working
 state "DEGRADED\n(usable)" as degraded

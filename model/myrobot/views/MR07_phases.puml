@@ -1,6 +1,6 @@
 @startuml MR07_phases
 !include _style.iuml
-title MR07 Robot Phases  (A3SysMyRobotSystem::Behavior::RobotPhaseMachine)
+title MR07 Robot Phases  (SASMyRobotSystem::Behavior::RobotPhaseMachine)
 [*] --> parked
 state "parked\nPARKED, role IDLE" as parked
 state "navigating\nNAVIGATING" as navigating {

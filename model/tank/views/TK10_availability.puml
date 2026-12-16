@@ -1,6 +1,6 @@
 @startuml TK10_availability
 !include _style.iuml
-title TK10 Controller Availability and Demotion  (A3SysTankSystem::Behavior::ControllerAvailabilityMachine)
+title TK10 Controller Availability and Demotion  (SASTankSystem::Behavior::ControllerAvailabilityMachine)
 [*] --> available
 state "available" as available
 state "unavailable" as unavailable #FDECEA

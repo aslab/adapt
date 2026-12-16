@@ -1,6 +1,6 @@
 @startuml TK12_phases_cutout
 !include _style.iuml
-title TK12 Process Phases and Heater Cutout  (A3SysTankSystem::Behavior)
+title TK12 Process Phases and Heater Cutout  (SASTankSystem::Behavior)
 state "ProcessPhaseMachine" as PPM {
   [*] --> settling
   state "SETTLING" as settling

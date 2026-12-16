@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render every SysML v2 view of the A3Sys models with Syside, next to the PlantUML renders.
+"""Render every SysML v2 view of the SAS models with Syside, next to the PlantUML renders.
 
 The views folders (model/*/views) hold the PlantUML drawings made by hand for each view
 (X.puml and its X.svg, X.png and X.drawio). This script adds what Syside draws from the
@@ -22,7 +22,7 @@ Usage (from anywhere in the repository):
     python3 tools/syside_views.py --formats svg,drawio
 
 Each application model (myrobot, tank) is drawn together with the generic model
-(model/a3sys/*.sysml), which it builds on. Needs Syside 1.x with the viz command (syside on
+(model/sas/*.sysml), which it builds on. Needs Syside 1.x with the viz command (syside on
 the PATH, or the command named by the environment variable SYSIDE) and a licence.
 """
 from __future__ import annotations
@@ -42,9 +42,9 @@ sys.path.insert(0, str(HERE))
 import syside2drawio  # noqa: E402
 
 MODELS = {                      # model -> (views package, views file)
-    "a3sys": ("A3SysViews::Diagrams", "A3SysViews.sysml"),
-    "myrobot": ("A3SysMyRobotViews::Diagrams", "A3SysMyRobotViews.sysml"),
-    "tank": ("A3SysTankViews::Diagrams", "A3SysTankViews.sysml"),
+    "sas": ("SASViews::Diagrams", "SASViews.sysml"),
+    "myrobot": ("SASMyRobotViews::Diagrams", "SASMyRobotViews.sysml"),
+    "tank": ("SASTankViews::Diagrams", "SASTankViews.sysml"),
 }
 NOT_DIAGRAMS = ("asElementTable", "asTextualNotation")
 FORMATS = ("svg", "png", "drawio")
@@ -84,8 +84,8 @@ def syside() -> str:
 
 def draw(model: str, fmt: str, tmp: Path, quiet: bool) -> dict:
     """Run syside viz view once for a model; return {view ID: file}."""
-    files = [str(p) for p in sorted((REPO / "model" / "a3sys").glob("*.sysml"))]
-    if model != "a3sys":
+    files = [str(p) for p in sorted((REPO / "model" / "sas").glob("*.sysml"))]
+    if model != "sas":
         files += [str(p) for p in sorted((REPO / "model" / model).glob("*.sysml"))]
     out = tmp / f"{model}-{fmt}"
     out.mkdir()

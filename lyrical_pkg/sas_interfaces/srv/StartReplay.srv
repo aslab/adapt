@@ -1,0 +1,8 @@
+# L0 replay of a recorded SAS log (S10).
+string log_path
+---
+bool success
+int32 cycles
+int32 decisions_reproduced
+int32 decisions_differing
+string message

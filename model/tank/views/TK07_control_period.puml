@@ -1,6 +1,6 @@
 @startuml TK07_control_period
 !include _style.iuml
-title TK07 Control Period  (A3SysTankSystem::Behavior::ControlPeriod, every 1 s)
+title TK07 Control Period  (SASTankSystem::Behavior::ControlPeriod, every 1 s)
 start
 :sample : SampleTemperature;
 note right: measurement (2 s lag, noise)

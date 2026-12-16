@@ -1,6 +1,6 @@
 @startuml MR08_navigation_design
 !include _style.iuml
-title MR08 Navigation Design, R2 and R2t  (A3SysMyRobotSystem::Behavior::NavigationDesignMachine)
+title MR08 Navigation Design, R2 and R2t  (SASMyRobotSystem::Behavior::NavigationDesignMachine)
 [*] --> navLidar
 state "navLidar\nnav_lidar: lidar, amcl, nav2, base\nquality 0.9" as navLidar
 state "powerCycling\npdu_port_3 power-cycled,\nwaiting 4 s settle time" as powerCycling

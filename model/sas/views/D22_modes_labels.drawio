@@ -1,0 +1,104 @@
+<mxfile host="puml2drawio" type="device">
+  <diagram name="D22_modes_labels" id="D22_modes_labels">
+    <mxGraphModel dx="0" dy="0" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1751" pageHeight="615" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" value="AdaptationModeMachine, of the authority manager" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#F7F7F7;strokeColor=#999;strokeWidth=1.5;rounded=1;arcSize=6;absoluteArcSize=1;container=0;shape=folder;tabPosition=left;align=left;verticalAlign=top;spacingLeft=4;tabWidth=324;tabHeight=22;" vertex="1" parent="1">
+          <mxGeometry x="980.38" y="259.82" width="425.00" height="300.41" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;i&gt;«state»&lt;/i&gt;&lt;br&gt;static&lt;br&gt;STATIC; initial, and after any fault&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="998.10" y="294.82" width="192.56" height="59.03" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;i&gt;«state»&lt;/i&gt;&lt;br&gt;dynamic&lt;br&gt;DYNAMIC&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="1084.95" y="485.20" width="60.88" height="59.03" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;i&gt;«enum»&lt;/i&gt;&lt;br&gt;ConfigurationLabelKind&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;border:none;border-top:1px solid #333333;&quot;&gt;&lt;div style=&quot;text-align:center&quot;&gt;VERIFIED: in the configuration-controlled catalogue&lt;br&gt;NOT_VERIFIED: dynamic assembly built at run time&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="7.00" y="282.65" width="300.77" height="83.38" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="&lt;div style=&quot;text-align:center&quot;&gt;&lt;i&gt;«enum»&lt;/i&gt;&lt;br&gt;AdaptationModeKind&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;border:none;border-top:1px solid #333333;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;STATIC: only VERIFIED configurations&lt;br&gt;DYNAMIC: also NOT-VERIFIED, within the hard&lt;br&gt;constraints of P-3 and Table 10&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="691.54" y="274.48" width="271.69" height="99.72" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="&lt;div style=&quot;text-align:center&quot;&gt;LabelAdmissible&lt;br&gt;label, mode, level, deployment&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;border:none;border-top:1px solid #333333;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;VERIFIED: always, within the level&lt;br&gt;NOT_VERIFIED: only in DYNAMIC mode, and&lt;br&gt;at L5 only on DEPLOY_M and DEPLOY_SIL&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="369.84" y="71.58" width="259.09" height="99.72" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="&lt;div style=&quot;text-align:center&quot;&gt;PreApprovalAllowed&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;border:none;border-top:1px solid #333333;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;VERIFIED only; NOT-VERIFIED needs&lt;br&gt;case-by-case confirmation at L4&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="50.46" y="87.93" width="213.84" height="67.03" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="&lt;div style=&quot;text-align:center&quot;&gt;HardConstraintsSatisfied&lt;br&gt;for a DynamicAssembly&lt;/div&gt;&lt;hr style=&quot;margin:2px 0;border:none;border-top:1px solid #333333;&quot;&gt;&lt;div style=&quot;text-align:left&quot;&gt;1 withinLevelAndCeiling: P-1, P-8&lt;br&gt;2 noFcsChange: CO-01, CO-03&lt;br&gt;3 fcsOperable: AD-09&lt;br&gt;4 humanAuthorityKept: P-2&lt;br&gt;5 colregAndAwarenessKept: CO-06&lt;br&gt;6 dependenciesComplete&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="1337.54" y="47.07" width="207.70" height="148.75" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="&lt;div style=&quot;text-align:center&quot;&gt;DynamicAssembly&lt;br&gt;label NOT_VERIFIED, preApprovable false&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="1421.60" y="302.99" width="237.57" height="42.69" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="&lt;div style=&quot;text-align:center&quot;&gt;RuntimeOntology&lt;br&gt;assemblies of a run&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=4;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+          <mxGeometry x="1580.60" y="100.10" width="115.57" height="42.69" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="&lt;div style=&quot;text-align:left&quot;&gt;OpsCon Table 10, NOT-VERIFIED in DYNAMIC mode:&lt;br&gt;L1 would-have; L2 advised; L3 shadow stack;&lt;br&gt;L4 confirmed case by case, never pre-approved;&lt;br&gt;L5 only on mock and SIL deployments.&lt;/div&gt;" style="shape=note;size=10;html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FEFFDD;strokeColor=#181818;strokeWidth=0.5;rounded=0;align=left;verticalAlign=top;spacingLeft=4;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="342.65" y="284.64" width="313.47" height="77.39" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="" style="html=1;endArrow=none;dashed=1;strokeColor=#333333;strokeWidth=0.5;exitX=0.5000;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;" edge="1" parent="1" source="c12">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="499.38" y="284.64" as="sourcePoint" />
+            <mxPoint x="499.38" y="171.59" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c14" value="" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=none;startArrow=diamondThin;startFill=1;startSize=12;curved=1;exitX=0.3669;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5424;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c11" target="c10">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1623.01" y="153.97" as="sourcePoint" />
+            <mxPoint x="1550.45" y="302.71" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c15" value="checks" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;dashed=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.6748;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.4481;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c9" target="c10">
+          <mxGeometry relative="1" as="geometry" x="-0.0492">
+            <mxPoint x="18.05" y="-8.89" as="offset" />
+            <mxPoint x="1477.69" y="196.11" as="sourcePoint" />
+            <mxPoint x="1528.05" y="298.31" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c16" value="" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;dashed=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.1771;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.7475;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c7" target="c5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="415.72" y="171.59" as="sourcePoint" />
+            <mxPoint x="231.81" y="279.62" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c17" value="" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;dashed=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.8097;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.1878;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c7" target="c6">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="579.62" y="171.59" as="sourcePoint" />
+            <mxPoint x="742.58" y="271.39" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c18" value="" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;dashed=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.5000;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5000;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c8" target="c5">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="157.38" y="155.17" as="sourcePoint" />
+            <mxPoint x="157.38" y="277.28" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c19" value="DynamicModeRequest&lt;br&gt;CONSOLE, confirmed,&lt;br&gt;maxMode DYNAMIC" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.3361;exitY=1.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0000;entryY=0.2487;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c3" target="c4">
+          <mxGeometry relative="1" as="geometry" x="-0.2850">
+            <mxPoint x="50.38" y="17.17" as="offset" />
+            <mxPoint x="1062.83" y="354.13" as="sourcePoint" />
+            <mxPoint x="1079.97" y="499.88" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1028.38" y="455.20" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c20" value="StaticModeRequest from anyone;&lt;br&gt;InternalFault" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.9741;exitY=0.0000;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.6903;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c4" target="c3">
+          <mxGeometry relative="1" as="geometry" x="-0.1679">
+            <mxPoint x="100.59" y="0.00" as="offset" />
+            <mxPoint x="1144.25" y="484.77" as="sourcePoint" />
+            <mxPoint x="1131.02" y="357.79" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1161.38" y="455.20" />
+              <mxPoint x="1161.38" y="404.20" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c21" value="&lt;font style=&quot;font-size:14px&quot;&gt;D22 Adaptation Modes and Configuration Labels, OpsCon Table 10&amp;nbsp; (SASMetamodel, ModeMachine)&lt;/font&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;" vertex="1" parent="1">
+          <mxGeometry x="498.14" y="12.49" width="709.89" height="17.00" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,22 +1,22 @@
 # ===========================================================================================
 # ASLab - Autonomous Systems Laboratory, Universidad Politecnica de Madrid (UPM)
 # Project : AIRSHIP (Horizon Europe GA 101096487), tasks T7.2 and T7.3
-# System  : A3Sys v3 - container image (Podman) with ROS 2 Lyrical Luth (Ubuntu 26.04), the generic
-#           A3Sys packages, the console and the MyRobot and Tank examples
+# System  : SAS v3 - container image (Podman) with ROS 2 Lyrical Luth (Ubuntu 26.04), the generic
+#           SAS packages, the console and the MyRobot and Tank examples
 #           (lyrical_pkg/applications). Multi-arch: amd64 and arm64 (Apple silicon).
 # Baseline: A3Sys OpsCon v3.0 / SysML model v2 (tag a3sys-v2-baseline); CO-08, CO-09, CO-10
 # Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
 # ===========================================================================================
-# Build: podman build -t a3sys:3.0.0-lyrical -f Containerfile .
-# Test : podman run --rm a3sys:3.0.0-lyrical a3sys-test
-# Run  : podman run --rm -it a3sys:3.0.0-lyrical ros2 launch a3sys_myrobot_mockups myrobot_m.launch.py
+# Build: podman build -t sas:3.0.0-lyrical -f Containerfile .
+# Test : podman run --rm sas:3.0.0-lyrical sas-test
+# Run  : podman run --rm -it sas:3.0.0-lyrical ros2 launch sas_myrobot_mockups myrobot_m.launch.py
 ARG ROS_BASE_IMAGE=docker.io/library/ros:lyrical-ros-base
 FROM ${ROS_BASE_IMAGE}
 
 ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONDONTWRITEBYTECODE=1 \
     PIP_BREAK_SYSTEM_PACKAGES=1 \
-    A3SYS_WS=/opt/a3sys_ws
+    SAS_WS=/opt/sas_ws
 
 # Set to 0 to leave out the rqt GUI tools (smaller image, or a build without packages.ros.org).
 ARG WITH_RQT=1
@@ -37,11 +37,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
     && pip3 install --no-cache-dir owlready2==0.51
 
-WORKDIR ${A3SYS_WS}
-COPY a3sys_interfaces src/a3sys_interfaces
-COPY a3sys src/a3sys
-COPY a3sys_mockups src/a3sys_mockups
-COPY a3sys_console src/a3sys_console
+WORKDIR ${SAS_WS}
+COPY sas_interfaces src/sas_interfaces
+COPY sas src/sas
+COPY sas_mockups src/sas_mockups
+COPY sas_console src/sas_console
 # Application packages: observation, evaluation and reconfiguration of the supervised system
 COPY applications/myrobot src/applications/myrobot
 COPY applications/tank src/applications/tank
@@ -54,9 +54,9 @@ RUN . /opt/ros/${ROS_DISTRO}/setup.sh \
 # Owlready2 ships the Pellet and HermiT jars: no network is needed at run time (CO-10).
 RUN python3 -c "import owlready2" && java -version
 
-COPY container/a3sys-entrypoint.sh /usr/local/bin/a3sys-entrypoint
-COPY container/a3sys-test.sh /usr/local/bin/a3sys-test
-RUN chmod +x /usr/local/bin/a3sys-entrypoint /usr/local/bin/a3sys-test
+COPY container/sas-entrypoint.sh /usr/local/bin/sas-entrypoint
+COPY container/sas-test.sh /usr/local/bin/sas-test
+RUN chmod +x /usr/local/bin/sas-entrypoint /usr/local/bin/sas-test
 
-ENTRYPOINT ["/usr/local/bin/a3sys-entrypoint"]
+ENTRYPOINT ["/usr/local/bin/sas-entrypoint"]
 CMD ["bash"]

@@ -1,4 +1,4 @@
-' Shared style of the tank views (drawn after model/tank/A3SysTankViews.sysml)
+' Shared style of the tank views (drawn after model/tank/SASTankViews.sysml)
 skinparam shadowing false
 skinparam defaultFontName Helvetica
 skinparam defaultFontSize 12

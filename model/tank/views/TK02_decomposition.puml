@@ -1,9 +1,9 @@
 @startuml TK02_decomposition
 !include _style.iuml
-title TK02 Tank System Decomposition  (A3SysTankSystem::Structure)
+title TK02 Tank System Decomposition  (SASTankSystem::Structure)
 
 class "TankSupervisionContext" as Ctx <<part def>>
-class "A3SysCore" as Core <<part def>> {
+class "SASCore" as Core <<part def>> {
   application : TankApplication
 }
 class "TankOperationConsole" as Con <<part def>> {
@@ -60,7 +60,7 @@ class "ProcessCoordinator" as Coord <<part def>> {
   activeObjective
 }
 
-Ctx *-- "a3sys" Core
+Ctx *-- "sas" Core
 Ctx *-- "system" Sys
 Ctx *-- "console" Con
 Sys *-- "tank" Tank

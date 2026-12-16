@@ -1,9 +1,9 @@
 @startuml TK01_context
 !include _style.iuml
-title TK01 Tank Supervision Context  (A3SysTankSystem::Structure::TankSupervisionContext)
+title TK01 Tank Supervision Context  (SASTankSystem::Structure::TankSupervisionContext)
 left to right direction
 
-rectangle "a3sys : A3SysCore\n«part»\napplication : TankApplication\n(componentStates, processObserver)" as a3sys #FBF3E8 {
+rectangle "sas : SASCore\n«part»\napplication : TankApplication\n(componentStates, processObserver)" as sas #FBF3E8 {
   portin "diagnosticsIn : ~DiagnosticsPort" as dIn
   portin "missionIn : ~MissionPort" as mIn
   portin "measurementIn : ~TemperaturePort" as tIn

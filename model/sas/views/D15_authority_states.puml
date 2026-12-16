@@ -1,0 +1,50 @@
+@startuml D15_authority_states
+!include _style.iuml
+title D15 Authority Level State Machine, OpsCon Figure 5  (SASBehavior::AuthorityMachine::AuthorityLevelMachine)
+[*] --> off
+state "off\nSAS not running, no effects" as off
+state "initializing\nintegrity check, ceiling loaded,\neffect interfaces inactive" as init
+state "replay\nL0: recorded logs only" as replay
+state "fault\nno adaptations, effectors deactivated,\nbanner shows Fault; left only by restart" as fault
+state "live\nL1..L5, always within the ceiling" as live {
+  [*] --> l1
+  state "l1 Monitoring" as l1
+  state "l2 Advisory" as l2
+  state "l3 Shadow" as l3
+  state "l4 Supervised" as l4
+  state "l5 Autonomous" as l5
+  state "raising\nactivate interfaces,\nthen announce" as raising
+  state "lowering\ndeactivate interfaces, cancel\nconfirmations, then announce" as lowering
+  l1 --> raising : RaiseRequest\n[RaiseAdmissible]
+  l2 --> raising
+  l3 --> raising
+  l4 --> raising
+  raising --> l2 : [requested L2]
+  raising --> l3 : [L3]
+  raising --> l4 : [L4]
+  raising --> l5 : [L5]
+  l2 --> lowering : LowerRequest\n[LowerAdmissible]
+  l3 --> lowering
+  l4 --> lowering
+  l5 --> lowering
+  lowering --> l1 : [requested L1]
+  lowering --> l2 : [L2]
+  lowering --> l3 : [L3]
+  lowering --> l4 : [L4]
+}
+off --> init : StartRequest
+init --> live : ConfigurationValid
+init --> off : ConfigurationInvalid
+init --> replay : ReplayRequest
+replay --> off : ReplayFinished
+live --> fault : InternalFault
+live --> off : ShutdownRequest
+fault --> off : ShutdownRequest
+note right of live
+  RaiseAdmissible: source CONSOLE, confirmed,
+  above the current level, within the ceiling.
+  LowerAdmissible: any source, lower, not below L1.
+  Console loss, stale heartbeats and enforcement
+  violations become automatic LowerRequests.
+end note
+@enduml

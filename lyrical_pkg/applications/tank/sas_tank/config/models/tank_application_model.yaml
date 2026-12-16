@@ -1,0 +1,79 @@
+# ===========================================================================================
+# ASLab-UPM - SAS v3 - Application model (self-model ABox)
+# GENERATED - DO NOT EDIT. Edit the SysML source and regenerate:
+#   source   : model/tank/SASTank.sysml, item def TankApplicationModel
+#   generator: humble_pkg/tools/sysml2yaml.py (SA-02)
+# Illustrative content, to be agreed with the partners (TBD-05, TBD-06, TBD-07).
+# Configuration item: covered by config/release_manifest.json (AU-02, P-6); regenerate the
+# manifest after regenerating this file (sas_release <config_root> --write).
+# ===========================================================================================
+model: tank_application_model
+version: 1.0.0
+values:
+  safety: {weight: 1.0}
+  product_quality: {weight: 0.5}
+stakeholders:
+  plant_operator: [safety, product_quality]
+  process_owner: [product_quality]
+components:
+  temperature_sensor:
+    realizes: [temperature_sensing]
+  heater:
+    realizes: [heating]
+  controller_switch: {}
+  mpc_controller:
+    realizes: [temperature_control]
+  lqr_controller:
+    realizes: [temperature_control]
+  pid_controller:
+    realizes: [temperature_control]
+functions:
+  temperature_sensing:
+    default: probe
+    designs:
+      probe:
+        requires: [temperature_sensor]
+        quality: 1.0
+  heating:
+    default: electric_heater
+    designs:
+      electric_heater:
+        requires: [heater]
+        quality: 1.0
+  temperature_control:
+    default: control_mpc
+    designs:
+      control_mpc:
+        requires: [mpc_controller, controller_switch]
+        quality: 1.0
+      control_lqr:
+        requires: [lqr_controller, controller_switch]
+        quality: 0.8
+      control_pid:
+        requires: [pid_controller, controller_switch]
+        quality: 0.6
+    requirements: [temperature_tracking, preferred_controller]
+requirements:
+  temperature_tracking:
+    metric: tracking_error_c
+    op: LE
+    threshold: 3.0
+    doc: once regulating, the tank stays within 3 C of the set point
+    phases: [REGULATING]
+  preferred_controller: {metric: controller_quality_gap, op: LE, threshold: 0.0, doc: no better controller has been
+      healthy for restore_delay_s}
+  temperature_limit: {metric: tank_temperature_c, op: LE, threshold: 90.0, doc: the tank stays below 90 C (the hardware
+      cutout is at 95 C)}
+objectives:
+  maintain_temperature:
+    functions: [temperature_sensing, heating, temperature_control]
+    requirements: [temperature_limit]
+    values: [product_quality, safety]
+    fallbacks: [safe_hold]
+  safe_hold:
+    functions: [temperature_sensing]
+    values: [safety]
+    fallback: true
+parameters: {component_timeout_s: 2.0, restore_delay_s: 10.0, prediction_horizon_s: 60.0, capacity_j_per_k: 8000.0,
+  ua_w_per_k: 30.0, ambient_c: 20.0, heater_max_w: 3000.0}
+phase_roles: {SAFE_HOLD: COMPLETED}

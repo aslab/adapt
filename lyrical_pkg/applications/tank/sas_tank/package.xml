@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<!-- ASLab-UPM - SAS v3 - Tank example application -->
+<package format="3">
+  <name>sas_tank</name>
+  <version>1.0.0</version>
+  <description>SAS v3 - Tank, an example application of SAS: resilience of a tank temperature
+    controller by managing three redundant controllers (MPC, then LQR, then PID). A polymorphic
+    observe_state() for every component, the tank simulation, the controllers, the application,
+    its configuration items, scenarios with a headless regression, and a Textual operation console.
+    Plain Python: it needs no ROS at run time.</description>
+  <maintainer email="aslab@upm.es">ASLab-UPM</maintainer>
+  <license>BSD-3-Clause</license>
+  <url type="repository">https://github.com/aslab/airship_a3sys</url>
+
+  <depend>sas</depend>
+  <depend>sas_mockups</depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <!-- The console needs Textual (pip install textual); it has no rosdep key. -->
+
+  <test_depend>python3-pytest</test_depend>
+
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

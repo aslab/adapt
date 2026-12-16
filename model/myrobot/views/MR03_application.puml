@@ -1,10 +1,10 @@
 @startuml MR03_application
 !include _style.iuml
-title MR03 MyRobot Application Decomposition  (A3SysMyRobotSystem::Structure::MyRobotFullApplication)
+title MR03 MyRobot Application Decomposition  (SASMyRobotSystem::Structure::MyRobotFullApplication)
 
-class "MyRobotApplication\n(A3SysMyRobotApplication)" as app {
+class "MyRobotApplication\n(SASMyRobotApplication)" as app {
   name = myrobot
-  pluginSpec = a3sys_myrobot.application:MyRobotApplication
+  pluginSpec = sas_myrobot.application:MyRobotApplication
 }
 class "MyRobotFullApplication" as full
 class "scanObserver : LidarScanObserver" as so {
@@ -23,16 +23,16 @@ class "evaluator : RangeEvaluator" as ev {
   validate_trajectory, readiness
 }
 class "effectors" as eff {
-  reconfigureActive = /nav2/a3sys_reconfigure
-  reconfigureShadow = /nav2_shadow/a3sys_reconfigure
+  reconfigureActive = /nav2/sas_reconfigure
+  reconfigureShadow = /nav2_shadow/sas_reconfigure
   switchLoad = /pdu/switch_load
-  commandPath = /mission/a3sys_command
+  commandPath = /mission/sas_command
 }
 class "rosAdapter : MyRobotRosAdapter" as ra {
-  adapterSpec = a3sys_myrobot.ros_adapter:MyRobotRosAdapter
+  adapterSpec = sas_myrobot.ros_adapter:MyRobotRosAdapter
   subscribes /lidar/scan and /battery_state
 }
-class "A3SysCore\n(generic)" as core {
+class "SASCore\n(generic)" as core {
   diagnostics, mission, stack configuration
   self-model, catalogue, effect points
 }

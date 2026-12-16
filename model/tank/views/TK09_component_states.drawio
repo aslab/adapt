@@ -147,7 +147,7 @@
             <mxPoint x="510.68" y="514.88" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="c21" value="&lt;font style=&quot;font-size:14px&quot;&gt;TK09 Component State Machine&amp;nbsp; (A3SysTankSystem::Behavior::ComponentStateMachine)&lt;/font&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;" vertex="1" parent="1">
+        <mxCell id="c21" value="&lt;font style=&quot;font-size:14px&quot;&gt;TK09 Component State Machine&amp;nbsp; (SASTankSystem::Behavior::ComponentStateMachine)&lt;/font&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;" vertex="1" parent="1">
           <mxGeometry x="188.90" y="12.49" width="627.14" height="17.00" as="geometry" />
         </mxCell>
       </root>

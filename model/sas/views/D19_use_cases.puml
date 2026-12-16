@@ -1,0 +1,53 @@
+@startuml D19_use_cases
+!include _style.iuml
+left to right direction
+title D19 Use Cases  (SASScenarios::UseCases)
+
+actor "AutonomyStack" as stack
+actor "FlightControlSystem" as fcs
+actor "AigNetwork" as aig
+actor "MissionCommander" as mc
+actor "C2Operator" as c2o
+actor "SASControlConsole" as con
+actor "MissionDirector" as md
+actor "GroundControlStation" as gcs
+actor "PowerSystemDesigner" as psd
+actor "SASDeveloper" as dev
+actor "MockupSuite" as mock
+actor "Evaluator" as ev
+
+rectangle "subject sas : SASCore" {
+  usecase "OperateSAS\nSAS in operation over any deployment" as op
+  usecase "AssessSelf\nself-model reflects the craft, T7.2" as as
+  usecase "AnticipateThreats\nthreats reported before they materialise, T7.3" as at
+  usecase "AdaptWithinAuthority\nvalue preserved, each adaptation\nonly where the level permits, T7.3.3" as ad
+  usecase "ControlAuthority\nlevel always known, within the ceiling,\nraised by a human, lowered by anyone" as ca
+  usecase "ValidateForGuidance\ntrajectory and mission validation, T7.1 c" as vg
+  usecase "EstimatePowerDemand\nWIG mission phases, T7.3.2" as pd
+  usecase "DevelopOnLaptop\nSAS-M offline, SAS-S in simulation" as dl
+  usecase "EvaluateRun\nL0 replay, including A-1 logs" as er
+  usecase "TestWithFaultInjection\nagainst the ground truth, C-23" as tf
+}
+op ..> as : include
+op ..> at : include
+op ..> ad : include
+op ..> ca : include
+op ..> vg : include
+as -- stack
+as -- fcs
+as -- aig
+mc -- at
+c2o -- ad
+ad -- stack
+ca -- con
+md -- ca
+c2o -- ca
+ca -- gcs
+vg -- stack
+psd -- pd
+dev -- dl
+dl -- mock
+ev -- er
+dev -- tf
+ev -- tf
+@enduml

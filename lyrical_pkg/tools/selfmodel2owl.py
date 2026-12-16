@@ -2,19 +2,19 @@
 # ===========================================================================================
 # ASLab - Autonomous Systems Laboratory, Universidad Politecnica de Madrid (UPM)
 # Project : AIRSHIP (Horizon Europe GA 101096487), tasks T7.2 and T7.3
-# System  : A3Sys v3 - AIRSHIP Awareness, Anticipation and Adaptation System
+# System  : SAS v3 - Self-Adapting System
 # Baseline: A3Sys OpsCon v3.0 (5.3 b self-model as OWL ontology; 7.3 reasoners; SA-03)
 # Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
 # ===========================================================================================
-"""Export the OWL 2 ontology of an A3Sys self-model to a file, on demand.
+"""Export the OWL 2 ontology of an SAS self-model to a file, on demand.
 
-At start-up A3Sys builds an OWL 2 ontology from the self-model and the catalogue of a
-deployment configuration and checks it with Pellet or HermiT (a3sys.core.owl). That ontology
+At start-up SAS builds an OWL 2 ontology from the self-model and the catalogue of a
+deployment configuration and checks it with Pellet or HermiT (sas.core.owl). That ontology
 lives only in memory. This tool writes the same ontology to a file, for other uses: opening
 it in Protégé, querying it with SPARQL, citing it in a deliverable, or comparing releases.
 
-The axioms are exactly those of ``a3sys.core.owl.build_ontology``: the file is the ontology
-A3Sys checks for that deployment configuration. The tool only adds annotations, which do not
+The axioms are exactly those of ``sas.core.owl.build_ontology``: the file is the ontology
+SAS checks for that deployment configuration. The tool only adds annotations, which do not
 change what a reasoner infers: rdfs:label on every individual, rdfs:comment with the
 requirement's ``doc`` and the adaptation's ``reason``, and on the ontology a comment naming
 its source and owl:versionInfo with the model version and catalogue release.
@@ -24,11 +24,11 @@ elements of its deployment kind (ApplicationModel.restrict_to). The configuratio
 integrity-checked against the release manifest, as at start-up, unless --no-verify is given.
 
 Usage:
-    selfmodel2owl.py --config-package a3sys_myrobot --deployment myrobot_m [-o myrobot_m.owl]
-    selfmodel2owl.py --config-root <app_pkg>/config --deployment a3sys_m --check pellet
-    selfmodel2owl.py --config-package a3sys_myrobot --all --output-dir owl/
+    selfmodel2owl.py --config-package sas_myrobot --deployment myrobot_m [-o myrobot_m.owl]
+    selfmodel2owl.py --config-root <app_pkg>/config --deployment sas_m --check pellet
+    selfmodel2owl.py --config-package sas_myrobot --all --output-dir owl/
 
-Requirements: Owlready2 (0.51 in the A3Sys image); Java for --check.
+Requirements: Owlready2 (0.51 in the SAS image); Java for --check.
 Exit status: 0 written, 1 configuration error or inconsistent ontology, 2 usage error.
 """
 from __future__ import annotations
@@ -43,15 +43,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PKG_ROOT = os.path.normpath(os.path.join(HERE, '..'))
 
 try:
-    import a3sys.core.owl  # noqa: F401  (installed, or already on PYTHONPATH)
+    import sas.core.owl  # noqa: F401  (installed, or already on PYTHONPATH)
 except ImportError:
-    sys.path.insert(0, os.path.join(PKG_ROOT, 'a3sys'))
+    sys.path.insert(0, os.path.join(PKG_ROOT, 'sas'))
 
-from a3sys.core.catalogue import Catalogue, CatalogueError  # noqa: E402
-from a3sys.core.config import ConfigurationError, load_configuration  # noqa: E402
-from a3sys.core.levels import LEVEL_NAMES, Level  # noqa: E402
-from a3sys.core.owl import IRI, build_ontology, check_consistency, owlready_available  # noqa: E402
-from a3sys.core.selfmodel import ApplicationModel, ModelError  # noqa: E402
+from sas.core.catalogue import Catalogue, CatalogueError  # noqa: E402
+from sas.core.config import ConfigurationError, load_configuration  # noqa: E402
+from sas.core.levels import LEVEL_NAMES, Level  # noqa: E402
+from sas.core.owl import IRI, build_ontology, check_consistency, owlready_available  # noqa: E402
+from sas.core.selfmodel import ApplicationModel, ModelError  # noqa: E402
 
 FORMATS = ('rdfxml', 'ntriples')
 EXTENSIONS = {'rdfxml': '.owl', 'ntriples': '.nt'}
@@ -78,9 +78,9 @@ def deployments_in(config_root: str) -> List[str]:
 def annotate(onto, model: ApplicationModel, catalogue: Catalogue, config, source: str) -> None:
     """Labels and comments for human readers; no logical axioms."""
     onto.metadata.comment.append(
-        f'A3Sys self-model of {model.name}, deployment configuration {config.name} '
+        f'SAS self-model of {model.name}, deployment configuration {config.name} '
         f'({config.deployment}), generated from {source} by lyrical_pkg/tools/selfmodel2owl.py. '
-        f'Same axioms as the ontology A3Sys checks at start-up (a3sys.core.owl.build_ontology).')
+        f'Same axioms as the ontology SAS checks at start-up (sas.core.owl.build_ontology).')
     onto.metadata.versionInfo.append(
         f'model {model.version}; catalogue {catalogue.name} {catalogue.release}; release {config.release}')
     for individual in onto.individuals():
@@ -119,10 +119,10 @@ def export(config_root: str, deployment: str, output: str, fmt: str, check: Opti
 
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
-        description='Export the OWL 2 ontology A3Sys builds from a deployment configuration '
+        description='Export the OWL 2 ontology SAS builds from a deployment configuration '
                     '(self-model and catalogue).')
     source = parser.add_mutually_exclusive_group(required=True)
-    source.add_argument('--config-package', help='application package, e.g. a3sys_myrobot')
+    source.add_argument('--config-package', help='application package, e.g. sas_myrobot')
     source.add_argument('--config-root', help='config directory of an application package')
     which = parser.add_mutually_exclusive_group(required=True)
     which.add_argument('--deployment', help='deployment configuration name, e.g. myrobot_m')

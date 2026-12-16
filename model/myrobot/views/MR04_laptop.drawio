@@ -4,13 +4,13 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="c2" value="&lt;div style=&quot;text-align:left&quot;&gt;core : A3SysCore&lt;br&gt;node a3sys_core&lt;br&gt;application : MyRobotFullApplication&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FBF3E8;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+        <mxCell id="c2" value="&lt;div style=&quot;text-align:left&quot;&gt;core : SASCore&lt;br&gt;node sas_core&lt;br&gt;application : MyRobotFullApplication&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FBF3E8;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
           <mxGeometry x="812.26" y="163.78" width="225.49" height="69.03" as="geometry" />
         </mxCell>
-        <mxCell id="c3" value="&lt;div style=&quot;text-align:left&quot;&gt;mockups : RobotWorldMockup&lt;br&gt;node a3sys_myrobot_mockups (sim.py)&lt;br&gt;route 1500 m, start 200 m,&lt;br&gt;safe waypoint 100 m, 0.8 m/s&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#EEF4FB;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+        <mxCell id="c3" value="&lt;div style=&quot;text-align:left&quot;&gt;mockups : RobotWorldMockup&lt;br&gt;node sas_myrobot_mockups (sim.py)&lt;br&gt;route 1500 m, start 200 m,&lt;br&gt;safe waypoint 100 m, 0.8 m/s&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#EEF4FB;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
           <mxGeometry x="294.55" y="48.61" width="240.63" height="85.38" as="geometry" />
         </mxCell>
-        <mxCell id="c4" value="&lt;div style=&quot;text-align:left&quot;&gt;console : A3SysControlConsole&lt;br&gt;node a3sys_console (Tk)&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
+        <mxCell id="c4" value="&lt;div style=&quot;text-align:left&quot;&gt;console : SASControlConsole&lt;br&gt;node sas_console (Tk)&lt;/div&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;fillColor=#FFF;strokeColor=#333;strokeWidth=0.5;rounded=1;arcSize=6;absoluteArcSize=1;verticalAlign=top;spacingTop=9;spacingLeft=4;spacingRight=4;" vertex="1" parent="1">
           <mxGeometry x="1223.75" y="241.95" width="192.79" height="52.69" as="geometry" />
         </mxCell>
         <mxCell id="c5" value="developer" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;outlineConnect=0;fillColor=#F1F1F1;strokeColor=#181818;strokeWidth=0.5;rounded=0;" vertex="1" parent="1">
@@ -25,7 +25,7 @@
             <mxPoint x="414.87" y="134.21" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="c8" value="/lidar/scan, /battery_state,&lt;br&gt;/diagnostics, /a3sys/in/mission,&lt;br&gt;/a3sys/in/stack_configuration" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.5288;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.2053;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c3" target="c2">
+        <mxCell id="c8" value="/lidar/scan, /battery_state,&lt;br&gt;/diagnostics, /sas/in/mission,&lt;br&gt;/sas/in/stack_configuration" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.5288;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.2053;entryY=0.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c3" target="c2">
           <mxGeometry relative="1" as="geometry" x="-0.1165">
             <mxPoint x="6.19" y="-41.81" as="offset" />
             <mxPoint x="535.38" y="93.76" as="sourcePoint" />
@@ -35,7 +35,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="c9" value="/nav2/a3sys_reconfigure,&lt;br&gt;/nav2_shadow/a3sys_reconfigure,&lt;br&gt;/pdu/switch_load,&lt;br&gt;/mission/a3sys_command" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.0000;exitY=0.9419;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c2" target="c3">
+        <mxCell id="c9" value="/nav2/sas_reconfigure,&lt;br&gt;/nav2_shadow/sas_reconfigure,&lt;br&gt;/pdu/switch_load,&lt;br&gt;/mission/sas_command" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=0.0000;exitY=0.9419;exitDx=0;exitDy=0;exitPerimeter=0;entryX=1.0000;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c2" target="c3">
           <mxGeometry relative="1" as="geometry" x="-0.1588">
             <mxPoint x="4.47" y="-42.24" as="offset" />
             <mxPoint x="812.14" y="228.80" as="sourcePoint" />
@@ -59,7 +59,7 @@
             <mxPoint x="1223.57" y="268.30" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="c12" value="/a3sys_m/select_scenario,&lt;br&gt;/a3sys_m/inject_fault" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;dashed=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.3995;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0361;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c5" target="c3">
+        <mxCell id="c12" value="/sas_m/select_scenario,&lt;br&gt;/sas_m/inject_fault" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;rounded=0;endArrow=none;labelBackgroundColor=#FFFFFF;strokeColor=#333;strokeWidth=1;dashed=1;endArrow=block;endFill=1;endSize=7;startArrow=none;curved=1;exitX=1.0000;exitY=0.3995;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.0361;entryY=1.0000;entryDx=0;entryDy=0;entryPerimeter=0;" edge="1" parent="1" source="c5" target="c3">
           <mxGeometry relative="1" as="geometry" x="0.0355">
             <mxPoint x="-20.70" y="-41.76" as="offset" />
             <mxPoint x="62.70" y="253.80" as="sourcePoint" />
@@ -69,7 +69,7 @@
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="c13" value="&lt;font style=&quot;font-size:14px&quot;&gt;MR04 A3Sys-M of MyRobot&amp;nbsp; (A3SysMyRobotSystem::Structure::MyRobotMLaptop, launch myrobot_m)&lt;/font&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;" vertex="1" parent="1">
+        <mxCell id="c13" value="&lt;font style=&quot;font-size:14px&quot;&gt;MR04 SAS-M of MyRobot&amp;nbsp; (SASMyRobotSystem::Structure::MyRobotMLaptop, launch myrobot_m)&lt;/font&gt;" style="html=1;whiteSpace=nowrap;fontFamily=Helvetica;fontSize=12;text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;whiteSpace=nowrap;" vertex="1" parent="1">
           <mxGeometry x="359.57" y="12.49" width="706.39" height="17.00" as="geometry" />
         </mxCell>
       </root>

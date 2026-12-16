@@ -1,6 +1,6 @@
 @startuml TK09_observe_state
 !include _style.iuml
-title TK09 observe_state  (A3SysTankSystem::Behavior)
+title TK09 observe_state  (SASTankSystem::Behavior)
 
 package "observe_state(component, now) -> StateReport  (singledispatch)" as obs {
   class "ObserveState" as O <<abstract calc def>> {

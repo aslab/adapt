@@ -1,0 +1,69 @@
+# ===========================================================================================
+# ASLab-UPM - SAS v3 - Application model (self-model ABox)
+# GENERATED - DO NOT EDIT. Edit the SysML source and regenerate:
+#   source   : model/myrobot/SASMyRobot.sysml, item def MyRobotApplicationModel
+#   generator: humble_pkg/tools/sysml2yaml.py (SA-02)
+# Illustrative content, to be agreed with the partners (TBD-05, TBD-06, TBD-07).
+# Configuration item: covered by config/release_manifest.json (AU-02, P-6); regenerate the
+# manifest after regenerating this file (sas_release <config_root> --write).
+# ===========================================================================================
+model: my_robot_application_model
+version: 1.0.0
+values:
+  robot_integrity: {weight: 1.0}
+  exploration: {weight: 0.6}
+  efficiency: {weight: 0.3}
+stakeholders:
+  robotic_worker: [robot_integrity]
+  mine_worker: [exploration, efficiency]
+components:
+  lidar: {aig_node: pdu_port_3}
+  camera: {}
+  pointcloud_to_laserscan: {}
+  amcl: {}
+  nav2: {}
+  base: {flight_critical: true}
+  operator_link: {}
+functions:
+  navigation:
+    default: nav_lidar
+    designs:
+      nav_lidar:
+        requires: [lidar, amcl, nav2, base]
+        quality: 0.9
+      nav_camera:
+        requires: [camera, pointcloud_to_laserscan, amcl, nav2, base]
+        quality: 0.5
+    requirements: [pose_covariance]
+  operator_communication:
+    default: operator_radio
+    designs:
+      operator_radio:
+        requires: [operator_link]
+        quality: 1.0
+requirements:
+  pose_covariance:
+    metric: pose_cov_m
+    op: LE
+    threshold: 0.5
+    doc: pose uncertainty <= 0.5 m
+    phases: [NAVIGATING]
+  goal_reachable:
+    metric: goal_range_margin_m
+    op: GE
+    threshold: 0.0
+    doc: battery range above reserve covers the remaining distance (predicted)
+    phases: [NAVIGATING]
+    predicted: true
+objectives:
+  waypoints_goal:
+    functions: [navigation, operator_communication]
+    requirements: [goal_reachable]
+    values: [exploration, efficiency]
+    fallbacks: [safe_waypoint]
+  safe_waypoint:
+    functions: [navigation]
+    values: [robot_integrity]
+    fallback: true
+parameters: {component_timeout_s: 2.0, full_battery_range_m: 3000.0, battery_reserve_fraction: 0.1}
+phase_roles: {PARKED: IDLE, ARRIVED: COMPLETED}

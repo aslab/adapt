@@ -1,6 +1,6 @@
 @startuml TK05_selfmodel
 !include _style.iuml
-title TK05 Self-Model  (A3SysTank::TankApplicationModel)
+title TK05 Self-Model  (SASTank::TankApplicationModel)
 top to bottom direction
 
 package "values" {
