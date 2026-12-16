@@ -5410,7 +5410,7 @@ package SASTank_v3 {
              * (components, functions and designs, requirements, objectives, values, anticipation
              * parameters and the catalogue of verified adaptations). It is the source of the
              * configuration items tank_application_model.yaml and tank_catalogue.yaml, which
-             * lyrical_pkg/tools/sysml2yaml.py generates from it (SA-02).
+             * sas_model_tools.sysml2yaml generates from it (SA-02).
              */
             attribute modelName : String = "tank_application_model";
             attribute modelVersion : String = "1.0.0";
@@ -5620,7 +5620,7 @@ package SASTank_v3 {
         part def TankApplication :> SASArchitecture::Core::Application {
             doc
             /*
-             * The tank application (Python package lyrical_pkg/applications/tank). Observes every
+             * The tank application (Python package demos/tank). Observes every
              * component with observe_state() (WORKING, DEGRADED, ERROR, STALE, OFF, UNKNOWN; only
              * WORKING and DEGRADED are usable) and demotes a controller that was replaced while it
              * failed to track the set point until it is repaired; derives the tracking error and

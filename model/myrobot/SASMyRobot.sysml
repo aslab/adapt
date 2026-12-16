@@ -6,7 +6,7 @@
  * File    : SASMyRobot.sysml - package SASMyRobot
  * Role    : SAS applied to MyRobot: the generic SAS model plus the application-
  *           specific content, source of the SAS self-model configuration items (SA-02).
- * Layout  : canonical layout of lyrical_pkg/tools/yaml2sysml.py. Edit by hand in the same
+ * Layout  : canonical layout of sas_model_tools.yaml2sysml. Edit by hand in the same
  *           style, or through yaml2sysml.py proposals; then run sysml2yaml.py (A3Sys 09).
  * Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
  * ===========================================================================================
@@ -39,7 +39,7 @@ package SASMyRobot {
          * (components, functions and designs, requirements, objectives, values, anticipation
          * parameters and the catalogue of verified adaptations). It is the source of the
          * configuration items my_robot_application_model.yaml and my_robot_catalogue.yaml, which
-         * lyrical_pkg/tools/sysml2yaml.py generates from it (SA-02).
+         * sas_model_tools.sysml2yaml generates from it (SA-02).
          */
         attribute modelName : String = "my_robot_application_model";
         attribute modelVersion : String = "1.0.0";

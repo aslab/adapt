@@ -5,10 +5,10 @@
  * -------------------------------------------------------------------------------------------
  * File    : SASMyRobotSystem.sysml - package SASMyRobotSystem
  * Role    : MyRobot example application: structure and behaviour of the robot and of its
- *           supervision by SAS, as implemented in lyrical_pkg/applications/myrobot
+ *           supervision by SAS, as implemented in demos/myrobot
  *           (application.py, ros_adapter.py; the mockups sim.py, harness.py, mockup_node.py,
  *           scenarios.py). Views in SASMyRobotViews.sysml. The self-model content is in
- *           SASMyRobot.sysml, whose layout belongs to lyrical_pkg/tools/yaml2sysml.py; the
+ *           SASMyRobot.sysml, whose layout belongs to sas_model_tools.yaml2sysml; the
  *           application interface is in SASMyRobotApplication.sysml.
  * Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
  * ===========================================================================================

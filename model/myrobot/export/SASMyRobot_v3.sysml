@@ -5410,7 +5410,7 @@ package SASMyRobot_v3 {
              * (components, functions and designs, requirements, objectives, values, anticipation
              * parameters and the catalogue of verified adaptations). It is the source of the
              * configuration items my_robot_application_model.yaml and my_robot_catalogue.yaml, which
-             * lyrical_pkg/tools/sysml2yaml.py generates from it (SA-02).
+             * sas_model_tools.sysml2yaml generates from it (SA-02).
              */
             attribute modelName : String = "my_robot_application_model";
             attribute modelVersion : String = "1.0.0";
@@ -5601,7 +5601,7 @@ package SASMyRobot_v3 {
         part def MyRobotApplication :> SASArchitecture::Core::Application {
             doc
             /*
-             * The MyRobot application (ROS 2 packages lyrical_pkg/applications/myrobot). Observes
+             * The MyRobot application (ROS 2 packages demos/myrobot). Observes
              * the raw LiDAR scan (all-zero or invalid scans make the LiDAR unavailable, as the
              * SysSelf observer does) and the battery state; evaluates the battery range against
              * the distances to the goal and to the safe waypoint; binds the effect points to the

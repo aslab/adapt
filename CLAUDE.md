@@ -12,12 +12,17 @@ Instructions for Claude Code when working in this repository.
   SITL, JSBSim, the WIG craft) were removed here and stay in aslab/airship_a3sys. This
   repository keeps the generic SAS and two applications: MyRobot (a Nav2 mobile robot)
   and Tank (a heated tank with redundant controllers).
-- Main folders:
-  - `lyrical_pkg/`: the ROS 2 Lyrical packages (sas, console, interfaces, mockups,
-    applications/myrobot, applications/tank).
-  - `model/`: SysML v2 models (sas, myrobot, tank).
-  - Documentation (A3Sys_*.md, OpsCon, D7.2) stays in aslab/airship_a3sys, under `doc/`.
-  - `tools/`: document conversion scripts.
+- Layout follows ROS 2 conventions (see [doc/SAS-01 Folder Structure.md](doc/SAS-01%20Folder%20Structure.md)):
+  the repository is cloned into `<ws>/src/sas` and built from `<ws>`; never build inside it.
+  - `model/`: SysML v2 models (sas, myrobot, tank). The source of truth (MBSE): the
+    self-model YAML under `demos/*/*/config/models/` is generated from it.
+  - `sas/`, `sas_interfaces/`, `sas_console/`, `sas_mockups/`: the reusable SAS packages.
+  - `sas_model_tools/`: sysml2yaml, yaml2sysml, selfmodel2owl (console scripts `sas_*`).
+  - `demos/myrobot/`, `demos/tank/`: the demo application packages.
+  - `docker/`: the SAS image (`podman build -f docker/Containerfile .` from the top folder).
+  - `doc/`: SAS documents of this repository (SAS-NN). The A3Sys documents (A3Sys_*.md,
+    OpsCon v3, D7.2) stay in aslab/airship_a3sys, under `doc/`.
+  - `tools/`: repository tools (document conversion, licence audit).
   - `simulator/`: Gazebo Jetty scaffolding (setup.bash, run_gazebo.sh, container image).
     See [simulator/README.md](simulator/README.md).
 - Release manifests hash the configuration items byte for byte: never edit files under

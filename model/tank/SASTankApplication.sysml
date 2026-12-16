@@ -5,8 +5,8 @@
  * -------------------------------------------------------------------------------------------
  * File    : SASTankApplication.sysml - package SASTankApplication
  * Role    : Tank example application: the application interface (observation, evaluation,
- *           effector binding) of the Python package lyrical_pkg/applications/tank.
- *           Kept apart from SASTank.sysml, whose layout belongs to lyrical_pkg/tools/yaml2sysml.py.
+ *           effector binding) of the Python package demos/tank.
+ *           Kept apart from SASTank.sysml, whose layout belongs to sas_model_tools.yaml2sysml.
  * Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
  * ===========================================================================================
  */
@@ -41,7 +41,7 @@ package SASTankApplication {
     part def TankApplication :> SASArchitecture::Core::Application {
         doc
         /*
-         * The tank application (Python package lyrical_pkg/applications/tank). Observes every
+         * The tank application (Python package demos/tank). Observes every
          * component with observe_state() (WORKING, DEGRADED, ERROR, STALE, OFF, UNKNOWN; only
          * WORKING and DEGRADED are usable) and demotes a controller that was replaced while it
          * failed to track the set point until it is repaired; derives the tracking error and
