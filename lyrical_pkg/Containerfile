@@ -2,14 +2,14 @@
 # ASLab - Autonomous Systems Laboratory, Universidad Politecnica de Madrid (UPM)
 # Project : AIRSHIP (Horizon Europe GA 101096487), tasks T7.2 and T7.3
 # System  : A3Sys v3 - container image (Podman) with ROS 2 Lyrical Luth (Ubuntu 26.04), the generic
-#           A3Sys packages, the console, the A-1 application and the MyRobot example
+#           A3Sys packages, the console and the MyRobot and Tank examples
 #           (lyrical_pkg/applications). Multi-arch: amd64 and arm64 (Apple silicon).
 # Baseline: A3Sys OpsCon v3.0 / SysML model v2 (tag a3sys-v2-baseline); CO-08, CO-09, CO-10
 # Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
 # ===========================================================================================
 # Build: podman build -t a3sys:3.0.0-lyrical -f Containerfile .
 # Test : podman run --rm a3sys:3.0.0-lyrical a3sys-test
-# Run  : podman run --rm -it a3sys:3.0.0-lyrical ros2 launch a3sys_airship_mockups a3sys_m.launch.py
+# Run  : podman run --rm -it a3sys:3.0.0-lyrical ros2 launch a3sys_myrobot_mockups myrobot_m.launch.py
 ARG ROS_BASE_IMAGE=docker.io/library/ros:lyrical-ros-base
 FROM ${ROS_BASE_IMAGE}
 
@@ -43,11 +43,11 @@ COPY a3sys src/a3sys
 COPY a3sys_mockups src/a3sys_mockups
 COPY a3sys_console src/a3sys_console
 # Application packages: observation, evaluation and reconfiguration of the supervised system
-COPY applications/airship src/applications/airship
 COPY applications/myrobot src/applications/myrobot
+COPY applications/tank src/applications/tank
 COPY tools tools
 
-# Every dependency is installed above; ardupilot_msgs / mavros_msgs are optional (a3sys_airship fcs_bridge).
+# Every dependency is installed above.
 RUN . /opt/ros/${ROS_DISTRO}/setup.sh \
     && colcon build --event-handlers console_direct-
 

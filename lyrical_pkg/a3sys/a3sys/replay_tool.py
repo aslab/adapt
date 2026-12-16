@@ -16,7 +16,7 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('log', help='A3Sys JSON-lines log')
     parser.add_argument('--deployment', required=True, help='deployment configuration name')
-    parser.add_argument('--config-package', default='', help='application package holding config/ (e.g. a3sys_airship)')
+    parser.add_argument('--config-package', default='', help='application package holding config/ (e.g. a3sys_myrobot)')
     parser.add_argument('--config-root', default='', help='config directory (instead of --config-package)')
     parser.add_argument('--out', default='', help='directory of the replay log')
     args = parser.parse_args(argv)

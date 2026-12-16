@@ -6,7 +6,7 @@
   <version>3.0.0</version>
   <description>A3Sys generic headless harness: closed loop of the A3Sys core with a mockup world in
     simulated time, scenario definition and the headless scenario runner. The mockup worlds and
-    scenarios of each application are in the application's mockup package (A-1: a3sys_airship_mockups).</description>
+    scenarios of each application are in the application's mockup package (e.g. a3sys_myrobot_mockups).</description>
   <maintainer email="aslab@upm.es">ASLab-UPM</maintainer>
   <license>BSD-3-Clause</license>
 

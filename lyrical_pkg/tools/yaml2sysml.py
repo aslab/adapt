@@ -8,7 +8,7 @@
 # ===========================================================================================
 """Reverse engineering of the A3Sys self-model: YAML -> SysML, as recommendations.
 
-The SysML application model (model/airship/A3SysAirShip.sysml) is the source of the YAML
+The SysML application model (e.g. model/myrobot/A3SysMyRobot.sysml) is the source of the YAML
 self-model, which sysml2yaml.py generates. This tool goes the other way, for the cases where
 the content was changed in YAML (a trial on the bench, a partner's proposal, a first model
 of a new system). It never changes the SysML silently:
@@ -28,7 +28,7 @@ Canonical layout: the file this tool renders. Keeping the SysML file in it (edit
 in the same style, or through ``--apply``) keeps proposals small and ``--apply`` possible.
 
 Usage:
-  yaml2sysml.py                                   recommend changes (A-1 defaults)
+  yaml2sysml.py                                   recommend changes (MyRobot defaults)
   yaml2sysml.py --proposal /tmp/proposed.sysml    also write the proposed file
   yaml2sysml.py --apply                           apply, if the SysML is canonical
   yaml2sysml.py --check-canonical                 is the SysML file in canonical layout?
@@ -50,11 +50,11 @@ import sysml2yaml  # noqa: E402
 from sysml2yaml import PHASE_BASE, REPO, PhaseEnum, SysmlSubsetError  # noqa: E402
 
 DEFAULT_MODEL = sysml2yaml.DEFAULT_MODEL
-DEFAULT_APP = os.path.join(sysml2yaml.DEFAULT_OUTPUT, 'a1_application_model.yaml')
-DEFAULT_CAT = os.path.join(sysml2yaml.DEFAULT_OUTPUT, 'a1_catalogue.yaml')
-DEFAULT_PACKAGE = 'A3SysAirShip'
-DEFAULT_DEFINITION = 'A1ApplicationModel'
-DEFAULT_PHASE_ENUM = 'FlightPhaseKind'
+DEFAULT_APP = os.path.join(sysml2yaml.DEFAULT_OUTPUT, 'my_robot_application_model.yaml')
+DEFAULT_CAT = os.path.join(sysml2yaml.DEFAULT_OUTPUT, 'my_robot_catalogue.yaml')
+DEFAULT_PACKAGE = 'A3SysMyRobot'
+DEFAULT_DEFINITION = sysml2yaml.DEFAULT_DEFINITION
+DEFAULT_PHASE_ENUM = 'RobotPhaseKind'
 
 OP = {'LE': 'AT_MOST', 'GE': 'AT_LEAST'}
 SECTIONS = ('values', 'stakeholders', 'components', 'functions', 'requirements', 'failsafes',
@@ -356,10 +356,8 @@ class Renderer:
                  f'{I3}attribute :>> releaseTag = {literal(str(cat["release"]))};', ''] +
                 sum(([a, ''] for a in adaptations), [])[:-1] + [f'{I2}}}'])
 
-        if package == DEFAULT_PACKAGE:
-            system = 'AIRSHIP A-1'
-        else:                               # A3SysMyRobot -> MyRobot
-            system = package[5:] if package.startswith('A3Sys') and len(package) > 5 else package
+        # A3SysMyRobot -> MyRobot
+        system = package[5:] if package.startswith('A3Sys') and len(package) > 5 else package
         head = [
             '/*',
             ' * ===========================================================================================',
@@ -371,8 +369,7 @@ class Renderer:
             ' *           specific content, source of the A3Sys self-model configuration items (SA-02).',
             ' * Layout  : canonical layout of lyrical_pkg/tools/yaml2sysml.py. Edit by hand in the same',
             ' *           style, or through yaml2sysml.py proposals; then run sysml2yaml.py (A3Sys 09).',
-        ] + ([' * Content : illustrative, to be agreed with the partners (TBD-05, TBD-06, TBD-07).']
-             if package == DEFAULT_PACKAGE else []) + [
+        ] + [
             ' * Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.',
             ' * ===========================================================================================',
             ' */',

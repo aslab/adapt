@@ -1,66 +1,33 @@
 # ===========================================================================================
 # ASLab - Autonomous Systems Laboratory, Universidad Politecnica de Madrid (UPM)
-# Project : AIRSHIP (Horizon Europe GA 101096487)
-# System  : AIRSHIP simulator image: ArduPilot SITL (ArduPlane) + Gazebo Jetty + JSBSim
-#           on ROS 2 Lyrical Luth (Ubuntu 26.04)
+# System  : SAS simulator image: Gazebo Jetty on ROS 2 Lyrical Luth (Ubuntu 26.04)
 # Copyright (c) 2026 Universidad Politecnica de Madrid. BSD-3-Clause license.
 # ===========================================================================================
-# Built on top of the development image of the repository root (Containerfile, tag fms:latest),
-# which already holds ROS 2 Lyrical, MAVROS and the ArduPilot sources in ~/fms/src/ardupilot.
-#
 # Build (from the repository root):
-#   podman build -t fms:latest .
-#   podman build -t airship-sim:latest -f simulator/Containerfile simulator
-ARG BASE_IMAGE=localhost/fms:latest
-FROM ${BASE_IMAGE}
+#   podman build -t sas-sim:latest -f simulator/Containerfile simulator
+ARG ROS_BASE_IMAGE=docker.io/library/ros:lyrical-ros-base
+FROM ${ROS_BASE_IMAGE}
 
 ARG USERNAME=oper
-ARG JSBSIM_VERSION=v1.3.3
-# Gazebo Jetty is the Gazebo release paired with ROS 2 Lyrical.
-ARG GZ_RELEASE=jetty
-
-USER root
 ENV DEBIAN_FRONTEND=noninteractive
 
 # Gazebo Jetty (gz-sim 10) as packaged by ROS 2 Lyrical (ros-lyrical-ros-gz and the gz_*_vendor
 # packages, under /opt/ros/lyrical/opt): the OSRF repository has no gz-jetty for Ubuntu 26.04
 # (resolute) on arm64. Sourcing /opt/ros/lyrical/setup.bash puts gz and gz-sim on the paths.
-# wxPython (MAVProxy console and map) and shapely >= 2.1, numpy, Pillow (build_world_models.py)
-# are recent enough in Ubuntu 26.04, so they come from apt instead of pip; the ArduPilot venv
-# (~/venv-ardupilot) is made with --system-site-packages and sees them.
+# cmake and build-essential build Gazebo plugins of the simulator, if it has any.
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        ca-certificates cmake build-essential git \
-        ros-${ROS_DISTRO}-ros-gz rapidjson-dev libopencv-dev \
-        libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev \
-        gstreamer1.0-plugins-bad gstreamer1.0-libav gstreamer1.0-gl \
-        python3-wxgtk4.0 python3-shapely python3-numpy python3-pil \
+        ca-certificates cmake build-essential git sudo \
+        ros-${ROS_DISTRO}-ros-gz \
     && rm -rf /var/lib/apt/lists/*
 
-# JSBSim flight dynamics (the standalone executable that ArduPilot SITL starts).
-RUN git clone --depth 1 --branch ${JSBSIM_VERSION} https://github.com/JSBSim-Team/jsbsim.git /tmp/jsbsim \
-    && cmake -S /tmp/jsbsim -B /tmp/jsbsim/build -DCMAKE_BUILD_TYPE=Release \
-        -DBUILD_PYTHON_MODULE=OFF -DBUILD_DOCS=OFF \
-    && cmake --build /tmp/jsbsim/build --target JSBSim -j"$(nproc)" \
-    && install -m 755 /tmp/jsbsim/build/src/JSBSim /usr/local/bin/JSBSim \
-    && rm -rf /tmp/jsbsim
+# A user with sudo, as in the development containers; initcnt keeps the container alive.
+COPY --chmod=755 initcnt /usr/bin/initcnt
+RUN (id -u ${USERNAME} >/dev/null 2>&1 || useradd -m -s /bin/bash ${USERNAME}) \
+    && echo "${USERNAME} ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/${USERNAME} \
+    && chmod 0440 /etc/sudoers.d/${USERNAME}
 
 USER ${USERNAME}
 WORKDIR /home/${USERNAME}
-
-# ArduPilot's Gazebo plugin (ArduPilotPlugin: the JSON link between Gazebo and SITL).
-RUN git clone --depth 1 https://github.com/ArduPilot/ardupilot_gazebo.git sim/ardupilot_gazebo \
-    && /bin/bash -c "source /opt/ros/${ROS_DISTRO}/setup.bash \
-        && cd sim/ardupilot_gazebo \
-        && GZ_VERSION=${GZ_RELEASE} cmake -B build -DCMAKE_BUILD_TYPE=RelWithDebInfo \
-        && cmake --build build -j\"\$(nproc)\""
-
-# ArduPlane SITL binary used by sim_vehicle.py (waf build tree of the ArduPilot sources).
-# ~/.ardupilot_env activates the ArduPilot venv, which holds waf's Python dependencies
-# (on Ubuntu 26.04 they are no longer installed with pip --user).
-RUN /bin/bash -c "source ~/.ardupilot_env \
-    && cd fms/src/ardupilot \
-    && ./waf configure --board sitl \
-    && ./waf plane"
 
 # The simulator folder of the repository is mounted at ~/simulator (see simulator/README.md);
 # its setup script is sourced by every interactive shell.

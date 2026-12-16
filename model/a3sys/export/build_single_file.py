@@ -14,12 +14,8 @@
 
 Targets:
 
-  a3sys    model/a3sys/export/AirShip_A3Sys_v3.sysml: the generic A3Sys model (model/a3sys/: the
-           packages imported by A3Sys.sysml) and the A-1 self-model and application interface
-           (A3SysAirShip, A3SysAirShipApplication).
-  airship  model/airship/export/A3SysAirShip_v3.sysml: the generic A3Sys model and the complete
-           A-1 application (A3SysAirShip, A3SysAirShipApplication, A3SysAirShipSystem,
-           A3SysAirShipViews).
+  a3sys    model/a3sys/export/A3Sys_v3.sysml: the generic A3Sys model alone (model/a3sys/: the
+           packages imported by A3Sys.sysml).
   myrobot  model/myrobot/export/A3SysMyRobot_v3.sysml: the generic A3Sys model and the complete
            MyRobot example (A3SysMyRobot, ...Application, ...System, ...Views).
   tank     model/tank/export/A3SysTank_v3.sysml: the generic A3Sys model and the complete tank
@@ -32,7 +28,7 @@ Qualified references such as A3SysBehavior::AutonomicCycle still resolve, becaus
 A3SysBehavior is found in the enclosing namespace. The ASLab header of each file is dropped; the
 root header is kept. `expose A3Sys::**` becomes `expose <root>::**`.
 
-Usage: python3 model/a3sys/export/build_single_file.py [all|a3sys|airship|myrobot|tank ...]
+Usage: python3 model/a3sys/export/build_single_file.py [all|a3sys|myrobot|tank ...]
        (default: all)
 """
 import re
@@ -56,11 +52,7 @@ def app_packages(prefix: str) -> list[str]:
 
 # target: (root package, output file, application folder, application packages, description)
 TARGETS = {
-    "a3sys": ("AirShip_A3Sys_v3", EXPORT, "airship",
-              ["A3SysAirShip", "A3SysAirShipApplication"], None),
-    "airship": ("A3SysAirShip_v3", MODEL / "airship" / "export", "airship",
-                app_packages("A3SysAirShip"),
-                "A3Sys applied to AIRSHIP A-1, a wing-in-ground-effect craft (ekranoplan)"),
+    "a3sys": ("A3Sys_v3", EXPORT, "a3sys", [], None),
     "myrobot": ("A3SysMyRobot_v3", MODEL / "myrobot" / "export", "myrobot",
                 app_packages("A3SysMyRobot"),
                 "A3Sys applied to the MyRobot example (A3Sys 09)"),

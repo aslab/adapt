@@ -9,7 +9,7 @@ This folder holds the ROS 2 Lyrical Luth implementation of the AIRSHIP Awareness
 
 ## Packages
 
-The packages are split into **generic A3Sys packages**, which know nothing about the supervised system, and **application packages** under `applications/<application>/`, which hold everything specific to one system: how it is observed, how its states are evaluated, how reconfiguration actions reach it, its messages, its configurations and its mockups. The A-1 airship of AIRSHIP is the first application (`applications/airship/`). MyRobot (`applications/myrobot/`) is a deliberately small second application, a Nav2 mobile robot after the running example of the SysSelf article, used as the worked example of A3Sys 09.
+The packages are split into **generic A3Sys packages**, which know nothing about the supervised system, and **application packages** under `applications/<application>/`, which hold everything specific to one system: how it is observed, how its states are evaluated, how reconfiguration actions reach it, its messages, its configurations and its mockups. This repository keeps two applications. MyRobot (`applications/myrobot/`) is a Nav2 mobile robot after the running example of the SysSelf article, used as the worked example of A3Sys 09. Tank (`applications/tank/`) is a small resilience-through-redundancy example: a heated tank with three alternative controllers. The A-1 application of the AIRSHIP craft stays in [aslab/airship_a3sys](https://github.com/aslab/airship_a3sys).
 
 ```
 lyrical_pkg/
@@ -18,16 +18,14 @@ lyrical_pkg/
 ├── a3sys_interfaces/         generic messages and services
 ├── a3sys_mockups/            generic headless harness (World protocol, scenario runner, CI)
 └── applications/
-    └── airship/              A-1 application
-        ├── a3sys_airship/             application plugin, ROS adapter, FCS bridge, configs, launch
-        ├── a3sys_airship_interfaces/  A-1 messages (FCS, power, environment, craft state)
-        └── a3sys_airship_mockups/     A3Sys-M of A-1: simulation, scenarios S1–S19, launch
-    └── myrobot/              MyRobot example (SysSelf mobile robot)
-        ├── a3sys_myrobot/             application plugin, ROS adapter, configs, launch
-        └── a3sys_myrobot_mockups/     robot mockup, scenarios R1–R4, launch
+    ├── myrobot/              MyRobot example (SysSelf mobile robot)
+    │   ├── a3sys_myrobot/             application plugin, ROS adapter, configs, launch
+    │   └── a3sys_myrobot_mockups/     robot mockup, scenarios R1–R4, launch
+    └── tank/                 Tank example (redundant controllers)
+        └── a3sys_tank/                application, simulation, scenarios, console, configs
 ```
 
-MyRobot shows the minimum an application needs: it reads standard ROS messages (`sensor_msgs/LaserScan`, `sensor_msgs/BatteryState`, `/diagnostics`), so it has no interfaces package.
+MyRobot shows the minimum an application needs: it reads standard ROS messages (`sensor_msgs/LaserScan`, `sensor_msgs/BatteryState`, `/diagnostics`), so it has no interfaces package. Tank is plain Python and needs no ROS at run time.
 
 | Package | Build type | Content | SysML counterpart |
 |---|---|---|---|
@@ -35,26 +33,22 @@ MyRobot shows the minimum an application needs: it reads standard ROS messages (
 | `a3sys` | ament_python | The ROS-independent core library (`a3sys.core`, DP-01) with the application interface (`a3sys.core.application`), the configuration generator, hard-constraint check, configuration verifier and run-time ontology (`a3sys.core.dynamic`), the ROS 2 nodes (`a3sys.ros`) with the ROS adapter interface (`a3sys.ros.application`), the release and replay tools. No configuration of its own: tests use a neutral demo system in `test/fixtures` | `A3SysArchitecture::Core`, `::Application`, `A3SysBehavior` |
 | `a3sys_mockups` | ament_python | Generic headless harness: the `World` protocol a mockup world implements, `Scenario` (with its level, mode, configuration and overrides), the simulated clock, the scenario runner, the CI driver, and the mock configuration generator and verifier (`a3sys_mockups.dynamic`) | `A3SysArchitecture::Mockups` |
 | `a3sys_console` | ament_python | A3Sys Control Console, an independent Tk GUI. It shows a permanent banner with the level, adaptation mode, ceiling, highest mode, deployment and a "fault injection enabled" indicator; every level or mode change must be acknowledged. Tabs: Situation, Subsystems (companion computers and their nodes, FCS failsafes; CN-06), Configurations (design in use per function with its label, alternatives with value, hard constraints and verdict; CN-07), Decisions (L4 confirm/reject), Controls (raise, lower, adaptation mode, pre-approve, replay, readiness), Advisories and, where fault injection is enabled, Scenarios (CN-08). Application hints (scenario and fault names) come as launch parameters | `A3SysArchitecture::Console` |
-| `a3sys_airship` | ament_python | A-1 application: `AirShipApplication` (observation of FCS telemetry, power monitor and craft state; evaluation: derived metrics, predicates, energy anticipation, anticipation of the ArduPilot failsafes with time to failsafe, the hard-constraint inputs of dynamic assemblies, trajectory validation, readiness, power-demand estimation), `AirShipRosAdapter` (A-1 input topics and `/a3sys/estimate_power_demand`), the FCS bridge, the A-1 self-model and catalogue, the four deployment configurations with their release manifest, and the A3Sys-S/C launch files | `A3SysAirShip` |
-| `a3sys_airship_interfaces` | ament_cmake | 4 messages and 1 service of A-1: `FcsTelemetry`, `PowerMonitor`, `EnvironmentState`, `CraftState`, `EstimatePowerDemand` (S16) | `A3SysAirShip` |
-| `a3sys_airship_mockups` | ament_python | A3Sys-M of A-1: mockups of the craft, sensors (including those inside the FCS), AiG, battery, FCS with its failsafes, the primary and secondary companion computers, active and shadow stacks, GCS and environment; scenarios S1–S19; fault injection logged as ground truth; the headless regression; the A3Sys Operator Console (`a3sys_airship_console`), a Textual terminal console that runs the mockups and the A3Sys core in one process without ROS | `A3SysArchitecture::Mockups`, `A3SysScenarios`, `A3SysAirShipSystem` |
 | `a3sys_myrobot` | ament_python | MyRobot example: `MyRobotApplication` (a LiDAR scan of zeros makes the LiDAR unavailable; battery range against the goal and the safe waypoint), `MyRobotRosAdapter`, configuration items (`myrobot_m`, `myrobot_soi`), launch `myrobot` | `A3SysMyRobot`, `A3SysMyRobotApplication` |
 | `a3sys_myrobot_mockups` | ament_python | Robot mockup, scenarios R1–R4 after the SysSelf article (LiDAR lost → camera + `pointcloud_to_laserscan`; operator link lost → safe waypoint; battery shortfall), headless regression `a3sys_myrobot_ci`, launch `myrobot_m`; the operation console (`a3sys_myrobot_console`), a Textual terminal console that runs the mockup and the A3Sys core in one process without ROS | `A3SysMyRobot` |
+| `a3sys_tank` | ament_python | Tank example: `TankApplication` (one polymorphic `observe_state()` for every component; MPC, then LQR, then PID, then a safe hold), the tank simulation, scenarios with the headless regression `a3sys_tank_ci`, the operation console `a3sys_tank_console`, configuration items (`tank_m`, `tank_soi`) | `A3SysTank` |
 
 ### Application interface
 
 A deployment configuration names its application; the generic core loads it at start-up:
 
 ```yaml
-application: a3sys_airship.application:AirShipApplication     # a3sys.core.application.Application
-ros_adapter: a3sys_airship.ros_adapter:AirShipRosAdapter       # a3sys.ros.application.RosApplicationAdapter
+application: a3sys_myrobot.application:MyRobotApplication     # a3sys.core.application.Application
+ros_adapter: a3sys_myrobot.ros_adapter:MyRobotRosAdapter       # a3sys.ros.application.RosApplicationAdapter
 effectors:                                                     # service names of the effect points
-  reconfigure_active: /stack/active/a3sys_reconfigure
-  reconfigure_shadow: /stack/shadow/a3sys_reconfigure
-  migrate_active: /stack/active/a3sys_migrate                  # node migration (C-22), v3
-  migrate_shadow: /stack/shadow/a3sys_migrate
-  switch_load: /aig/switch_load
-  command_path: /fms/command_path
+  reconfigure_active: /nav2/a3sys_reconfigure
+  reconfigure_shadow: /nav2_shadow/a3sys_reconfigure
+  switch_load: /pdu/switch_load
+  command_path: /mission/a3sys_command
 ```
 
 | Hook | Generic side | Application side |
@@ -119,14 +113,14 @@ configuration_verifier: {method: MOCK, plugin: a3sys_mockups.dynamic:MockConfigu
 
 ### Deployments
 
-Deployment configurations belong to the application package (A-1: `applications/airship/a3sys_airship/config`). The core and the replay tool find them through the parameters `config_package` (installed share directory) or `config_root`. All configurations are integrity-checked at start-up against the package's `config/release_manifest.json` (AU-02). If a configuration is missing or altered, A3Sys refuses to start.
+Deployment configurations belong to the application package (MyRobot: `applications/myrobot/a3sys_myrobot/config`; Tank: `applications/tank/a3sys_tank/config`). The core and the replay tool find them through the parameters `config_package` (installed share directory) or `config_root`. All configurations are integrity-checked at start-up against the package's `config/release_manifest.json` (AU-02). If a configuration is missing or altered, A3Sys refuses to start.
 
-| Configuration | Deployment | Ceiling | Console loss | Highest mode | Fault injection | Verifier | Notes |
-|---|---|---|---|---|---|---|---|
-| `a3sys_m` | A3Sys-M | L5 | unchanged | DYNAMIC | yes | MOCK | Laptop only, no network (`ROS_AUTOMATIC_DISCOVERY_RANGE=LOCALHOST`); two FMS hosts, FMS failover |
-| `a3sys_s` | A3Sys-S | L5 | unchanged | DYNAMIC | yes | NONE | Gazebo/SITL simulation; the FCS bridge for ArduPilot/MAVROS is optional; FMS failover |
-| `a3sys_c_hil` | A3Sys-C (HIL) | L5 | L2 | DYNAMIC | yes | NONE | Raise only on the ground; NOT-VERIFIED at L5 only advised (Table 10) |
-| `a3sys_c_a1` | A3Sys-C on A-1 | L2 | L1 | STATIC | no (CO-12) | NONE | FMS command path disconnected, no shadow stack, no switchable nodes |
+| Configuration | Deployment | Ceiling | Highest mode | Fault injection | Notes |
+|---|---|---|---|---|---|
+| `myrobot_m` | A3Sys-M | L5 | DYNAMIC | yes | MyRobot on mockups |
+| `myrobot_soi` | on the robot | L2 | STATIC | no | monitoring and advice only |
+| `tank_m` | A3Sys-M | L5 | STATIC | yes | Tank simulation, effectors served in-process |
+| `tank_soi` | on the tank | L2 | STATIC | no | observe and advise only |
 
 Highest mode and fault injection follow Table 9. The loader refuses fault injection on `DEPLOY_SOI`.
 
@@ -146,7 +140,7 @@ podman run --rm a3sys:3.0.0-lyrical a3sys-test
 
 `a3sys-test` runs these steps:
 
-1. **`colcon test`** of the nine packages:
+1. **`colcon test`** of the seven packages:
    - authority rules, on the neutral demo system of `a3sys/test/fixtures`;
    - the application interface (loading, generic application, demo application);
    - the generic harness on a minimal demo world;
@@ -155,12 +149,12 @@ podman run --rm a3sys:3.0.0-lyrical a3sys-test
    - the self-model and catalogue (S11);
    - configuration labels, adaptation modes, Table 10, the generator, the hard constraints and the verifier time-out (v3);
    - the OWL consistency check with Pellet and HermiT;
-   - the A-1 application: observation, evaluation, FCS failsafe anticipation, Table 9, trajectory-validation, power-estimation and readiness;
+   - the MyRobot and Tank applications: observation, evaluation and their scenarios;
    - the console logic;
    - the scenario matrix;
    - deterministic L0 replay (S10), including runs with dynamic assemblies (recorded generator and verifier);
    - a ROS 2 integration test of the launched A3Sys-M.
-2. **Headless regressions** — `a3sys_airship_ci --reasoner pellet` runs every A-1 scenario at every applicable level (67 runs, including S17, S18 and S19); `a3sys_myrobot_ci --reasoner pellet` runs the MyRobot scenarios (14 runs).
+2. **Headless regressions** — `a3sys_myrobot_ci --reasoner pellet` runs the MyRobot scenarios (14 runs) and `a3sys_tank_ci --reasoner pellet` the Tank scenarios.
 3. **Release manifests** — verifies the manifest of every deployment configuration of both applications.
 4. **Licence audit** — `tools/licence_audit.py` checks that every package and dependency is open source (CO-08, VV-08).
 
@@ -170,17 +164,18 @@ The image is based on `docker.io/library/ros:lyrical-ros-base` (Ubuntu 26.04, Py
 
 ## Run
 
-### A3Sys-M on a laptop (S14)
+### MyRobot on mockups (A3Sys-M)
 
 ```bash
-podman run --rm -it a3sys:3.0.0-lyrical ros2 launch a3sys_airship_mockups a3sys_m.launch.py scenario:=S8
+podman run --rm -it a3sys:3.0.0-lyrical ros2 launch a3sys_myrobot_mockups myrobot_m.launch.py scenario:=R2
+ros2 run a3sys_myrobot_mockups a3sys_myrobot_ci --report report.json      # headless, 14 runs
 ```
 
-The launch starts the core, the effect-point nodes, the mockups and the console. Without a display, the console runs headless: it prints the banner and the events. To use the Tk GUI on a Linux host, share the X display with the container:
+The launch starts the core, the effect-point nodes, the mockup and the console. Without a display, the console runs headless: it prints the banner and the events. To use the Tk GUI on a Linux host, share the X display with the container:
 
 ```bash
 podman run --rm -it -e DISPLAY --net=host -v /tmp/.X11-unix:/tmp/.X11-unix \
-    a3sys:3.0.0-lyrical ros2 launch a3sys_airship_mockups a3sys_m.launch.py
+    a3sys:3.0.0-lyrical ros2 launch a3sys_myrobot_mockups myrobot_m.launch.py
 ```
 
 To raise the level from another shell in the same container, use console source 0 with confirmation:
@@ -190,42 +185,25 @@ ros2 service call /a3sys/set_level a3sys_interfaces/srv/SetLevel \
     "{target_level: 4, source: 0, confirmed: true, reason: test}"
 ```
 
-To select a scenario or inject a fault in A3Sys-M:
+### Tank
 
 ```bash
-ros2 service call /a3sys_m/select_scenario a3sys_interfaces/srv/SelectScenario "{scenario_id: S3, seed: 0}"
-ros2 service call /a3sys_m/inject_fault a3sys_interfaces/srv/InjectFault "{fault_id: altimeter_loss}"
+podman run --rm a3sys:3.0.0-lyrical ros2 run a3sys_tank a3sys_tank_ci --report report.json   # headless
 ```
 
-To run the headless regression without ROS:
+The Tank operation console runs in a terminal without ROS; see the [Tank README](applications/tank/README.md).
+
+### Any application on ROS 2
 
 ```bash
-ros2 run a3sys_airship_mockups a3sys_airship_ci --reasoner pellet --report report.json
-```
-
-### MyRobot example on mockups
-
-```bash
-podman run --rm -it a3sys:3.0.0-lyrical ros2 launch a3sys_myrobot_mockups myrobot_m.launch.py scenario:=R2
-ros2 run a3sys_myrobot_mockups a3sys_myrobot_ci --report report.json      # headless, 14 runs
-```
-
-### A3Sys-S and A3Sys-C
-
-```bash
-ros2 launch a3sys_airship a3sys_s.launch.py                           # with Gazebo/SITL and the autonomy stack
-ros2 launch a3sys_airship a3sys_c.launch.py deployment:=a3sys_c_hil   # HIL bench
-ros2 launch a3sys_airship a3sys_c.launch.py deployment:=a3sys_c_a1    # A-1 (ceiling L2)
-ros2 launch a3sys a3sys_core.launch.py config_package:=<app_pkg> deployment:=<name>   # any application
+ros2 launch a3sys a3sys_core.launch.py config_package:=<app_pkg> deployment:=<name>
 ros2 launch a3sys_console console.launch.py                    # console on its own computer
 ```
-
-In A3Sys-S and A3Sys-C, A3Sys reads `/diagnostics` and `/a3sys/in/*`. `a3sys_fcs_bridge` (package `a3sys_airship`) converts ArduPilot/MAVROS telemetry when those message packages are installed. The stack services `/stack/{shadow,active}/a3sys_reconfigure`, `/aig/switch_load` and `/fms/command_path` are provided by the AIRSHIP systems.
 
 ### L0 replay (S10)
 
 ```bash
-ros2 run a3sys a3sys_replay ~/.ros/a3sys/a3sys_<stamp>.jsonl --config-package a3sys_airship --deployment a3sys_m
+ros2 run a3sys a3sys_replay ~/.ros/a3sys/a3sys_<stamp>.jsonl --config-package a3sys_myrobot --deployment myrobot_m
 ```
 
 The replay loads the same release and self-model and reports the cycles, the decisions reproduced and the decisions that differ. You can also start a replay from the console's Controls tab (`/a3sys/start_replay`).
@@ -254,37 +232,25 @@ defaults write org.xquartz.X11 nolisten_tcp -bool false
 # log out and back in (or restart XQuartz), then in an XQuartz terminal:
 xhost + 127.0.0.1
 podman run --rm -it -e DISPLAY=host.containers.internal:0 \
-    a3sys:3.0.0-lyrical ros2 launch a3sys_airship_mockups a3sys_m.launch.py
+    a3sys:3.0.0-lyrical ros2 launch a3sys_myrobot_mockups myrobot_m.launch.py
 ```
 
 ### Natively, without ROS
 
-The core library, the harness and the A-1 application and mockups are plain Python (3.10 or later; the container uses 3.14), so the tests and the headless scenario regression run directly on macOS. Run these commands from `lyrical_pkg`:
+The core library, the harness and the MyRobot and Tank applications are plain Python (3.10 or later; the container uses 3.14), so the tests and the headless scenario regressions run directly on macOS or Linux. Run these commands from `lyrical_pkg`:
 
 ```bash
 python3 -m venv .venv
 .venv/bin/pip install pyyaml pytest owlready2==0.51      # pinned: see below
-PY=$PWD/.venv/bin/python APP=applications/airship
-for p in a3sys a3sys_mockups a3sys_console $APP/a3sys_airship $APP/a3sys_airship_mockups \
-         applications/myrobot/a3sys_myrobot applications/myrobot/a3sys_myrobot_mockups; do
+PY=$PWD/.venv/bin/python ROBOT=applications/myrobot
+for p in a3sys a3sys_mockups a3sys_console $ROBOT/a3sys_myrobot $ROBOT/a3sys_myrobot_mockups \
+         applications/tank/a3sys_tank; do
     (cd $p && $PY -m pytest -q test)          # each test/conftest.py sets its own paths
 done
-PYTHONPATH=a3sys:a3sys_mockups:$APP/a3sys_airship:$APP/a3sys_airship_mockups \
-    .venv/bin/python -m a3sys_airship_mockups.ci                                  # 67 scenario runs
-ROBOT=applications/myrobot
 PYTHONPATH=a3sys:a3sys_mockups:$ROBOT/a3sys_myrobot:$ROBOT/a3sys_myrobot_mockups \
     .venv/bin/python -m a3sys_myrobot_mockups.ci                                  # 14 scenario runs
+(cd applications/tank/a3sys_tank && $PY -m a3sys_tank.ci)                         # Tank scenarios
 ```
-
-The A3Sys Operator Console of A-1 also runs natively: it needs no ROS and no display server, only a terminal and Textual. Its source-tree fallback finds the other packages, so no `PYTHONPATH` is needed. Use a terminal of about 170 x 48 characters:
-
-```bash
-.venv/bin/pip install textual
-cd $APP/a3sys_airship_mockups
-../../../.venv/bin/python -m a3sys_airship_mockups.console --scenario S8
-```
-
-See "Run the A3Sys Operator Console in a terminal" in the [A-1 README](applications/airship/README.md) for the screen and the keys.
 
 MyRobot has an operation console of the same kind (see "Run the operation console in a terminal" in the [MyRobot README](applications/myrobot/README.md)):
 
@@ -299,8 +265,8 @@ The ROS 2 integration test is always skipped natively, because it needs ROS. The
 brew install openjdk
 export PATH="$(brew --prefix openjdk)/bin:$PATH"        # add to ~/.zshrc to keep it
 java -version
-PYTHONPATH=a3sys:a3sys_mockups:$APP/a3sys_airship:$APP/a3sys_airship_mockups \
-    .venv/bin/python -m a3sys_airship_mockups.ci --reasoner pellet
+PYTHONPATH=a3sys:a3sys_mockups:$ROBOT/a3sys_myrobot:$ROBOT/a3sys_myrobot_mockups \
+    .venv/bin/python -m a3sys_myrobot_mockups.ci --reasoner pellet
 ```
 
 Do not install ROS 2 Lyrical natively on macOS. macOS is only a Tier 3 platform for Lyrical and must be built from source, and ROS 2 traffic between macOS and the Podman virtual machine is unreliable. Keep the ROS 2 nodes in the container.
@@ -309,11 +275,11 @@ Do not install ROS 2 Lyrical natively on macOS. macOS is only a Tier 3 platform 
 
 Install exactly `owlready2==0.51`, as the container does. It is the release that matches Ubuntu 26.04: it is the first one tested with Python 3.14 (support came in 0.50), and its rebuilt Jena library for Pellet needs Java 25 or later, which is Ubuntu 26.04's default Java. On an older Java, Pellet cannot run, and A3Sys then enters Fault at start-up, because a requested OWL check that cannot run is treated as a start-up failure (P-4, SA-03). On macOS, install a JDK 25 or later (`brew install openjdk` gives a current one).
 
-The Humble version pinned Owlready2 0.47 because Ubuntu 22.04 has Java 11. Moving to 0.51 also brings the two security updates of the libraries bundled with Pellet that 0.47 lacked (the Jena fix for CVE-2021-39239 in 0.50 and an updated Xerces XML parser in 0.51). The rest of what changed after 0.47 (SPARQL, PyMedTermino2, JSON data types, RDF 1.2, faster loading) is not used by A3Sys. The full A3Sys-M regression (67 A-1 and 14 MyRobot runs with Pellet) passes with 0.51 on Java 25.
+The Humble version pinned Owlready2 0.47 because Ubuntu 22.04 has Java 11. Moving to 0.51 also brings the two security updates of the libraries bundled with Pellet that 0.47 lacked (the Jena fix for CVE-2021-39239 in 0.50 and an updated Xerces XML parser in 0.51). The rest of what changed after 0.47 (SPARQL, PyMedTermino2, JSON data types, RDF 1.2, faster loading) is not used by A3Sys. The A3Sys-M regressions pass with 0.51 on Java 25.
 
 ## Changes from the Humble version
 
-The A3Sys code, configuration items, self-models and scenarios are those of release 3.0.0; the configuration items are byte-identical, so the release manifests are unchanged. Only the platform changed:
+The A3Sys code, configuration items, self-models and scenarios are those of release 3.0.0 (the A-1 airship application and its simulator were later removed from this repository; they stay in aslab/airship_a3sys); the configuration items are byte-identical, so the release manifests are unchanged. Only the platform changed:
 
 | Area | Humble (`humble_pkg/`) | Lyrical (`lyrical_pkg/`) |
 |---|---|---|
@@ -325,18 +291,18 @@ The A3Sys code, configuration items, self-models and scenarios are those of rele
 | Optional test modules | module-level `pytest.importorskip` | a `skipif` mark: Lyrical's `launch_testing` pytest plugin imports every test module during collection, and a module-level skip there stopped the collection of the whole test folder, so most mockup tests silently did not run |
 | Entry point | `/opt/ros/humble/setup.bash` | `/opt/ros/$ROS_DISTRO/setup.bash` |
 
-Results on Lyrical (image built for amd64, 16 Dec 2026): `colcon test` 389 tests, 0 failures, 30 skipped (Textual, pymavlink and the SysML model are not in the image); A3Sys-M regressions 67/67 (A-1) and 14/14 (MyRobot) with Pellet; release manifests and licence audit OK. With Textual and pymavlink added, the console and A3Sys-S runner tests also pass (A-1 mockups 103, MyRobot mockups 36, tank 76 passed).
+Results on Lyrical (image built for amd64, 16 Dec 2026, after the A-1 application was removed): `colcon test` 323 tests, 0 failures, 18 skipped (Textual and the SysML model are not in the image); A3Sys-M regressions 14/14 (MyRobot) and 18/18 (Tank) with Pellet; release manifests and licence audit OK.
 
 ## Self-model configuration items are generated
 
-`applications/airship/a3sys_airship/config/models/a1_application_model.yaml` and `a1_catalogue.yaml` are generated from the SysML `A3SysAirShip::A1ApplicationModel` (`../model/airship/A3SysAirShip.sysml`) by `tools/sysml2yaml.py` (SA-02). Edit the SysML, then regenerate the YAML and refresh the release manifest:
+`applications/myrobot/a3sys_myrobot/config/models/my_robot_application_model.yaml` and `my_robot_catalogue.yaml` are generated from the SysML `A3SysMyRobot::MyRobotApplicationModel` (`../model/myrobot/A3SysMyRobot.sysml`) by `tools/sysml2yaml.py` (SA-02), whose defaults are MyRobot's. Edit the SysML, then regenerate the YAML and refresh the release manifest:
 
 ```bash
 python3 tools/sysml2yaml.py                                     # from lyrical_pkg
-PYTHONPATH=a3sys python3 -m a3sys.release_tool applications/airship/a3sys_airship/config --write --release 3.0.0
+PYTHONPATH=a3sys python3 -m a3sys.release_tool applications/myrobot/a3sys_myrobot/config --write --release 3.0.0
 ```
 
-The MyRobot items are generated in the same way from `A3SysMyRobot::MyRobotApplicationModel` (`../model/myrobot/A3SysMyRobot.sysml`, with `--model`, `--definition MyRobotApplicationModel` and `--output-dir applications/myrobot/a3sys_myrobot/config/models`). `applications/airship/a3sys_airship/test/test_model_sync.py` (and its MyRobot counterpart) fails if the committed YAML differs in content from the SysML. It is skipped in the container, which does not contain `../model/`. The generator's built-in parser reads only the restricted SysML subset that application models use. See `../model/README.md`, A3Sys 08 §5.6 and the reference part of A3Sys 09, which also covers the Syside Automator alternative.
+The Tank items are generated in the same way from `A3SysTank::TankApplicationModel` (`../model/tank/A3SysTank.sysml`, with `--model`, `--definition TankApplicationModel` and `--output-dir applications/tank/a3sys_tank/config/models`). `applications/myrobot/a3sys_myrobot/test/test_model_sync.py` (and its Tank counterpart) fails if the committed YAML differs in content from the SysML. It is skipped in the container, which does not contain `../model/`. The generator's built-in parser reads only the restricted SysML subset that application models use. See `../model/README.md`, A3Sys 08 §5.6 and the reference part of A3Sys 09, which also covers the Syside Automator alternative.
 
 To bring a change made in YAML back into the SysML, use `tools/yaml2sysml.py`. It recommends the SysML changes and writes nothing unless `--apply` is given, which is honoured only for a SysML file in canonical layout. Both tools are documented in `../doc/A3Sys_09_Applying_A3Sys.md`.
 
@@ -346,7 +312,7 @@ At start-up A3Sys builds an OWL 2 ontology from the self-model and catalogue of 
 
 ```bash
 python3 tools/selfmodel2owl.py --config-package a3sys_myrobot --deployment myrobot_m          # writes myrobot_m.owl
-python3 tools/selfmodel2owl.py --config-package a3sys_airship --all --check pellet --output-dir owl/
+python3 tools/selfmodel2owl.py --config-package a3sys_tank --all --check pellet --output-dir owl/
 python3 tools/selfmodel2owl.py --config-root <app_pkg>/config --deployment <name> --format ntriples -o model.nt
 ```
 
@@ -361,11 +327,10 @@ The file holds the same axioms that A3Sys checks for that deployment configurati
 | `/a3sys/console/situation`, `/a3sys/console/decisions` | topic | out, to the console (L1) |
 | `/a3sys/advisory`, `/gcs/a3sys/advisory`, `/gcs/a3sys/summary` | topic | out (L2) |
 | `/diagnostics`, `/a3sys/in/{mission,stack_configuration,host_status}` | topic | in (generic) |
-| `/a3sys/in/{fcs_telemetry,power,environment,craft_state}` | topic | in (A-1, `AirShipRosAdapter`) |
+| `/scan`, `/battery_state` (standard messages) | topic | in (MyRobot, `MyRobotRosAdapter`) |
 | `/a3sys/console/heartbeat`, `/a3sys/lower_request` | topic | in |
 | `/a3sys/{set_level,set_mode,confirm,pre_approve,readiness,start_replay,inject_fault}` | service | console and operators |
 | `/a3sys/validate_trajectory` | service | S15 for the autonomy stack (evaluated by the application) |
-| `/a3sys/estimate_power_demand` | service | S16 (A-1, `AirShipRosAdapter`) |
 | `/stack/{shadow,active}/a3sys_reconfigure`, `/stack/{shadow,active}/a3sys_migrate`, `/aig/switch_load`, `/fms/command_path` | client | effects (L3–L5); names set by `effectors` in the deployment |
 
 ## Licence

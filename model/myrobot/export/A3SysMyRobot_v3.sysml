@@ -1212,10 +1212,10 @@ package A3SysMyRobot_v3 {
         doc
         /*
          * Vocabulary of the A3Sys self-model (TBox): the generic concepts in which the content of a
-         * system (ABox) is written. The application-specific content of AIRSHIP A-1 is in package
-         * A3SysAirShip (A3SysAirShip.sysml), the source of the YAML self-model (SA-02).
+         * system (ABox) is written. The application-specific content is in each application package
+         * (e.g. A3SysMyRobot in A3SysMyRobot.sysml), the source of the YAML self-model (SA-02).
          * Mission phases are generic here (MissionPhaseKind, without values); each application
-         * package specialises MissionPhaseKind with its own phases (A-1: FlightPhaseKind).
+         * package specialises MissionPhaseKind with its own phases (MyRobot: RobotPhaseKind).
          * DeploymentKind (mock, SIL, HIL, system of interest) is valid for any application.
          *
          * The self-model combines (OpsCon 5.3 b, AS-06):
@@ -1329,7 +1329,7 @@ package A3SysMyRobot_v3 {
              * Phase of the mission of the supervised system, in which a requirement or objective
              * applies (mission state reported to A3Sys). Generic and without values: each application
              * package specialises it with an enumeration of its own phases, e.g.
-             * enum def FlightPhaseKind :> MissionPhaseKind { GROUND; ... } in A3SysAirShip.
+             * enum def RobotPhaseKind :> MissionPhaseKind { PARKED; ... } in A3SysMyRobot.
              */
         }
 
@@ -1795,7 +1795,7 @@ package A3SysMyRobot_v3 {
              * designs, requirements, objectives, values, parameters, phase roles, FCS failsafes and
              * catalogue of VERIFIED adaptations, written with the concepts of this package. With
              * the catalogue it forms the release ontology. Each application
-             * package specialises it (A-1: A3SysAirShip::A1ApplicationModel); the A3Sys
+             * package specialises it (MyRobot: A3SysMyRobot::MyRobotApplicationModel); the A3Sys
              * self-model manager holds one (A3SysArchitecture::Core::SelfModelManager).
              */
         }

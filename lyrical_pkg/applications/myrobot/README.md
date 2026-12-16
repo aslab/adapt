@@ -5,7 +5,7 @@ AIRSHIP project (Horizon Europe GA 101096487). BSD-3-Clause licence.
 
 MyRobot is a small example application of A3Sys. It supervises a ground robot driven by Nav2, the standard ROS 2 navigation stack. The robot has a LiDAR, an RGB-D camera, AMCL localisation, a battery, a power distribution unit (PDU) and a radio link to the operator. The example follows the running example of the SysSelf article (scenarios Sc1, Sc4 and Sc5).
 
-The A-1 airship application (`../airship/`) is large. MyRobot shows the least that an application needs:
+The A-1 airship application of AIRSHIP (in aslab/airship_a3sys) is large. MyRobot shows the least that an application needs:
 
 - one Python class that turns raw data into observations and evaluates them;
 - one ROS adapter that subscribes to the robot's topics;
@@ -225,7 +225,7 @@ The console stops sending its heartbeat when it is not running (`console:=false`
 
 ## Run the operation console in a terminal
 
-The operation console runs the mock-up and the A3Sys core in one process, in simulated time, without ROS. It is built with [Textual](https://textual.textualize.io/), like the consoles of [A-1](../airship/README.md) and the [tank example](../tank/README.md). Use it on a laptop to try A3Sys on MyRobot and to walk through the scenarios. With the ROS 2 launch above, use the A3Sys Control Console instead.
+The operation console runs the mock-up and the A3Sys core in one process, in simulated time, without ROS. It is built with [Textual](https://textual.textualize.io/), like the console of the [tank example](../tank/README.md). Use it on a laptop to try A3Sys on MyRobot and to walk through the scenarios. With the ROS 2 launch above, use the A3Sys Control Console instead.
 
 It needs `pyyaml` and `textual` (`pip install pyyaml textual`; the A3Sys image does not install Textual). From the source tree, with no colcon build and no `PYTHONPATH`, in a terminal of about 170 x 48 characters:
 

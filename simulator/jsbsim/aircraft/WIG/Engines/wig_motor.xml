@@ -1,5 +1,0 @@
-<?xml version="1.0"?>
-<!-- AIRSHIP simulator: electric pusher motor of the WIG craft (one of two). -->
-<electric_engine name="WIG electric pusher motor, 7 kW">
-  <power unit="WATTS"> 7000 </power>
-</electric_engine>
