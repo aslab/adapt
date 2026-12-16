@@ -2,6 +2,7 @@
 # AIRSHIP simulator - a WIG craft in a Gazebo world, flown by ArduPlane SITL.
 #
 #   scripts/run_gazebo.sh [--headless] [--aircraft NAME] [--world NAME] [--no-cameras]
+#                         [--software-gl] [--gui-engine ogre|ogre2]
 #                         [extra sim_vehicle.py arguments]
 #
 #   --aircraft   wig_ship (default in wig_land_water_air) or A-1 (default in valle_gran_rey;
@@ -9,6 +10,10 @@
 #   --world      wig_land_water_air (default) or valle_gran_rey
 #   --headless   no Gazebo window, no MAVProxy console or map
 #   --no-cameras leave out the aircraft's cameras (lidars stay): much faster without a GPU
+#   --software-gl render with Mesa's llvmpipe (OpenGL 4.5 in software) and Qt on X11: for
+#                a VM or a GPU driver without OpenGL 3.3, where the Gazebo window crashes
+#   --gui-engine render engine of the Gazebo window: ogre2 (default) or ogre (Ogre 1, older
+#                OpenGL); combine with --software-gl if it still fails
 #
 # Starts Gazebo with the world (running, in the background), then ArduPlane SITL with the
 # JSON backend and MAVProxy in the foreground. Quitting MAVProxy (Ctrl-C) stops Gazebo too.
@@ -16,12 +21,14 @@
 set -euo pipefail
 source "$(cd "$(dirname "$0")/.." && pwd)/setup.bash"
 
-usage() { sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
+usage() { sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit "${1:-0}"; }
 
 HEADLESS=0
 AIRCRAFT=""
 WORLD="wig_land_water_air"
 NO_CAMERAS=0
+SOFTWARE_GL=0
+GUI_ENGINE=""
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --headless)   HEADLESS=1; shift ;;
@@ -30,6 +37,9 @@ while [[ $# -gt 0 ]]; do
     --world)      WORLD="${2:?--world needs a name}"; shift 2 ;;
     --world=*)    WORLD="${1#*=}"; shift ;;
     --no-cameras) NO_CAMERAS=1; shift ;;
+    --software-gl) SOFTWARE_GL=1; shift ;;
+    --gui-engine) GUI_ENGINE="${2:?--gui-engine needs ogre or ogre2}"; shift 2 ;;
+    --gui-engine=*) GUI_ENGINE="${1#*=}"; shift ;;
     -h|--help)    usage ;;
     *)            break ;;   # the rest goes to sim_vehicle.py
   esac
@@ -119,6 +129,11 @@ if [[ $HEADLESS -eq 1 ]]; then
   # Cameras and lidars need a renderer even without a window (EGL)
   [[ $RENDER_SENSORS -eq 1 ]] && GZ_ARGS=(--headless-rendering "${GZ_ARGS[@]}")
   MAVPROXY_UI=()
+fi
+[[ -n "$GUI_ENGINE" ]] && GZ_ARGS=(--render-engine-gui "$GUI_ENGINE" "${GZ_ARGS[@]}")
+if [[ $SOFTWARE_GL -eq 1 ]]; then
+  # Ogre2 needs OpenGL 3.3; llvmpipe gives 4.5 on any machine, at a CPU cost.
+  export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe QT_QPA_PLATFORM=xcb
 fi
 
 # Start from $RUN_DIR: gz sim also resolves model://NAME against the working directory,

@@ -333,7 +333,9 @@ The Gazebo GUI, the MAVProxy map and console, and the connection to a ground sta
 | Symptom | Cause and fix |
 |---|---|
 | `Authorization required` or Gazebo does not open a window | On the host: `xhost +local:$HOSTNAME` (as for the development container). With X11 rather than Wayland, also mount `-v /tmp/.X11-unix:/tmp/.X11-unix` |
-| `wxpython needs to be >=4.2.1 on Python >=3.10. Cannot show GUI` | The image predates the wxPython step of the Containerfile. MAVProxy still works at its prompt, without console and map. Rebuild the image, or in the running container: `sudo apt-get install -y libsecret-1-0` and `pip3 install --user --only-binary=wxPython -f https://extras.wxpython.org/wxPython4/extras/linux/gtk3/ubuntu-22.04/ "wxPython>=4.2.1"` |
+| `gz-sim-gui-client has stopped unexpectedly`; `gazebo.log` says `OpenGL 3.3 is not supported` and the GUI segfaults in Ogre | The GPU driver (often in a VM) does not offer OpenGL 3.3, which Ogre2 needs. The simulation keeps running; only the window is lost. Run `scripts/run_gazebo.sh --software-gl` (Mesa llvmpipe, slower; add `--no-cameras`), or `--gui-engine ogre` (Ogre 1), or both. `glxinfo -B` (package `mesa-utils`) shows the OpenGL version you have |
+| `wxpython needs to be >=4.2.1 on Python >=3.10. Cannot show GUI` | wxPython is missing for the Python that runs MAVProxy. MAVProxy still works at its prompt, without console and map. Install `python3-wxgtk4.0` (Ubuntu 26.04 ships 4.2.4); the ArduPilot venv sees it |
+| `mavproxy.py: No such file or directory` | The ArduPilot venv is not on `PATH`. `setup.bash` adds `~/venv-ardupilot/bin` when it exists; otherwise `pip install MAVProxy` in the venv |
 | SITL keeps printing `Waiting for connection` | Gazebo is not running, is paused, or did not load the ArduPilotPlugin. Look at `~/sim/run/gazebo/gazebo.log` |
 | `Unable to start JSBSim` | `JSBSim` is not in the PATH, or `jsbsim/aircraft/WIG` was not copied (`~/sim/run/jsbsim/aircraft`) |
 | `Arm: Accels inconsistent` or `AHRS: waiting for home` | Normal for the first 10–20 s after start. `fly_mission.py` keeps trying to arm |
