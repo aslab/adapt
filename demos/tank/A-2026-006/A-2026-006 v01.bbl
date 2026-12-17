@@ -1,0 +1,344 @@
+\begin{thebibliography}{}
+
+\bibitem[Aguado, 2024]{Aguado-2024}
+Aguado, E. (2024).
+\newblock {\em Systems that Know What They Are Doing: A Model-Based Formal
+  Specification for Robust Autonomy}.
+\newblock PhD thesis, Universidad Polit{\'e}cnica de Madrid.
+\newblock ASLab report ASLAB-R-2024-007.
+
+\bibitem[Aguado et~al., 2021]{Aguado-2021}
+Aguado, E., Milosevic, Z., Hern{\'a}ndez, C., Sanz, R., Garz{\'o}n, M.,
+  Bozhinoski, D., and Rossi, C. (2021).
+\newblock Functional self-awareness and metacontrol for underwater robot
+  autonomy.
+\newblock {\em Sensors}, 21(4):1210.
+
+\bibitem[Anderson and Moore, 1990]{Anderson-1990}
+Anderson, B. D.~O. and Moore, J.~B. (1990).
+\newblock {\em Optimal Control: Linear Quadratic Methods}.
+\newblock Prentice Hall, Englewood Cliffs, NJ.
+
+\bibitem[{ASLab-UPM}, 2026]{ASLab-2026-OpsCon}
+{ASLab-UPM} (2026).
+\newblock {A3Sys} --- {AIRSHIP} awareness, anticipation and adaptation system:
+  System operational concept ({OpsCon}), version 3.0.
+\newblock Technical Report AIRSHIP-A3Sys-OPSCON, Autonomous Systems Laboratory,
+  Universidad Polit{\'e}cnica de Madrid.
+
+\bibitem[{\AA}str{\"o}m and H{\"a}gglund, 1995]{Astrom-1995}
+{\AA}str{\"o}m, K.~J. and H{\"a}gglund, T. (1995).
+\newblock {\em {PID} Controllers: Theory, Design, and Tuning}.
+\newblock Instrument Society of America, Research Triangle Park, NC, second
+  edition.
+
+\bibitem[Avi{\v{z}}ienis, 1985]{Avizienis-1985}
+Avi{\v{z}}ienis, A. (1985).
+\newblock The {N}-version approach to fault-tolerant software.
+\newblock {\em {IEEE} Transactions on Software Engineering},
+  SE-11(12):1491--1501.
+
+\bibitem[Avi{\v{z}}ienis et~al., 2004]{Avizienis-2004}
+Avi{\v{z}}ienis, A., Laprie, J.-C., Randell, B., and Landwehr, C. (2004).
+\newblock Basic concepts and taxonomy of dependable and secure computing.
+\newblock {\em {IEEE} Transactions on Dependable and Secure Computing},
+  1(1):11--33.
+
+\bibitem[Beck and Teboulle, 2009]{Beck-2009}
+Beck, A. and Teboulle, M. (2009).
+\newblock A fast iterative shrinkage-thresholding algorithm for linear inverse
+  problems.
+\newblock {\em SIAM Journal on Imaging Sciences}, 2(1):183--202.
+
+\bibitem[Blanke et~al., 2016]{Blanke-2016}
+Blanke, M., Kinnaert, M., Lunze, J., and Staroswiecki, M. (2016).
+\newblock {\em Diagnosis and Fault-Tolerant Control}.
+\newblock Springer, Berlin, third edition.
+
+\bibitem[Blanke et~al., 2001]{Blanke-2001}
+Blanke, M., Staroswiecki, M., and Wu, N.~E. (2001).
+\newblock Concepts and methods in fault-tolerant control.
+\newblock In {\em Proceedings of the 2001 American Control Conference},
+  volume~4, pages 2606--2620.
+
+\bibitem[Bozhinoski et~al., 2022]{Bozhinoski-2022}
+Bozhinoski, D., Garz{\'o}n~Oviedo, M., Hern{\'a}ndez~Garc{\'\i}a, N.,
+  Deshpande, H., van~der Hoorn, G., Tjerngren, J., Wkasowski, A., and
+  Hern{\'a}ndez~Corbato, C. (2022).
+\newblock {MROS}: Runtime adaptation for robot control architectures.
+\newblock {\em Advanced Robotics}, 36(11):502--518.
+
+\bibitem[Brun et~al., 2009]{Brun-2009}
+Brun, Y., Di~Marzo~Serugendo, G., Gacek, C., Giese, H., Kienle, H., Litoiu, M.,
+  M{\"u}ller, H., Pezz{\`e}, M., and Shaw, M. (2009).
+\newblock Engineering self-adaptive systems through feedback loops.
+\newblock In {\em Software Engineering for Self-Adaptive Systems}, volume 5525
+  of {\em Lecture Notes in Computer Science}, pages 48--70. Springer, Berlin.
+
+\bibitem[Camacho and Bordons, 2007]{Camacho-2007}
+Camacho, E.~F. and Bordons, C. (2007).
+\newblock {\em Model Predictive Control}.
+\newblock Springer, London, second edition.
+
+\bibitem[Cheng et~al., 2009]{Cheng-2009}
+Cheng, B. H.~C., de~Lemos, R., Giese, H., Inverardi, P., and Magee, J. (2009).
+\newblock Software engineering for self-adaptive systems: A research roadmap.
+\newblock In {\em Software Engineering for Self-Adaptive Systems}, volume 5525
+  of {\em Lecture Notes in Computer Science}, pages 1--26. Springer, Berlin.
+
+\bibitem[Ding, 2009]{Ding-2009a}
+Ding, S.~X. (2009).
+\newblock Integrated design of feedback controllers and fault detectors.
+\newblock {\em Annual Reviews in Control}, 33(2):124--135.
+
+\bibitem[Filieri et~al., 2017]{Filieri-2017}
+Filieri, A., Maggio, M., Angelopoulos, K., D'Ippolito, N., Gerostathopoulos,
+  I., Hempel, A.~B., Hoffmann, H., Jamshidi, P., Kalyvianaki, E., Klein, C.,
+  Krikava, F., Misailovic, S., Papadopoulos, A.~V., Ray, S., Sharifloo, A.~M.,
+  Shevtsov, S., Ujma, M., and Vogel, T. (2017).
+\newblock Control strategies for self-adaptive software systems.
+\newblock {\em {ACM} Transactions on Autonomous and Adaptive Systems},
+  11(4):24:1--24:31.
+
+\bibitem[Franklin et~al., 1990]{Franklin-1990}
+Franklin, G.~F., Powell, J.~D., and Workman, M.~L. (1990).
+\newblock {\em Digital Control of Dynamic Systems}.
+\newblock Addison-Wesley, Reading, MA, second edition.
+
+\bibitem[Garlan et~al., 2004]{Garlan-2004}
+Garlan, D., Cheng, S.-W., Huang, A.-C., Schmerl, B., and Steenkiste, P. (2004).
+\newblock Rainbow: Architecture-based self-adaptation with reusable
+  infrastructure.
+\newblock {\em {IEEE} Computer}, 37(10):46--54.
+
+\bibitem[Graebe and Ahl{\'e}n, 1996]{Graebe-1996}
+Graebe, S.~F. and Ahl{\'e}n, A. L.~B. (1996).
+\newblock Dynamic transfer among alternative controllers and its relation to
+  antiwindup controller design.
+\newblock {\em {IEEE} Transactions on Control Systems Technology}, 4(1):92--99.
+
+\bibitem[Hanus et~al., 1987]{Hanus-1987}
+Hanus, R., Kinnaert, M., and Henrotte, J.-L. (1987).
+\newblock Conditioning technique, a general anti-windup and bumpless transfer
+  method.
+\newblock {\em Automatica}, 23(6):729--739.
+
+\bibitem[Harrison and Qin, 2009]{Harrison-2009}
+Harrison, C.~A. and Qin, S.~J. (2009).
+\newblock Discriminating between disturbance and process model mismatch in
+  model predictive control.
+\newblock {\em Journal of Process Control}, 19(10):1610--1616.
+
+\bibitem[Hellerstein et~al., 2004]{Hellerstein-2004}
+Hellerstein, J.~L., Diao, Y., Parekh, S., and Tilbury, D.~M. (2004).
+\newblock {\em Feedback Control of Computing Systems}.
+\newblock John Wiley \& Sons, Hoboken, NJ.
+
+\bibitem[Hern{\'a}ndez et~al., 2018]{Hernandez-2018}
+Hern{\'a}ndez, C., Bermejo-Alonso, J., and Sanz, R. (2018).
+\newblock A self-adaptation framework based on functional knowledge for
+  augmented autonomy in robots.
+\newblock {\em Integrated Computer-Aided Engineering}, 25(2):157--172.
+
+\bibitem[Hern{\'a}ndez et~al., 2015]{Hernandez-2015}
+Hern{\'a}ndez, C., Fern{\'a}ndez, J.~L., S{\'a}nchez-Escribano, G.,
+  Bermejo-Alonso, J., and Sanz, R. (2015).
+\newblock Model-based metacontrol for self-adaptation.
+\newblock In {\em Intelligent Robotics and Applications, {ICIRA} 2015}, Lecture
+  Notes in Artificial Intelligence, pages 643--654, Portsmouth, UK. Springer.
+
+\bibitem[Hespanha et~al., 2003]{Hespanha-2003}
+Hespanha, J.~P., Liberzon, D., and Morse, A.~S. (2003).
+\newblock Hysteresis-based switching algorithms for supervisory control of
+  uncertain systems.
+\newblock {\em Automatica}, 39(2):263--272.
+
+\bibitem[{IBM}, 2006]{IBM-2006}
+{IBM} (2006).
+\newblock An architectural blueprint for autonomic computing.
+\newblock White paper, IBM Corporation.
+
+\bibitem[Isermann, 2006]{Isermann-2006}
+Isermann, R. (2006).
+\newblock {\em Fault-Diagnosis Systems: An Introduction from Fault Detection to
+  Fault Tolerance}.
+\newblock Springer, Berlin.
+
+\bibitem[Jiang and Yu, 2012]{Jiang-2012}
+Jiang, J. and Yu, X. (2012).
+\newblock Fault-tolerant control systems: A comparative study between active
+  and passive approaches.
+\newblock {\em Annual Reviews in Control}, 36(1):60--72.
+
+\bibitem[Kephart and Chess, 2003]{Kephart-2003}
+Kephart, J.~O. and Chess, D.~M. (2003).
+\newblock The vision of autonomic computing.
+\newblock {\em Computer}, 36(1):41--50.
+
+\bibitem[Kounev et~al., 2017]{Kounev-2017}
+Kounev, S., Kephart, J.~O., Milenkoski, A., and Zhu, X. (2017).
+\newblock {\em Self-Aware Computing Systems}.
+\newblock Springer, Cham.
+
+\bibitem[Lamy, 2017]{Lamy-2017}
+Lamy, J.-B. (2017).
+\newblock Owlready: Ontology-oriented programming in {Python} with automatic
+  classification and high level constructs for biomedical ontologies.
+\newblock {\em Artificial Intelligence in Medicine}, 80:11--28.
+
+\bibitem[Langa, 2013]{Langa-2013}
+Langa, {\L}. (2013).
+\newblock {PEP} 443 -- single-dispatch generic functions.
+\newblock Python Enhancement Proposal, \url{https://peps.python.org/pep-0443/}.
+
+\bibitem[Laprie, 2008]{Laprie-2008}
+Laprie, J.-C. (2008).
+\newblock From dependability to resilience.
+\newblock In {\em 38th Annual {IEEE/IFIP} International Conference on
+  Dependable Systems and Networks ({DSN} 2008), Fast Abstracts}, Anchorage,
+  Alaska, USA.
+
+\bibitem[Liberzon, 2003]{Liberzon-2003}
+Liberzon, D. (2003).
+\newblock {\em Switching in Systems and Control}.
+\newblock Birkh{\"a}user, Boston.
+
+\bibitem[Macenski et~al., 2022]{Macenski-2022}
+Macenski, S., Foote, T., Gerkey, B., Lalancette, C., and Woodall, W. (2022).
+\newblock Robot operating system 2: Design, architecture, and uses in the wild.
+\newblock {\em Science Robotics}, 7(66):eabm6074.
+
+\bibitem[Maeder et~al., 2009]{Maeder-2009}
+Maeder, U., Borrelli, F., and Morari, M. (2009).
+\newblock Linear offset-free model predictive control.
+\newblock {\em Automatica}, 45(10):2214--2222.
+
+\bibitem[Mayne, 2014]{Mayne-2014}
+Mayne, D.~Q. (2014).
+\newblock Model predictive control: Recent developments and future promise.
+\newblock {\em Automatica}, 50(12):2967--2986.
+
+\bibitem[Morari and Lee, 1999]{Morari-1999}
+Morari, M. and Lee, J.~H. (1999).
+\newblock Model predictive control: Past, present and future.
+\newblock {\em Computers \& Chemical Engineering}, 23(4--5):667--682.
+
+\bibitem[Morse, 1996]{Morse-1996}
+Morse, A.~S. (1996).
+\newblock Supervisory control of families of linear set-point
+  controllers---part {I}: Exact matching.
+\newblock {\em {IEEE} Transactions on Automatic Control}, 41(10):1413--1431.
+
+\bibitem[Muccini et~al., 2016]{Muccini-2016}
+Muccini, H., Sharaf, M., and Weyns, D. (2016).
+\newblock Self-adaptation for cyber-physical systems: A systematic literature
+  review.
+\newblock In {\em 2016 {IEEE/ACM} 11th International Symposium on Software
+  Engineering for Adaptive and Self-Managing Systems ({SEAMS})}, pages 75--81.
+
+\bibitem[Narendra and Balakrishnan, 1997]{Narendra-1997}
+Narendra, K.~S. and Balakrishnan, J. (1997).
+\newblock Adaptive control using multiple models.
+\newblock {\em {IEEE} Transactions on Automatic Control}, 42(2):171--187.
+
+\bibitem[{OMG}, 2026]{OMG-SysML2}
+{OMG} (2026).
+\newblock {OMG} systems modeling language ({SysML}), version 2.1 beta 2, part
+  1: Language specification.
+\newblock Technical report, Object Management Group.
+
+\bibitem[Pannocchia and Rawlings, 2003]{Pannocchia-2003}
+Pannocchia, G. and Rawlings, J.~B. (2003).
+\newblock Disturbance models for offset-free model-predictive control.
+\newblock {\em AIChE Journal}, 49(2):426--437.
+
+\bibitem[Qin and Badgwell, 2003]{Qin-2003}
+Qin, S.~J. and Badgwell, T.~A. (2003).
+\newblock A survey of industrial model predictive control technology.
+\newblock {\em Control Engineering Practice}, 11(7):733--764.
+
+\bibitem[Randell, 1975]{Randell-1975}
+Randell, B. (1975).
+\newblock System structure for software fault tolerance.
+\newblock {\em {IEEE} Transactions on Software Engineering}, SE-1(2):220--232.
+
+\bibitem[Rawlings et~al., 2017]{Rawlings-2017}
+Rawlings, J.~B., Mayne, D.~Q., and Diehl, M.~M. (2017).
+\newblock {\em Model Predictive Control: Theory, Computation, and Design}.
+\newblock Nob Hill Publishing, Madison, WI, second edition.
+
+\bibitem[Richter et~al., 2012]{Richter-2012}
+Richter, S., Jones, C.~N., and Morari, M. (2012).
+\newblock Computational complexity certification for real-time {MPC} with input
+  constraints based on the fast gradient method.
+\newblock {\em {IEEE} Transactions on Automatic Control}, 57(6):1391--1403.
+
+\bibitem[Salehie and Tahvildari, 2009]{Salehie-2009}
+Salehie, M. and Tahvildari, L. (2009).
+\newblock Self-adaptive software: Landscape and research challenges.
+\newblock {\em {ACM} Transactions on Autonomous and Adaptive Systems},
+  4(2):14:1--14:42.
+
+\bibitem[Sanz and Aguado, 2025]{Sanz-2025}
+Sanz, R. and Aguado, E. (2025).
+\newblock {AirShip} system dependability by self-adaptation: Possible use cases
+  for the {AIRSHIP} {WIG}.
+\newblock Technical Report R-2025-006, v0.2, Autonomous Systems Laboratory,
+  Universidad Polit{\'e}cnica de Madrid.
+
+\bibitem[Sanz et~al., 2014]{Sanz-2014a}
+Sanz, R., Hern{\'a}ndez, C., Rodr{\'\i}guez, M., Bermejo, J., and L{\'o}pez, I.
+  (2014).
+\newblock Improved resilience controllers using cognitive patterns.
+\newblock In {\em Proceedings of the 19th {IFAC} World Congress}, pages
+  683--688, Cape Town, South Africa.
+
+\bibitem[Sanz et~al., 2005]{Sanz-2005a}
+Sanz, R., L{\'o}pez, I., Bermejo-Alonso, J., Chinchilla, R., and Conde, R.
+  (2005).
+\newblock {Self-X}: The control within.
+\newblock In {\em Proceedings of the 16th {IFAC} World Congress}, Prague.
+
+\bibitem[Sha, 2001]{Sha-2001}
+Sha, L. (2001).
+\newblock Using simplicity to control complexity.
+\newblock {\em {IEEE} Software}, 18(4):20--28.
+
+\bibitem[Shevtsov et~al., 2019]{Shevtsov-2019}
+Shevtsov, S., Weyns, D., and Maggio, M. (2019).
+\newblock {SimCA*}: A control-theoretic approach to handle uncertainty in
+  self-adaptive systems with guarantees.
+\newblock {\em {ACM} Transactions on Autonomous and Adaptive Systems},
+  13(4):17:1--17:34.
+
+\bibitem[Sirin et~al., 2007]{Sirin-2007}
+Sirin, E., Parsia, B., Cuenca~Grau, B., Kalyanpur, A., and Katz, Y. (2007).
+\newblock Pellet: A practical {OWL-DL} reasoner.
+\newblock {\em Journal of Web Semantics}, 5(2):51--53.
+
+\bibitem[{Textualize}, 2026]{Textual}
+{Textualize} (2026).
+\newblock Textual: A rapid application development framework for {Python}
+  terminal user interfaces.
+\newblock \url{https://textual.textualize.io/}.
+\newblock Version 8.2.8 used in this work.
+
+\bibitem[Weyns, 2019]{Weyns-2019}
+Weyns, D. (2019).
+\newblock Software engineering of self-adaptive systems.
+\newblock In Cha, S., Taylor, R.~N., and Kang, K., editors, {\em Handbook of
+  Software Engineering}, pages 399--443. Springer, Cham.
+
+\bibitem[Weyns, 2020]{Weyns-2020}
+Weyns, D. (2020).
+\newblock {\em An Introduction to Self-Adaptive Systems: A Contemporary
+  Software Engineering Perspective}.
+\newblock Wiley--IEEE Press, Hoboken, NJ.
+
+\bibitem[Zhang and Jiang, 2008]{Zhang-2008a}
+Zhang, Y. and Jiang, J. (2008).
+\newblock Bibliographical review on reconfigurable fault-tolerant control
+  systems.
+\newblock {\em Annual Reviews in Control}, 32(2):229--252.
+
+\end{thebibliography}

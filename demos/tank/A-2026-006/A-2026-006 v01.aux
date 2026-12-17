@@ -1,0 +1,234 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand*\HyPL@Entry[1]{}
+\citation{Avizienis-2004}
+\citation{Blanke-2016}
+\HyPL@Entry{0<</S/D>>}
+\@writefile{toc}{\contentsline {section}{\numberline {1}Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{Introduction}{section.1}{}}
+\citation{ASLab-2026-OpsCon}
+\citation{Sanz-2025}
+\citation{Aguado-2024}
+\citation{Avizienis-2004}
+\citation{Laprie-2008}
+\citation{Randell-1975}
+\citation{Avizienis-1985}
+\@writefile{toc}{\contentsline {section}{\numberline {2}State of the art}{2}{section.2}\protected@file@percent }
+\newlabel{sec:soa}{{2}{2}{State of the art}{section.2}{}}
+\citation{Sha-2001}
+\citation{Blanke-2001}
+\citation{Blanke-2016}
+\citation{Zhang-2008a}
+\citation{Jiang-2012}
+\citation{Isermann-2006}
+\citation{Ding-2009a}
+\citation{Blanke-2016}
+\citation{Liberzon-2003}
+\citation{Morse-1996}
+\citation{Hespanha-2003}
+\citation{Narendra-1997}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}Dependability, redundancy and software fault tolerance}{3}{subsection.2.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}Fault-tolerant control}{3}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}Switching among controllers}{3}{subsection.2.3}\protected@file@percent }
+\citation{Hanus-1987}
+\citation{Graebe-1996}
+\citation{Astrom-1995}
+\citation{Morari-1999}
+\citation{Camacho-2007}
+\citation{Rawlings-2017}
+\citation{Qin-2003}
+\citation{Mayne-2014}
+\citation{Pannocchia-2003}
+\citation{Maeder-2009}
+\citation{Harrison-2009}
+\citation{Beck-2009}
+\citation{Richter-2012}
+\citation{Anderson-1990}
+\citation{Franklin-1990}
+\citation{Astrom-1995}
+\citation{Kephart-2003}
+\citation{Salehie-2009}
+\citation{Cheng-2009}
+\citation{Weyns-2020}
+\citation{IBM-2006}
+\citation{Brun-2009}
+\citation{Garlan-2004}
+\citation{Hellerstein-2004}
+\citation{Filieri-2017}
+\citation{Shevtsov-2019}
+\citation{Muccini-2016}
+\citation{Kounev-2017}
+\citation{Weyns-2019}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.4}The three control laws}{4}{subsection.2.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.5}Self-adaptive and autonomic systems}{4}{subsection.2.5}\protected@file@percent }
+\citation{Sanz-2005a}
+\citation{Sanz-2014a}
+\citation{Hernandez-2015}
+\citation{Hernandez-2018}
+\citation{Aguado-2021}
+\citation{Bozhinoski-2022}
+\citation{Aguado-2024}
+\citation{ASLab-2026-OpsCon}
+\citation{OMG-SysML2}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.6}Model-based metacontrol}{5}{subsection.2.6}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.7}Position of this work}{5}{subsection.2.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Approaches to surviving controller failure. \emph  {Derived} means obtained from a model by a generic mechanism; \emph  {coded} means written for the application.}}{5}{table.caption.1}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{tab:soa}{{1}{5}{Approaches to surviving controller failure. \emph {Derived} means obtained from a model by a generic mechanism; \emph {coded} means written for the application}{table.caption.1}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {3}The tank and its three controllers}{5}{section.3}\protected@file@percent }
+\newlabel{sec:plant}{{3}{5}{The tank and its three controllers}{section.3}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces The tank example. Three controllers run in hot standby; the switch passes the active one's output to the heater. {\let \_\textunderscore \allowbreak  \texttt  {observe\_state()}} judges every component (only one arrow drawn); A3Sys reasons over its self-model and selects the controller through the switch. The hardware cutout is outside every controller and outside A3Sys.}}{6}{figure.caption.2}\protected@file@percent }
+\newlabel{fig:arch}{{1}{6}{The tank example. Three controllers run in hot standby; the switch passes the active one's output to the heater. \cd {observe\_state()} judges every component (only one arrow drawn); A3Sys reasons over its self-model and selects the controller through the switch. The hardware cutout is outside every controller and outside A3Sys}{figure.caption.2}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}Plant model}{6}{subsection.3.1}\protected@file@percent }
+\newlabel{eq:plant}{{1}{6}{Plant model}{equation.1}{}}
+\newlabel{eq:discrete}{{2}{6}{Plant model}{equation.2}{}}
+\citation{Pannocchia-2003}
+\citation{Maeder-2009}
+\citation{Beck-2009}
+\citation{Beck-2009}
+\citation{Richter-2012}
+\citation{Anderson-1990}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Parameters of the nominal model and of the simulated (true) tank.}}{7}{table.caption.3}\protected@file@percent }
+\newlabel{tab:plant}{{2}{7}{Parameters of the nominal model and of the simulated (true) tank}{table.caption.3}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}Model predictive controller}{7}{subsection.3.2}\protected@file@percent }
+\newlabel{eq:mpc}{{4}{7}{Model predictive controller}{equation.4}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}Linear-quadratic regulator}{7}{subsection.3.3}\protected@file@percent }
+\citation{Astrom-1995}
+\citation{Hanus-1987}
+\citation{Graebe-1996}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}PID controller}{8}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}Hot standby and the controller switch}{8}{subsection.3.5}\protected@file@percent }
+\newlabel{sec:standby}{{3.5}{8}{Hot standby and the controller switch}{subsection.3.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.6}Performance}{8}{subsection.3.6}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Performance of the three controllers on the simulated tank (seed 0). Settling: time after which the true temperature stays within \SI {1}{\kelvin } of the set point. Negative overshoot means none.}}{8}{table.caption.5}\protected@file@percent }
+\newlabel{tab:perf}{{3}{8}{Performance of the three controllers on the simulated tank (seed 0). Settling: time after which the true temperature stays within \SI {1}{\kelvin } of the set point. Negative overshoot means none}{table.caption.5}{}}
+\citation{Langa-2013}
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces The three controllers alone on the simulated tank: heat-up from \SI {20}{\degreeCelsius } to the \SI {60}{\degreeCelsius } set point, then a cold inflow of \SI {800}{\watt } between \SI {300}{\second } and \SI {400}{\second }. True tank temperature (top) and heater power (bottom).}}{9}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:heatup}{{2}{9}{The three controllers alone on the simulated tank: heat-up from \SI {20}{\degreeCelsius } to the \SI {60}{\degreeCelsius } set point, then a cold inflow of \SI {800}{\watt } between \SI {300}{\second } and \SI {400}{\second }. True tank temperature (top) and heater power (bottom)}{figure.caption.4}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {4}Observing component state: \texttt  {observe\_state()}}{9}{section.4}\protected@file@percent }
+\newlabel{sec:observe}{{4}{9}{Observing component state: \texttt {observe\_state()}}{section.4}{}}
+\newlabel{lst:observe}{{1}{9}{Structure of \cd {observe\_state()} (abridged from \cd {a3sys\_tank/observe.py})}{lstlisting.1}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {1}{\ignorespaces Structure of {\let \_\textunderscore \allowbreak  \texttt  {observe\_state()}} (abridged from {\let \_\textunderscore \allowbreak  \texttt  {a3sys\_tank/observe.py}}).}}{9}{lstlisting.1}\protected@file@percent }
+\citation{Aguado-2024}
+\@writefile{lot}{\contentsline {table}{\numberline {4}{\ignorespaces Faults injected into the controllers and what {\let \_\textunderscore \allowbreak  \texttt  {observe\_state()}} reports.}}{10}{table.caption.6}\protected@file@percent }
+\newlabel{tab:faults}{{4}{10}{Faults injected into the controllers and what \cd {observe\_state()} reports}{table.caption.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {5}A3Sys: the self-model and the adaptation cycle}{10}{section.5}\protected@file@percent }
+\newlabel{sec:a3sys}{{5}{10}{A3Sys: the self-model and the adaptation cycle}{section.5}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}The self-model}{10}{subsection.5.1}\protected@file@percent }
+\citation{OMG-SysML2}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces The tank's self-model. Arrows go from what is needed to what needs it. Requirements (dashed, red) constrain a function or an objective. The designs of {\let \_\textunderscore \allowbreak  \texttt  {temperature\_sensing}} and {\let \_\textunderscore \allowbreak  \texttt  {heating}} are omitted.}}{11}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:selfmodel}{{3}{11}{The tank's self-model. Arrows go from what is needed to what needs it. Requirements (dashed, red) constrain a function or an objective. The designs of \cd {temperature\_sensing} and \cd {heating} are omitted}{figure.caption.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}From SysML to run time}{11}{subsection.5.2}\protected@file@percent }
+\newlabel{lst:sysml}{{2}{11}{Excerpt of the SysML v2 source of the self-model (\cd {model/tank/A3SysTank.sysml})}{lstlisting.2}{}}
+\@writefile{lol}{\contentsline {lstlisting}{\numberline {2}{\ignorespaces Excerpt of the SysML v2 source of the self-model ({\let \_\textunderscore \allowbreak  \texttt  {model/tank/A3SysTank.sysml}}).}}{11}{lstlisting.2}\protected@file@percent }
+\citation{IBM-2006}
+\citation{Brun-2009}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}The adaptation cycle}{12}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Observe.}{12}{paragraph*.8}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Evaluate and anticipate.}{12}{paragraph*.9}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Infer.}{12}{paragraph*.10}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Decide.}{12}{paragraph*.11}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Act, within the authority level.}{12}{paragraph*.13}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {5}{\ignorespaces The tank's catalogue of verified adaptations.}}{13}{table.caption.12}\protected@file@percent }
+\newlabel{tab:catalogue}{{5}{13}{The tank's catalogue of verified adaptations}{table.caption.12}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {6}{\ignorespaces Authority levels and the outcome of {\let \_\textunderscore \allowbreak  \texttt  {switch\_controller}} when the MPC raises exceptions (scenario T2).}}{13}{table.caption.14}\protected@file@percent }
+\newlabel{tab:levels}{{6}{13}{Authority levels and the outcome of \cd {switch\_controller} when the MPC raises exceptions (scenario T2)}{table.caption.14}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}Two levels of detection, and demotion}{13}{subsection.5.4}\protected@file@percent }
+\citation{Sirin-2007}
+\citation{Lamy-2017}
+\citation{Textual}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}Defence in depth}{14}{subsection.5.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {6}Implementation}{14}{section.6}\protected@file@percent }
+\newlabel{sec:impl}{{6}{14}{Implementation}{section.6}{}}
+\@writefile{toc}{\contentsline {section}{\numberline {7}Evaluation}{14}{section.7}\protected@file@percent }
+\newlabel{sec:eval}{{7}{14}{Evaluation}{section.7}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.1}Scenarios}{14}{subsection.7.1}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces The operation console at L5, after two injected faults: the MPC raised exceptions (ERROR, switched to LQR at \SI {51}{\second }); then the LQR output was stuck at full power (WORKING for {\let \_\textunderscore \allowbreak  \texttt  {observe\_state()}}, but demoted after the tracking requirement was violated; switched to PID at \SI {102}{\second }). The \texttt  {>} marks the controller in use and the \texttt  {*} the one selected for operator actions.}}{15}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:console}{{4}{15}{The operation console at L5, after two injected faults: the MPC raised exceptions (\st {ERROR}, switched to LQR at \SI {51}{\second }); then the LQR output was stuck at full power (\st {WORKING} for \cd {observe\_state()}, but demoted after the tracking requirement was violated; switched to PID at \SI {102}{\second }). The \texttt {>} marks the controller in use and the \texttt {*} the one selected for operator actions}{figure.caption.15}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.2}Cascade and return}{15}{subsection.7.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.3}The stuck output}{15}{subsection.7.3}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {7}{\ignorespaces Scenarios and outcomes at the highest level run (seed 0). Times in seconds of simulated time; the fault is at \SI {30}{\second } unless stated.}}{16}{table.caption.16}\protected@file@percent }
+\newlabel{tab:scenarios}{{7}{16}{Scenarios and outcomes at the highest level run (seed 0). Times in seconds of simulated time; the fault is at \SI {30}{\second } unless stated}{table.caption.16}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Scenario T3 at L5: the MPC hangs at \SI {30}{\second } and the LQR outputs NaN at \SI {70}{\second }. Temperature, heater power and active controller.}}{16}{figure.caption.17}\protected@file@percent }
+\newlabel{fig:cascade}{{5}{16}{Scenario T3 at L5: the MPC hangs at \SI {30}{\second } and the LQR outputs NaN at \SI {70}{\second }. Temperature, heater power and active controller}{figure.caption.17}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Scenario T5 at L5: the MPC fails at \SI {30}{\second } and is repaired at \SI {60}{\second }; A3Sys returns to it after \SI {10}{\second } of health.}}{17}{figure.caption.18}\protected@file@percent }
+\newlabel{fig:repair}{{6}{17}{Scenario T5 at L5: the MPC fails at \SI {30}{\second } and is repaired at \SI {60}{\second }; A3Sys returns to it after \SI {10}{\second } of health}{figure.caption.18}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Scenarios T4 and T4l: the MPC output is stuck at full power from \SI {30}{\second }. At L5 (blue) the tracking requirement triggers the switch to LQR; at L1 (red) the tank heats until the hardware cutout trips.}}{17}{figure.caption.19}\protected@file@percent }
+\newlabel{fig:stuck}{{7}{17}{Scenarios T4 and T4l: the MPC output is stuck at full power from \SI {30}{\second }. At L5 (blue) the tracking requirement triggers the switch to LQR; at L1 (red) the tank heats until the hardware cutout trips}{figure.caption.19}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {7.4}Detection latency}{17}{subsection.7.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {8}Discussion}{17}{section.8}\protected@file@percent }
+\newlabel{sec:discussion}{{8}{17}{Discussion}{section.8}{}}
+\@writefile{toc}{\contentsline {paragraph}{What the model adds.}{17}{paragraph*.21}\protected@file@percent }
+\citation{Randell-1975}
+\citation{Isermann-2006}
+\citation{Avizienis-1985}
+\citation{Hespanha-2003}
+\citation{Macenski-2022}
+\@writefile{lot}{\contentsline {table}{\numberline {8}{\ignorespaces Time from fault to adaptation at L5.}}{18}{table.caption.20}\protected@file@percent }
+\newlabel{tab:latency}{{8}{18}{Time from fault to adaptation at L5}{table.caption.20}{}}
+\@writefile{toc}{\contentsline {paragraph}{Two views of health.}{18}{paragraph*.22}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Standby state and diversity.}{18}{paragraph*.23}\protected@file@percent }
+\@writefile{toc}{\contentsline {paragraph}{Limits.}{18}{paragraph*.24}\protected@file@percent }
+\bibstyle{aslab}
+\bibdata{A-2026-006}
+\bibcite{Aguado-2024}{Aguado, 2024}
+\bibcite{Aguado-2021}{Aguado et~al., 2021}
+\bibcite{Anderson-1990}{Anderson and Moore, 1990}
+\bibcite{ASLab-2026-OpsCon}{{ASLab-UPM}, 2026}
+\bibcite{Astrom-1995}{{\r A}str{\"o}m and H{\"a}gglund, 1995}
+\bibcite{Avizienis-1985}{Avi{\v {z}}ienis, 1985}
+\bibcite{Avizienis-2004}{Avi{\v {z}}ienis et~al., 2004}
+\@writefile{toc}{\contentsline {section}{\numberline {9}Conclusions}{19}{section.9}\protected@file@percent }
+\newlabel{sec:conclusions}{{9}{19}{Conclusions}{section.9}{}}
+\bibcite{Beck-2009}{Beck and Teboulle, 2009}
+\bibcite{Blanke-2016}{Blanke et~al., 2016}
+\bibcite{Blanke-2001}{Blanke et~al., 2001}
+\bibcite{Bozhinoski-2022}{Bozhinoski et~al., 2022}
+\bibcite{Brun-2009}{Brun et~al., 2009}
+\bibcite{Camacho-2007}{Camacho and Bordons, 2007}
+\bibcite{Cheng-2009}{Cheng et~al., 2009}
+\bibcite{Ding-2009a}{Ding, 2009}
+\bibcite{Filieri-2017}{Filieri et~al., 2017}
+\bibcite{Franklin-1990}{Franklin et~al., 1990}
+\bibcite{Garlan-2004}{Garlan et~al., 2004}
+\bibcite{Graebe-1996}{Graebe and Ahl{\'e}n, 1996}
+\bibcite{Hanus-1987}{Hanus et~al., 1987}
+\bibcite{Harrison-2009}{Harrison and Qin, 2009}
+\bibcite{Hellerstein-2004}{Hellerstein et~al., 2004}
+\bibcite{Hernandez-2018}{Hern{\'a}ndez et~al., 2018}
+\bibcite{Hernandez-2015}{Hern{\'a}ndez et~al., 2015}
+\bibcite{Hespanha-2003}{Hespanha et~al., 2003}
+\bibcite{IBM-2006}{{IBM}, 2006}
+\bibcite{Isermann-2006}{Isermann, 2006}
+\bibcite{Jiang-2012}{Jiang and Yu, 2012}
+\bibcite{Kephart-2003}{Kephart and Chess, 2003}
+\bibcite{Kounev-2017}{Kounev et~al., 2017}
+\bibcite{Lamy-2017}{Lamy, 2017}
+\bibcite{Langa-2013}{Langa, 2013}
+\bibcite{Laprie-2008}{Laprie, 2008}
+\bibcite{Liberzon-2003}{Liberzon, 2003}
+\bibcite{Macenski-2022}{Macenski et~al., 2022}
+\bibcite{Maeder-2009}{Maeder et~al., 2009}
+\bibcite{Mayne-2014}{Mayne, 2014}
+\bibcite{Morari-1999}{Morari and Lee, 1999}
+\bibcite{Morse-1996}{Morse, 1996}
+\bibcite{Muccini-2016}{Muccini et~al., 2016}
+\bibcite{Narendra-1997}{Narendra and Balakrishnan, 1997}
+\bibcite{OMG-SysML2}{{OMG}, 2026}
+\bibcite{Pannocchia-2003}{Pannocchia and Rawlings, 2003}
+\bibcite{Qin-2003}{Qin and Badgwell, 2003}
+\bibcite{Randell-1975}{Randell, 1975}
+\bibcite{Rawlings-2017}{Rawlings et~al., 2017}
+\bibcite{Richter-2012}{Richter et~al., 2012}
+\bibcite{Salehie-2009}{Salehie and Tahvildari, 2009}
+\bibcite{Sanz-2025}{Sanz and Aguado, 2025}
+\bibcite{Sanz-2014a}{Sanz et~al., 2014}
+\bibcite{Sanz-2005a}{Sanz et~al., 2005}
+\bibcite{Sha-2001}{Sha, 2001}
+\bibcite{Shevtsov-2019}{Shevtsov et~al., 2019}
+\bibcite{Sirin-2007}{Sirin et~al., 2007}
+\bibcite{Textual}{{Textualize}, 2026}
+\bibcite{Weyns-2019}{Weyns, 2019}
+\bibcite{Weyns-2020}{Weyns, 2020}
+\bibcite{Zhang-2008a}{Zhang and Jiang, 2008}
+\gdef \@abspage@last{23}
